@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecture 3: Conditional & Loop Statements</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <a href="lecture3_ar.html" class="lang-button" title="Switch to Arabic">العربية</a>
+    </div>
+
+    <header>
+        <h1>Conditional & Loop Statements</h1>
+        <p class="subtitle">Lecture 3: Controlling Program Flow in Java</p>
+    </header>
+
+    <nav class="table-of-contents no-print">
+        <h2>Contents</h2>
+        <ul>
+            <li><a href="#objectives">Learning Objectives</a></li>
+            <li><a href="#decision-making">1. Decision Making Overview</a></li>
+            <li><a href="#if-statement">2. The if Statement</a></li>
+            <li><a href="#if-else">3. The if-else Statement</a></li>
+            <li><a href="#nested-if">4. Nested if-else</a></li>
+            <li><a href="#switch">5. The switch Statement</a></li>
+            <li><a href="#for-loop">6. The for Loop</a></li>
+            <li><a href="#while-loop">7. The while Loop</a></li>
+            <li><a href="#do-while">8. The do-while Loop</a></li>
+            <li><a href="#common-mistakes">9. Common Mistakes</a></li>
+            <li><a href="#summary">Summary</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Learning Objectives -->
+        <section id="objectives" class="learning-objectives">
+            <h2>Learning Objectives</h2>
+            <p>By the end of this lecture, you will be able to:</p>
+            <ul>
+                <li>Use conditional statements (if, if-else, nested if-else) to make decisions in programs</li>
+                <li>Apply the switch statement for multi-branch selection</li>
+                <li>Implement repetition using for, while, and do-while loops</li>
+                <li>Identify and avoid common mistakes with control flow statements</li>
+            </ul>
+        </section>
+
+        <!-- Section 1: Decision Making Overview -->
+        <section id="decision-making" class="content-section">
+            <h2>1. Decision Making Overview</h2>
+
+            <div class="definition">
+                <h3>What is Decision Making?</h3>
+                <p><strong>Decision making</strong> allows a program to choose different paths of execution based on conditions. Instead of running every line sequentially, the program evaluates a condition and decides which block of code to execute.</p>
+            </div>
+
+            <h3>Types of Control Statements</h3>
+            <p>Java provides two main categories of control flow statements:</p>
+
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">Control Flow Statements</h3>
+                </div>
+                <div class="jvm-architecture" style="flex-direction: row; justify-content: center; flex-wrap: wrap; gap: 2rem;">
+                    <div class="jvm-layer layer-source" style="max-width: 250px;">
+                        <strong>Selection Statements</strong><br>
+                        <small>if, if-else, switch</small>
+                    </div>
+                    <div class="jvm-layer layer-jvm" style="max-width: 250px;">
+                        <strong>Repetition Statements</strong><br>
+                        <small>for, while, do-while</small>
+                    </div>
+                </div>
+                <p class="diagram-note">Selection statements choose a path; repetition statements repeat a path</p>
+            </div>
+
+            <article class="java-concept">
+                <h4>Boolean Expressions</h4>
+                <p>Control statements rely on <strong>boolean expressions</strong> that evaluate to <code class="code-inline">true</code> or <code class="code-inline">false</code>.</p>
+                <div class="code-block">
+<span class="comment">// Comparison operators</span>
+<span class="type">int</span> x = <span class="number">10</span>;
+x == <span class="number">10</span>   <span class="comment">// true  (equal to)</span>
+x != <span class="number">5</span>    <span class="comment">// true  (not equal to)</span>
+x > <span class="number">5</span>     <span class="comment">// true  (greater than)</span>
+x < <span class="number">20</span>    <span class="comment">// true  (less than)</span>
+x >= <span class="number">10</span>   <span class="comment">// true  (greater than or equal)</span>
+x <= <span class="number">10</span>   <span class="comment">// true  (less than or equal)</span>
+                </div>
+            </article>
+        </section>
+
+        <!-- Section 2: if Statement -->
+        <section id="if-statement" class="content-section">
+            <h2>2. The if Statement</h2>
+
+            <div class="definition">
+                <h3>Simple if Statement</h3>
+                <p>The <code class="code-inline">if</code> statement executes a block of code <strong>only if</strong> the condition is true. If the condition is false, the block is skipped entirely.</p>
+            </div>
+
+            <h3>Syntax</h3>
+            <div class="code-block">
+<span class="keyword">if</span> (condition) {
+    <span class="comment">// code to execute when condition is true</span>
+}
+            </div>
+
+            <h3>Flow Diagram</h3>
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">if Statement Flow</h3>
+                </div>
+                <div class="compilation-flow">
+                    <div class="flow-step" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+                        Evaluate Condition
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #4ade80, #16a34a); color: white;">
+                        true? Execute Block
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #f89820, #b07219); color: white;">
+                        Continue Program
+                    </div>
+                </div>
+            </div>
+
+            <h3>Example</h3>
+            <div class="code-block">
+<span class="type">int</span> temperature = <span class="number">35</span>;
+
+<span class="keyword">if</span> (temperature > <span class="number">30</span>) {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"It's a hot day!"</span>);
+}
+<span class="comment">// Output: It's a hot day!</span>
+            </div>
+
+            <div class="tip-box">
+                <h4>Best Practice</h4>
+                <p>Always use curly braces <code class="code-inline">{}</code> even for single-line if blocks. This prevents bugs when adding more statements later.</p>
+            </div>
+        </section>
+
+        <!-- Section 3: if-else Statement -->
+        <section id="if-else" class="content-section">
+            <h2>3. The if-else Statement</h2>
+
+            <div class="definition">
+                <h3>Two-Way Decision</h3>
+                <p>The <code class="code-inline">if-else</code> statement provides two paths: one when the condition is true and another when it is false. Exactly one of the two blocks will always execute.</p>
+            </div>
+
+            <h3>Syntax</h3>
+            <div class="code-block">
+<span class="keyword">if</span> (condition) {
+    <span class="comment">// code when condition is true</span>
+} <span class="keyword">else</span> {
+    <span class="comment">// code when condition is false</span>
+}
+            </div>
+
+            <h3>Flow Diagram</h3>
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">if-else Statement Flow</h3>
+                </div>
+                <div class="compilation-flow">
+                    <div class="flow-step" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+                        Evaluate Condition
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #4ade80, #16a34a); color: white;">
+                        true → Block A
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #f87171, #dc2626); color: white;">
+                        false → Block B
+                    </div>
+                </div>
+            </div>
+
+            <h3>Example: Even or Odd</h3>
+            <div class="code-block">
+<span class="type">int</span> number = <span class="number">7</span>;
+
+<span class="keyword">if</span> (number % <span class="number">2</span> == <span class="number">0</span>) {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(number + <span class="string">" is even."</span>);
+} <span class="keyword">else</span> {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(number + <span class="string">" is odd."</span>);
+}
+<span class="comment">// Output: 7 is odd.</span>
+            </div>
+
+            <article class="java-concept">
+                <h4>Positive or Negative Example</h4>
+                <div class="code-block">
+<span class="type">int</span> value = -<span class="number">3</span>;
+
+<span class="keyword">if</span> (value >= <span class="number">0</span>) {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Positive or zero"</span>);
+} <span class="keyword">else</span> {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Negative"</span>);
+}
+<span class="comment">// Output: Negative</span>
+                </div>
+            </article>
+        </section>
+
+        <!-- Section 4: Nested if-else -->
+        <section id="nested-if" class="content-section">
+            <h2>4. Nested if-else</h2>
+
+            <div class="definition">
+                <h3>Multi-Condition Decisions</h3>
+                <p><strong>Nested if-else</strong> (also called <code class="code-inline">if-else if-else</code>) allows you to test multiple conditions in sequence. The first condition that evaluates to true has its block executed; the rest are skipped.</p>
+            </div>
+
+            <h3>Syntax</h3>
+            <div class="code-block">
+<span class="keyword">if</span> (condition1) {
+    <span class="comment">// block 1</span>
+} <span class="keyword">else</span> <span class="keyword">if</span> (condition2) {
+    <span class="comment">// block 2</span>
+} <span class="keyword">else</span> <span class="keyword">if</span> (condition3) {
+    <span class="comment">// block 3</span>
+} <span class="keyword">else</span> {
+    <span class="comment">// default block (none of the above)</span>
+}
+            </div>
+
+            <h3>Example: Grade Calculator</h3>
+            <div class="code-block">
+<span class="type">int</span> score = <span class="number">85</span>;
+
+<span class="keyword">if</span> (score >= <span class="number">90</span>) {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Grade: A"</span>);
+} <span class="keyword">else</span> <span class="keyword">if</span> (score >= <span class="number">80</span>) {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Grade: B"</span>);
+} <span class="keyword">else</span> <span class="keyword">if</span> (score >= <span class="number">70</span>) {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Grade: C"</span>);
+} <span class="keyword">else</span> <span class="keyword">if</span> (score >= <span class="number">60</span>) {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Grade: D"</span>);
+} <span class="keyword">else</span> {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Grade: F"</span>);
+}
+<span class="comment">// Output: Grade: B</span>
+            </div>
+
+            <div class="key-message">
+                <p><strong>Important:</strong> Conditions are checked top-to-bottom. Once a condition is true, its block executes and the remaining conditions are not evaluated.</p>
+            </div>
+
+            <div class="tip-box">
+                <h4>Order Matters</h4>
+                <p>Place the most restrictive condition first. If you check <code class="code-inline">score >= 60</code> before <code class="code-inline">score >= 90</code>, everyone with 90+ would incorrectly receive a "D".</p>
+            </div>
+        </section>
+
+        <!-- Section 5: switch Statement -->
+        <section id="switch" class="content-section">
+            <h2>5. The switch Statement</h2>
+
+            <div class="definition">
+                <h3>Multi-Branch Selection</h3>
+                <p>The <code class="code-inline">switch</code> statement selects one of many code blocks to execute based on the value of an expression. It's ideal when comparing a single variable against multiple constant values.</p>
+            </div>
+
+            <h3>Syntax</h3>
+            <div class="code-block">
+<span class="keyword">switch</span> (expression) {
+    <span class="keyword">case</span> value1:
+        <span class="comment">// code for value1</span>
+        <span class="keyword">break</span>;
+    <span class="keyword">case</span> value2:
+        <span class="comment">// code for value2</span>
+        <span class="keyword">break</span>;
+    <span class="keyword">default</span>:
+        <span class="comment">// code if no case matches</span>
+}
+            </div>
+
+            <h3>Example: Day of the Week</h3>
+            <div class="code-block">
+<span class="type">int</span> day = <span class="number">3</span>;
+
+<span class="keyword">switch</span> (day) {
+    <span class="keyword">case</span> <span class="number">1</span>:
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Sunday"</span>);
+        <span class="keyword">break</span>;
+    <span class="keyword">case</span> <span class="number">2</span>:
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Monday"</span>);
+        <span class="keyword">break</span>;
+    <span class="keyword">case</span> <span class="number">3</span>:
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Tuesday"</span>);
+        <span class="keyword">break</span>;
+    <span class="keyword">case</span> <span class="number">4</span>:
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Wednesday"</span>);
+        <span class="keyword">break</span>;
+    <span class="keyword">case</span> <span class="number">5</span>:
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Thursday"</span>);
+        <span class="keyword">break</span>;
+    <span class="keyword">case</span> <span class="number">6</span>:
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Friday"</span>);
+        <span class="keyword">break</span>;
+    <span class="keyword">case</span> <span class="number">7</span>:
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Saturday"</span>);
+        <span class="keyword">break</span>;
+    <span class="keyword">default</span>:
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Invalid day"</span>);
+}
+<span class="comment">// Output: Tuesday</span>
+            </div>
+
+            <article class="java-concept">
+                <h4>Key Points about switch</h4>
+                <ul>
+                    <li><strong>break:</strong> Exits the switch block. Without it, execution "falls through" to the next case.</li>
+                    <li><strong>default:</strong> Optional. Executes when no case matches (like the final else).</li>
+                    <li><strong>Allowed types:</strong> byte, short, int, char, String, and enums.</li>
+                    <li><strong>Case values:</strong> Must be constants (literals or final variables), not expressions.</li>
+                </ul>
+            </article>
+
+            <div class="warning-box">
+                <h4>Fall-Through Warning</h4>
+                <p>If you forget the <code class="code-inline">break</code> statement, execution will continue into the next case! This is called "fall-through" and is a common source of bugs.</p>
+            </div>
+        </section>
+
+        <!-- Section 6: for Loop -->
+        <section id="for-loop" class="content-section">
+            <h2>6. The for Loop</h2>
+
+            <div class="definition">
+                <h3>Counter-Controlled Repetition</h3>
+                <p>The <code class="code-inline">for</code> loop is best when you know <strong>exactly how many times</strong> you want to repeat. It combines initialization, condition, and update in one line.</p>
+            </div>
+
+            <h3>Syntax</h3>
+            <div class="code-block">
+<span class="keyword">for</span> (initialization; condition; update) {
+    <span class="comment">// code to repeat</span>
+}
+            </div>
+
+            <h3>Flow Diagram</h3>
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">for Loop Execution Flow</h3>
+                </div>
+                <div class="compilation-flow">
+                    <div class="flow-step" style="background: linear-gradient(135deg, #22d3ee, #0891b2); color: white;">
+                        Initialize
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+                        Check Condition
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #4ade80, #16a34a); color: white;">
+                        Execute Body
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #fbbf24, #d97706); color: white;">
+                        Update Counter
+                    </div>
+                </div>
+                <p class="diagram-note">Steps 2-4 repeat until the condition becomes false</p>
+            </div>
+
+            <h3>Example: Print Numbers 1 to 10</h3>
+            <div class="code-block">
+<span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">1</span>; i <= <span class="number">10</span>; i++) {
+    <span class="class-name">System</span>.out.<span class="method">print</span>(i + <span class="string">" "</span>);
+}
+<span class="comment">// Output: 1 2 3 4 5 6 7 8 9 10</span>
+            </div>
+
+            <article class="java-concept">
+                <h4>More for Loop Examples</h4>
+                <div class="code-block">
+<span class="comment">// Sum of numbers 1 to 100</span>
+<span class="type">int</span> sum = <span class="number">0</span>;
+<span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">1</span>; i <= <span class="number">100</span>; i++) {
+    sum += i;
+}
+<span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Sum = "</span> + sum);
+<span class="comment">// Output: Sum = 5050</span>
+
+<span class="comment">// Counting down</span>
+<span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">5</span>; i >= <span class="number">1</span>; i--) {
+    <span class="class-name">System</span>.out.<span class="method">print</span>(i + <span class="string">" "</span>);
+}
+<span class="comment">// Output: 5 4 3 2 1</span>
+
+<span class="comment">// Stepping by 2</span>
+<span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i <= <span class="number">10</span>; i += <span class="number">2</span>) {
+    <span class="class-name">System</span>.out.<span class="method">print</span>(i + <span class="string">" "</span>);
+}
+<span class="comment">// Output: 0 2 4 6 8 10</span>
+                </div>
+            </article>
+        </section>
+
+        <!-- Section 7: while Loop -->
+        <section id="while-loop" class="content-section">
+            <h2>7. The while Loop</h2>
+
+            <div class="definition">
+                <h3>Pretest Loop</h3>
+                <p>The <code class="code-inline">while</code> loop checks the condition <strong>before</strong> each iteration. If the condition is false from the start, the body never executes (zero iterations possible).</p>
+            </div>
+
+            <h3>Syntax</h3>
+            <div class="code-block">
+<span class="keyword">while</span> (condition) {
+    <span class="comment">// code to repeat</span>
+    <span class="comment">// must update something to eventually make condition false!</span>
+}
+            </div>
+
+            <h3>Flow Diagram</h3>
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">while Loop Flow</h3>
+                </div>
+                <div class="compilation-flow">
+                    <div class="flow-step" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+                        Check Condition
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #4ade80, #16a34a); color: white;">
+                        true? Execute Body
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #fbbf24, #d97706); color: white;">
+                        Repeat
+                    </div>
+                </div>
+                <p class="diagram-note">Condition is checked first. If false initially, body never runs.</p>
+            </div>
+
+            <h3>Example: Counter-Controlled</h3>
+            <div class="code-block">
+<span class="type">int</span> count = <span class="number">1</span>;
+
+<span class="keyword">while</span> (count <= <span class="number">5</span>) {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Count: "</span> + count);
+    count++;
+}
+<span class="comment">// Output:</span>
+<span class="comment">// Count: 1</span>
+<span class="comment">// Count: 2</span>
+<span class="comment">// Count: 3</span>
+<span class="comment">// Count: 4</span>
+<span class="comment">// Count: 5</span>
+            </div>
+
+            <article class="java-concept">
+                <h4>When to Use while vs for</h4>
+                <ul>
+                    <li><strong>for loop:</strong> When you know the exact number of iterations (e.g., count from 1 to 100)</li>
+                    <li><strong>while loop:</strong> When the number of iterations depends on a condition (e.g., read until end of file, wait for user to enter "quit")</li>
+                </ul>
+            </article>
+
+            <div class="key-message">
+                <p><strong>Important:</strong> Always ensure the loop body changes something that will eventually make the condition false. Otherwise, you get an infinite loop!</p>
+            </div>
+        </section>
+
+        <!-- Section 8: do-while Loop -->
+        <section id="do-while" class="content-section">
+            <h2>8. The do-while Loop</h2>
+
+            <div class="definition">
+                <h3>Post-test Loop</h3>
+                <p>The <code class="code-inline">do-while</code> loop checks the condition <strong>after</strong> each iteration. This guarantees the body executes <strong>at least once</strong>, even if the condition is false from the start.</p>
+            </div>
+
+            <h3>Syntax</h3>
+            <div class="code-block">
+<span class="keyword">do</span> {
+    <span class="comment">// code to repeat (executes at least once)</span>
+} <span class="keyword">while</span> (condition);
+            </div>
+
+            <h3>Flow Diagram</h3>
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">do-while Loop Flow</h3>
+                </div>
+                <div class="compilation-flow">
+                    <div class="flow-step" style="background: linear-gradient(135deg, #4ade80, #16a34a); color: white;">
+                        Execute Body
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+                        Check Condition
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #fbbf24, #d97706); color: white;">
+                        true? Repeat
+                    </div>
+                </div>
+                <p class="diagram-note">Body executes first, then condition is checked. Guaranteed at least 1 execution.</p>
+            </div>
+
+            <h3>Example</h3>
+            <div class="code-block">
+<span class="type">int</span> num = <span class="number">1</span>;
+
+<span class="keyword">do</span> {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Number: "</span> + num);
+    num++;
+} <span class="keyword">while</span> (num <= <span class="number">3</span>);
+<span class="comment">// Output:</span>
+<span class="comment">// Number: 1</span>
+<span class="comment">// Number: 2</span>
+<span class="comment">// Number: 3</span>
+            </div>
+
+            <h3>Comparison: while vs do-while</h3>
+            <div class="code-block">
+<span class="comment">// while: condition checked FIRST — body may never run</span>
+<span class="type">int</span> x = <span class="number">10</span>;
+<span class="keyword">while</span> (x < <span class="number">5</span>) {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(x);  <span class="comment">// Never executes!</span>
+    x++;
+}
+
+<span class="comment">// do-while: body runs FIRST — always runs at least once</span>
+<span class="type">int</span> y = <span class="number">10</span>;
+<span class="keyword">do</span> {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(y);  <span class="comment">// Prints 10 once</span>
+    y++;
+} <span class="keyword">while</span> (y < <span class="number">5</span>);
+            </div>
+
+            <div class="tip-box">
+                <h4>When to Use do-while</h4>
+                <p>Use <code class="code-inline">do-while</code> when you need the code to run at least once, such as menu-driven programs where you display the menu before checking the user's choice.</p>
+            </div>
+        </section>
+
+        <!-- Section 9: Common Mistakes -->
+        <section id="common-mistakes" class="content-section">
+            <h2>9. Common Mistakes</h2>
+
+            <div class="warning-box">
+                <h4>Infinite Loops</h4>
+                <p>A loop that never ends because the condition never becomes false. Your program will freeze or run forever.</p>
+                <div class="code-block">
+<span class="comment">// BUG: i is never updated — infinite loop!</span>
+<span class="type">int</span> i = <span class="number">0</span>;
+<span class="keyword">while</span> (i < <span class="number">10</span>) {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(i);
+    <span class="comment">// Missing: i++;</span>
+}
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>Off-by-One Errors</h4>
+                <p>Looping one time too many or too few because of incorrect boundary conditions.</p>
+                <div class="code-block">
+<span class="comment">// Intended: print 1 to 10</span>
+<span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">1</span>; i < <span class="number">10</span>; i++) {  <span class="comment">// BUG: prints 1 to 9 only!</span>
+    <span class="class-name">System</span>.out.<span class="method">print</span>(i + <span class="string">" "</span>);
+}
+
+<span class="comment">// Fix: use <= 10</span>
+<span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">1</span>; i <= <span class="number">10</span>; i++) {  <span class="comment">// Correct: prints 1 to 10</span>
+    <span class="class-name">System</span>.out.<span class="method">print</span>(i + <span class="string">" "</span>);
+}
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>Using = Instead of ==</h4>
+                <p>A single <code class="code-inline">=</code> is assignment, not comparison. In conditions, always use <code class="code-inline">==</code> for equality checks.</p>
+                <div class="code-block">
+<span class="type">int</span> x = <span class="number">5</span>;
+
+<span class="comment">// BUG: This assigns 10 to x instead of comparing!</span>
+<span class="keyword">if</span> (x = <span class="number">10</span>) {  <span class="comment">// Compilation error in Java (not boolean)</span>
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Equal"</span>);
+}
+
+<span class="comment">// Correct: use == for comparison</span>
+<span class="keyword">if</span> (x == <span class="number">10</span>) {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Equal"</span>);
+}
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>Missing break in switch</h4>
+                <p>Without <code class="code-inline">break</code>, execution falls through to the next case.</p>
+                <div class="code-block">
+<span class="type">int</span> day = <span class="number">1</span>;
+<span class="keyword">switch</span> (day) {
+    <span class="keyword">case</span> <span class="number">1</span>:
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Sunday"</span>);
+        <span class="comment">// Missing break! Falls through to case 2</span>
+    <span class="keyword">case</span> <span class="number">2</span>:
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Monday"</span>);
+        <span class="keyword">break</span>;
+}
+<span class="comment">// Output: Sunday</span>
+<span class="comment">//         Monday  (unintended!)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section id="summary" class="content-section summary">
+            <h2>Summary and Key Takeaways</h2>
+
+            <h3>What We've Learned</h3>
+            <ol>
+                <li><strong>Selection statements control which code runs</strong> - if, if-else, and switch let the program make decisions based on conditions.</li>
+
+                <li><strong>if statements handle simple conditions</strong> - Execute a block only when the condition is true.</li>
+
+                <li><strong>if-else provides two paths</strong> - One block for true, another for false. Nested if-else handles multiple conditions.</li>
+
+                <li><strong>switch matches against specific values</strong> - Clean alternative to long if-else chains for discrete values. Always include break and default.</li>
+
+                <li><strong>for loops are counter-controlled</strong> - Best when iteration count is known. Combines init, condition, and update.</li>
+
+                <li><strong>while loops are condition-controlled</strong> - Check condition before executing. May execute zero times.</li>
+
+                <li><strong>do-while guarantees at least one execution</strong> - Checks condition after the body runs.</li>
+
+                <li><strong>Watch out for common mistakes</strong> - Infinite loops, off-by-one errors, = vs ==, and missing break statements.</li>
+            </ol>
+
+            <div class="key-message">
+                <p><strong>Looking Ahead:</strong> In Lecture 4, we'll explore Object-Oriented Programming (OOP), learning about classes, objects, and how to model real-world entities in Java.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <section id="credits">
+            <h2>Credits</h2>
+            <p>Content derived from "Java How to Program, 9th Edition"</p>
+        </section>
+
+        <p style="text-align: center; margin-top: 2rem;">
+            <a href="../index.html">&larr; Back to Course Home</a>
+        </p>
+    </footer>
+</body>
+</html>

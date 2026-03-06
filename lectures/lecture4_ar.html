@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحاضرة الرابعة: البرمجة كائنية التوجه - الفئات والكائنات</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <a href="lecture4.html" class="lang-button" title="Switch to English">English</a>
+    </div>
+
+    <header>
+        <h1>OOP: الفئات والكائنات</h1>
+        <p class="subtitle">المحاضرة الرابعة: مقدمة في البرمجة كائنية التوجه في جافا</p>
+    </header>
+
+    <nav class="table-of-contents no-print">
+        <h2>المحتويات</h2>
+        <ul>
+            <li><a href="#objectives">أهداف التعلم</a></li>
+            <li><a href="#what-is-oop">1. ما هي البرمجة كائنية التوجه؟</a></li>
+            <li><a href="#what-is-class">2. ما هي الفئة؟</a></li>
+            <li><a href="#what-is-object">3. ما هو الكائن؟</a></li>
+            <li><a href="#accessing-members">4. الوصول إلى أعضاء الفئة</a></li>
+            <li><a href="#instance-variables">5. متغيرات النسخة</a></li>
+            <li><a href="#accessors-mutators">6. الموصلات والمعدّلات</a></li>
+            <li><a href="#uml-diagram">7. مخطط فئة UML</a></li>
+            <li><a href="#object-interaction">8. تفاعل الكائنات</a></li>
+            <li><a href="#object-lifecycle">9. دورة حياة الكائن</a></li>
+            <li><a href="#common-mistakes">10. الأخطاء الشائعة</a></li>
+            <li><a href="#summary">الملخص</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Learning Objectives -->
+        <section id="objectives" class="learning-objectives">
+            <h2>أهداف التعلم</h2>
+            <p>بنهاية هذه المحاضرة، ستكون قادراً على:</p>
+            <ul>
+                <li>شرح مبادئ البرمجة كائنية التوجه</li>
+                <li>تعريف الفئات بالخصائص والدوال في جافا</li>
+                <li>إنشاء الكائنات باستخدام الكلمة المفتاحية <code class="code-inline">new</code></li>
+                <li>الوصول إلى أعضاء الكائن باستخدام عامل النقطة</li>
+                <li>تنفيذ الموصلات (getters) والمعدّلات (setters) للتغليف</li>
+            </ul>
+        </section>
+
+        <!-- Section 1: What is OOP? -->
+        <section id="what-is-oop" class="content-section">
+            <h2>1. ما هي البرمجة كائنية التوجه؟</h2>
+
+            <div class="definition">
+                <h3>البرمجة كائنية التوجه</h3>
+                <p><strong>البرمجة كائنية التوجه (OOP)</strong> هي منهجية برمجية تبني البرمجيات حول كائنات تمثل العالم الحقيقي. كل كائن يجمع بين <strong>الخصائص</strong> (البيانات) و<strong>السلوكيات</strong> (الدوال) في وحدة واحدة.</p>
+            </div>
+
+            <h3>OOP مقابل البرمجة الإجرائية</h3>
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">نماذج البرمجة</h3>
+                </div>
+                <div class="jvm-architecture" style="flex-direction: row; justify-content: center; flex-wrap: wrap; gap: 2rem;">
+                    <div class="jvm-layer layer-source" style="max-width: 280px;">
+                        <strong>الإجرائية</strong><br>
+                        <small>التركيز على الدوال/الإجراءات.<br>البيانات والدوال منفصلة.</small>
+                    </div>
+                    <div class="jvm-layer layer-jvm" style="max-width: 280px;">
+                        <strong>كائنية التوجه</strong><br>
+                        <small>التركيز على الكائنات.<br>البيانات والدوال مدمجة.</small>
+                    </div>
+                </div>
+            </div>
+
+            <article class="java-concept">
+                <h4>تشبيه من العالم الحقيقي</h4>
+                <p>فكر في <strong>سيارة</strong> ككائن:</p>
+                <ul>
+                    <li><strong>الخصائص (البيانات):</strong> اللون، الطراز، السرعة، مستوى الوقود</li>
+                    <li><strong>السلوكيات (الدوال):</strong> ()accelerate، ()brake، ()turn، ()refuel</li>
+                </ul>
+                <p>البرمجة كائنية التوجه تتيح لنا نمذجة هذه البنية نفسها في الكود.</p>
+            </article>
+
+            <div class="key-message">
+                <p><strong>الفكرة الأساسية:</strong> البرمجة كائنية التوجه تنظم الكود في كائنات تحتوي على البيانات والعمليات التي تعمل على تلك البيانات. هذا يجعل البرامج أسهل في التصميم والصيانة والتوسيع.</p>
+            </div>
+        </section>
+
+        <!-- Section 2: What is a Class? -->
+        <section id="what-is-class" class="content-section">
+            <h2>2. ما هي الفئة؟</h2>
+
+            <div class="definition">
+                <h3>الفئة كمخطط</h3>
+                <p><strong>الفئة</strong> هي مخطط أو قالب يحدد الخصائص والدوال التي ستمتلكها كائناتها. الفئة نفسها ليست كائناً؛ بل تصف كيف ستبدو الكائنات من ذلك النوع.</p>
+            </div>
+
+            <h3>بنية الفئة</h3>
+            <div class="code-block">
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="class-name">Employee</span> {
+    <span class="comment">// الخصائص (متغيرات النسخة)</span>
+    <span class="keyword">private</span> <span class="class-name">String</span> name;
+    <span class="keyword">private</span> <span class="type">int</span> age;
+    <span class="keyword">private</span> <span class="type">double</span> salary;
+
+    <span class="comment">// المُنشئ</span>
+    <span class="keyword">public</span> <span class="method">Employee</span>(<span class="class-name">String</span> name, <span class="type">int</span> age, <span class="type">double</span> salary) {
+        <span class="keyword">this</span>.name = name;
+        <span class="keyword">this</span>.age = age;
+        <span class="keyword">this</span>.salary = salary;
+    }
+
+    <span class="comment">// دالة</span>
+    <span class="keyword">public</span> <span class="type">void</span> <span class="method">displayInfo</span>() {
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"الاسم: "</span> + name);
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"العمر: "</span> + age);
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"الراتب: "</span> + salary);
+    }
+}
+            </div>
+
+            <article class="java-concept">
+                <h4>مكونات الفئة</h4>
+                <ul>
+                    <li><strong>اسم الفئة:</strong> معرّف يتبع اتفاقية PascalCase (مثلاً: <code class="code-inline">Employee</code>)</li>
+                    <li><strong>الخصائص (الحقول):</strong> متغيرات تخزن حالة الكائن</li>
+                    <li><strong>المُنشئ:</strong> دالة خاصة تهيّئ الكائنات الجديدة</li>
+                    <li><strong>الدوال:</strong> عمليات تحدد سلوك الكائن</li>
+                </ul>
+            </article>
+
+            <div class="tip-box">
+                <h4>فئة واحدة لكل ملف</h4>
+                <p>بالاتفاقية، كل فئة عامة تكون في ملف <code class="code-inline">.java</code> خاص بها بنفس اسم الفئة. فئة <code class="code-inline">Employee</code> تكون في ملف <code class="code-inline">Employee.java</code>.</p>
+            </div>
+        </section>
+
+        <!-- Section 3: What is an Object? -->
+        <section id="what-is-object" class="content-section">
+            <h2>3. ما هو الكائن؟</h2>
+
+            <div class="definition">
+                <h3>الكائن = نسخة من الفئة</h3>
+                <p><strong>الكائن</strong> هو نسخة محددة من فئة. إذا كانت الفئة هي المخطط، فالكائن هو المنزل الفعلي المبني من ذلك المخطط. كل كائن لديه نسخته الخاصة من الخصائص المعرّفة في الفئة.</p>
+            </div>
+
+            <h3>إنشاء الكائنات باستخدام <code class="code-inline">new</code></h3>
+            <div class="code-block">
+<span class="comment">// إنشاء كائنات من فئة Employee</span>
+<span class="class-name">Employee</span> emp1 = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"أحمد"</span>, <span class="number">30</span>, <span class="number">5000.0</span>);
+<span class="class-name">Employee</span> emp2 = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"سارة"</span>, <span class="number">25</span>, <span class="number">4500.0</span>);
+            </div>
+
+            <h3>تدفق إنشاء الكائن</h3>
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">كيف تُنشأ الكائنات</h3>
+                </div>
+                <div class="compilation-flow">
+                    <div class="flow-step" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+                        تعريف المتغير
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #f89820, #b07219); color: white;">
+                        الكلمة المفتاحية new
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #4ade80, #16a34a); color: white;">
+                        استدعاء المُنشئ
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #f472b6, #db2777); color: white;">
+                        كائن في الذاكرة
+                    </div>
+                </div>
+                <p class="diagram-note">الكلمة المفتاحية new تخصص الذاكرة والمُنشئ يهيّئ الكائن</p>
+            </div>
+
+            <article class="java-concept">
+                <h4>كائنات متعددة، فئة واحدة</h4>
+                <p>يمكنك إنشاء عدد غير محدود من الكائنات من نفس الفئة. كل كائن مستقل وله بياناته الخاصة.</p>
+                <div class="code-block">
+<span class="class-name">Employee</span> emp1 = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"أحمد"</span>, <span class="number">30</span>, <span class="number">5000.0</span>);
+<span class="class-name">Employee</span> emp2 = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"سارة"</span>, <span class="number">25</span>, <span class="number">4500.0</span>);
+<span class="class-name">Employee</span> emp3 = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"عمر"</span>, <span class="number">28</span>, <span class="number">4800.0</span>);
+
+<span class="comment">// كل كائن له اسمه وعمره وراتبه الخاص</span>
+emp1.<span class="method">displayInfo</span>();  <span class="comment">// معلومات أحمد</span>
+emp2.<span class="method">displayInfo</span>();  <span class="comment">// معلومات سارة</span>
+                </div>
+            </article>
+        </section>
+
+        <!-- Section 4: Accessing Class Members -->
+        <section id="accessing-members" class="content-section">
+            <h2>4. الوصول إلى أعضاء الفئة</h2>
+
+            <div class="definition">
+                <h3>عامل النقطة</h3>
+                <p><strong>عامل النقطة</strong> (<code class="code-inline">.</code>) يُستخدم للوصول إلى أعضاء الكائن (الخصائص والدوال). الصيغة هي <code class="code-inline">objectName.memberName</code>.</p>
+            </div>
+
+            <h3>الوصول إلى الدوال</h3>
+            <div class="code-block">
+<span class="comment">// استدعاء دالة على كائن</span>
+emp1.<span class="method">displayInfo</span>();
+
+<span class="comment">// استدعاء دالة تُرجع قيمة</span>
+<span class="class-name">String</span> name = emp1.<span class="method">getName</span>();
+<span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"الاسم: "</span> + name);
+            </div>
+
+            <h3>الوصول إلى الحقول العامة (غير مستحسن)</h3>
+            <div class="code-block">
+<span class="comment">// إذا كان الحقل عاماً (غير مستحسن)</span>
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="class-name">Point</span> {
+    <span class="keyword">public</span> <span class="type">int</span> x;
+    <span class="keyword">public</span> <span class="type">int</span> y;
+}
+
+<span class="class-name">Point</span> p = <span class="keyword">new</span> <span class="class-name">Point</span>();
+p.x = <span class="number">10</span>;   <span class="comment">// وصول مباشر للحقل</span>
+p.y = <span class="number">20</span>;
+<span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"("</span> + p.x + <span class="string">", "</span> + p.y + <span class="string">")"</span>);
+            </div>
+
+            <div class="warning-box">
+                <h4>لماذا لا نستخدم الحقول العامة؟</h4>
+                <p>جعل الحقول <code class="code-inline">public</code> يسمح لأي شخص بتغيير البيانات بدون تحقق. استخدم حقول <code class="code-inline">private</code> مع getters/setters بدلاً من ذلك (انظر القسم 6).</p>
+            </div>
+        </section>
+
+        <!-- Section 5: Instance Variables -->
+        <section id="instance-variables" class="content-section">
+            <h2>5. متغيرات النسخة</h2>
+
+            <div class="definition">
+                <h3>حالة الكائن</h3>
+                <p><strong>متغيرات النسخة</strong> (وتسمى أيضاً الحقول) تخزن حالة الكائن. كل كائن لديه نسخته الخاصة من متغيرات النسخة، لذا تغيير بيانات كائن لا يؤثر على آخر.</p>
+            </div>
+
+            <h3>تعريف متغيرات النسخة</h3>
+            <div class="code-block">
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="class-name">Student</span> {
+    <span class="comment">// متغيرات النسخة (خاصة للتغليف)</span>
+    <span class="keyword">private</span> <span class="class-name">String</span> name;
+    <span class="keyword">private</span> <span class="type">int</span> id;
+    <span class="keyword">private</span> <span class="type">double</span> gpa;
+
+    <span class="comment">// المُنشئ</span>
+    <span class="keyword">public</span> <span class="method">Student</span>(<span class="class-name">String</span> name, <span class="type">int</span> id) {
+        <span class="keyword">this</span>.name = name;
+        <span class="keyword">this</span>.id = id;
+        <span class="keyword">this</span>.gpa = <span class="number">0.0</span>;  <span class="comment">// المعدل التراكمي الافتراضي</span>
+    }
+}
+            </div>
+
+            <article class="java-concept">
+                <h4>متغيرات النسخة مقابل المتغيرات المحلية</h4>
+                <ul>
+                    <li><strong>متغيرات النسخة:</strong> تُعرَّف في الفئة (خارج الدوال). كل كائن يحصل على نسخته. لها قيم افتراضية (0، false، null).</li>
+                    <li><strong>المتغيرات المحلية:</strong> تُعرَّف داخل الدوال. توجد فقط أثناء تنفيذ الدالة. يجب تهيئتها قبل الاستخدام.</li>
+                </ul>
+                <div class="code-block">
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="class-name">Example</span> {
+    <span class="keyword">private</span> <span class="type">int</span> count;   <span class="comment">// متغير نسخة (افتراضي: 0)</span>
+
+    <span class="keyword">public</span> <span class="type">void</span> <span class="method">doSomething</span>() {
+        <span class="type">int</span> temp = <span class="number">10</span>;   <span class="comment">// متغير محلي (يجب تهيئته)</span>
+        count += temp;
+    }
+}
+                </div>
+            </article>
+
+            <div class="key-message">
+                <p><strong>أفضل ممارسة:</strong> عرّف دائماً متغيرات النسخة كـ <code class="code-inline">private</code> لحماية الحالة الداخلية للكائن. هذا مبدأ أساسي في التغليف.</p>
+            </div>
+        </section>
+
+        <!-- Section 6: Accessors & Mutators -->
+        <section id="accessors-mutators" class="content-section">
+            <h2>6. الموصلات والمعدّلات</h2>
+
+            <div class="definition">
+                <h3>Getters و Setters</h3>
+                <p><strong>الموصلات (getters)</strong> هي دوال تُرجع قيمة حقل خاص. <strong>المعدّلات (setters)</strong> هي دوال تعدّل قيمة حقل خاص. معاً، توفر وصولاً متحكماً إلى بيانات الكائن.</p>
+            </div>
+
+            <h3>مثال مع Getters و Setters</h3>
+            <div class="code-block">
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="class-name">Employee</span> {
+    <span class="keyword">private</span> <span class="class-name">String</span> name;
+    <span class="keyword">private</span> <span class="type">double</span> salary;
+
+    <span class="comment">// المُنشئ</span>
+    <span class="keyword">public</span> <span class="method">Employee</span>(<span class="class-name">String</span> name, <span class="type">double</span> salary) {
+        <span class="keyword">this</span>.name = name;
+        <span class="keyword">this</span>.<span class="method">setSalary</span>(salary);  <span class="comment">// استخدام setter للتحقق</span>
+    }
+
+    <span class="comment">// Getter (موصل) للاسم</span>
+    <span class="keyword">public</span> <span class="class-name">String</span> <span class="method">getName</span>() {
+        <span class="keyword">return</span> name;
+    }
+
+    <span class="comment">// Setter (معدّل) للاسم</span>
+    <span class="keyword">public</span> <span class="type">void</span> <span class="method">setName</span>(<span class="class-name">String</span> name) {
+        <span class="keyword">this</span>.name = name;
+    }
+
+    <span class="comment">// Getter للراتب</span>
+    <span class="keyword">public</span> <span class="type">double</span> <span class="method">getSalary</span>() {
+        <span class="keyword">return</span> salary;
+    }
+
+    <span class="comment">// Setter للراتب مع تحقق</span>
+    <span class="keyword">public</span> <span class="type">void</span> <span class="method">setSalary</span>(<span class="type">double</span> salary) {
+        <span class="keyword">if</span> (salary >= <span class="number">0</span>) {
+            <span class="keyword">this</span>.salary = salary;
+        } <span class="keyword">else</span> {
+            <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"خطأ: الراتب لا يمكن أن يكون سالباً!"</span>);
+        }
+    }
+}
+            </div>
+
+            <h3>استخدام Getters و Setters</h3>
+            <div class="code-block">
+<span class="class-name">Employee</span> emp = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"أحمد"</span>, <span class="number">5000.0</span>);
+
+<span class="comment">// قراءة القيم باستخدام getters</span>
+<span class="class-name">System</span>.out.<span class="method">println</span>(emp.<span class="method">getName</span>());     <span class="comment">// أحمد</span>
+<span class="class-name">System</span>.out.<span class="method">println</span>(emp.<span class="method">getSalary</span>());   <span class="comment">// 5000.0</span>
+
+<span class="comment">// تعديل القيم باستخدام setters</span>
+emp.<span class="method">setName</span>(<span class="string">"أحمد علي"</span>);
+emp.<span class="method">setSalary</span>(<span class="number">5500.0</span>);
+
+emp.<span class="method">setSalary</span>(-<span class="number">100</span>);  <span class="comment">// خطأ: الراتب لا يمكن أن يكون سالباً!</span>
+            </div>
+
+            <div class="tip-box">
+                <h4>لماذا نستخدم Getters/Setters؟</h4>
+                <p><strong>التحقق:</strong> يمكن لـ Setters التحقق من صحة البيانات قبل قبولها.<br>
+                <strong>التحكم:</strong> أنت تقرر ما يمكن قراءته وما يمكن تغييره.<br>
+                <strong>المرونة:</strong> يمكنك تغيير التمثيل الداخلي بدون التأثير على الكود الذي يستخدم الفئة.</p>
+            </div>
+        </section>
+
+        <!-- Section 7: UML Class Diagram -->
+        <section id="uml-diagram" class="content-section">
+            <h2>7. مخطط فئة UML</h2>
+
+            <div class="definition">
+                <h3>التمثيل المرئي للفئة</h3>
+                <p>مخططات فئة <strong>UML (لغة النمذجة الموحدة)</strong> توفر طريقة قياسية لتصور بنية الفئة. تعرض اسم الفئة والخصائص والدوال في مربع مكون من ثلاثة أقسام.</p>
+            </div>
+
+            <h3>بنية مخطط UML</h3>
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">فئة Employee - مخطط UML</h3>
+                </div>
+                <div class="jvm-architecture" style="max-width: 400px; margin: 0 auto;">
+                    <div class="jvm-layer layer-compiler" style="border-bottom: 2px solid #e2e8f0; text-align: center;">
+                        <strong>Employee</strong>
+                    </div>
+                    <div class="jvm-layer layer-source" style="border-bottom: 2px solid #e2e8f0; text-align: left; font-family: monospace; font-size: 0.9em; direction: ltr;">
+                        - name: String<br>
+                        - age: int<br>
+                        - salary: double
+                    </div>
+                    <div class="jvm-layer layer-jvm" style="text-align: left; font-family: monospace; font-size: 0.9em; direction: ltr;">
+                        + Employee(name, age, salary)<br>
+                        + getName(): String<br>
+                        + setName(name): void<br>
+                        + getSalary(): double<br>
+                        + setSalary(salary): void<br>
+                        + displayInfo(): void
+                    </div>
+                </div>
+            </div>
+
+            <article class="java-concept">
+                <h4>ترميز UML</h4>
+                <ul>
+                    <li><strong>- (سالب):</strong> محدد الوصول <code class="code-inline">private</code></li>
+                    <li><strong>+ (موجب):</strong> محدد الوصول <code class="code-inline">public</code></li>
+                    <li><strong># (شباك):</strong> محدد الوصول <code class="code-inline">protected</code></li>
+                    <li><strong>القسم العلوي:</strong> اسم الفئة</li>
+                    <li><strong>القسم الأوسط:</strong> الخصائص (الحقول)</li>
+                    <li><strong>القسم السفلي:</strong> الدوال (العمليات)</li>
+                </ul>
+            </article>
+        </section>
+
+        <!-- Section 8: Object Interaction -->
+        <section id="object-interaction" class="content-section">
+            <h2>8. تفاعل الكائنات</h2>
+
+            <div class="definition">
+                <h3>الكائنات تعمل معاً</h3>
+                <p>في البرامج الحقيقية، تتفاعل الكائنات مع بعضها البعض عن طريق استدعاء الدوال وتمرير البيانات. يمكن لكائن أن يستخدم كائناً آخر كمعامل أو قيمة مُرجعة أو حقل.</p>
+            </div>
+
+            <h3>مثال: القسم والموظف</h3>
+            <div class="code-block">
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="class-name">Department</span> {
+    <span class="keyword">private</span> <span class="class-name">String</span> name;
+    <span class="keyword">private</span> <span class="class-name">Employee</span> manager;
+
+    <span class="keyword">public</span> <span class="method">Department</span>(<span class="class-name">String</span> name, <span class="class-name">Employee</span> manager) {
+        <span class="keyword">this</span>.name = name;
+        <span class="keyword">this</span>.manager = manager;
+    }
+
+    <span class="keyword">public</span> <span class="type">void</span> <span class="method">displayDepartment</span>() {
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"القسم: "</span> + name);
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"المدير: "</span> + manager.<span class="method">getName</span>());
+    }
+}
+            </div>
+
+            <h3>استخدام كائنات متعددة</h3>
+            <div class="code-block">
+<span class="comment">// إنشاء كائنات Employee</span>
+<span class="class-name">Employee</span> ahmed = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"أحمد"</span>, <span class="number">35</span>, <span class="number">8000.0</span>);
+<span class="class-name">Employee</span> sara = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"سارة"</span>, <span class="number">28</span>, <span class="number">6000.0</span>);
+
+<span class="comment">// إنشاء Department مع Employee كمدير</span>
+<span class="class-name">Department</span> it = <span class="keyword">new</span> <span class="class-name">Department</span>(<span class="string">"تقنية المعلومات"</span>, ahmed);
+<span class="class-name">Department</span> hr = <span class="keyword">new</span> <span class="class-name">Department</span>(<span class="string">"الموارد البشرية"</span>, sara);
+
+it.<span class="method">displayDepartment</span>();
+<span class="comment">// المخرج:</span>
+<span class="comment">// القسم: تقنية المعلومات</span>
+<span class="comment">// المدير: أحمد</span>
+            </div>
+
+            <div class="key-message">
+                <p><strong>مفهوم رئيسي:</strong> يمكن للكائنات أن تحتوي على مراجع لكائنات أخرى. هكذا ننمذج العلاقات بين كيانات العالم الحقيقي في الكود.</p>
+            </div>
+        </section>
+
+        <!-- Section 9: Object Lifecycle -->
+        <section id="object-lifecycle" class="content-section">
+            <h2>9. دورة حياة الكائن</h2>
+
+            <div class="definition">
+                <h3>إنشاء واستخدام الكائنات في البرامج</h3>
+                <p>يمكن إنشاء الكائنات في أي مكان في الكود: في الحلقات، في استدعاءات الدوال، أو كقيم مؤقتة. فهم متى تُنشأ الكائنات ومتى تصبح مؤهلة لجمع القمامة يساعدك في كتابة برامج فعالة.</p>
+            </div>
+
+            <h3>الكائنات في الحلقات</h3>
+            <div class="code-block">
+<span class="comment">// إنشاء كائنات متعددة في حلقة</span>
+<span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">1</span>; i <= <span class="number">3</span>; i++) {
+    <span class="class-name">Employee</span> emp = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"موظف"</span> + i, <span class="number">20</span> + i, <span class="number">3000.0</span> + i * <span class="number">500</span>);
+    emp.<span class="method">displayInfo</span>();
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"---"</span>);
+}
+<span class="comment">// ينشئ 3 كائنات Employee منفصلة</span>
+            </div>
+
+            <h3>تدفق دورة حياة الكائن</h3>
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">دورة حياة الكائن</h3>
+                </div>
+                <div class="compilation-flow">
+                    <div class="flow-step" style="background: linear-gradient(135deg, #22d3ee, #0891b2); color: white;">
+                        التعريف
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #4ade80, #16a34a); color: white;">
+                        الإنشاء (new)
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #f89820, #b07219); color: white;">
+                        الاستخدام
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #f87171, #dc2626); color: white;">
+                        جمع القمامة
+                    </div>
+                </div>
+                <p class="diagram-note">عندما لا يشير أي متغير إلى كائن، يصبح مؤهلاً لجمع القمامة</p>
+            </div>
+
+            <article class="java-concept">
+                <h4>الكائنات المؤقتة</h4>
+                <p>أحياناً تُستخدم الكائنات لفترة قصيرة ولا تُخزَّن في متغير:</p>
+                <div class="code-block">
+<span class="comment">// كائن مؤقت — يُستخدم فوراً، ثم يصبح مؤهلاً لجمع القمامة</span>
+<span class="class-name">System</span>.out.<span class="method">println</span>(<span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"مؤقت"</span>, <span class="number">20</span>, <span class="number">0</span>).<span class="method">getName</span>());
+
+<span class="comment">// إعادة إسناد مرجع — الكائن القديم يصبح مؤهلاً لجمع القمامة</span>
+<span class="class-name">Employee</span> emp = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"أ"</span>, <span class="number">25</span>, <span class="number">3000</span>);
+emp = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"ب"</span>, <span class="number">30</span>, <span class="number">4000</span>);  <span class="comment">// كائن "أ" أصبح الآن غير قابل للوصول</span>
+                </div>
+            </article>
+        </section>
+
+        <!-- Section 10: Common Mistakes -->
+        <section id="common-mistakes" class="content-section">
+            <h2>10. الأخطاء الشائعة</h2>
+
+            <div class="warning-box">
+                <h4>نسيان الكلمة المفتاحية <code class="code-inline">new</code></h4>
+                <p>تعريف متغير لا ينشئ كائناً. يجب استخدام <code class="code-inline">new</code> لإنشائه.</p>
+                <div class="code-block">
+<span class="comment">// خطأ: emp هو null — لم يتم إنشاء كائن!</span>
+<span class="class-name">Employee</span> emp;
+emp.<span class="method">displayInfo</span>();  <span class="comment">// NullPointerException!</span>
+
+<span class="comment">// الإصلاح: استخدم new لإنشاء كائن</span>
+<span class="class-name">Employee</span> emp = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"أحمد"</span>, <span class="number">30</span>, <span class="number">5000</span>);
+emp.<span class="method">displayInfo</span>();  <span class="comment">// يعمل بشكل صحيح</span>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>الوصول إلى الأعضاء الخاصة مباشرة</h4>
+                <p>لا يمكن الوصول إلى الحقول الخاصة من خارج الفئة.</p>
+                <div class="code-block">
+<span class="class-name">Employee</span> emp = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"أحمد"</span>, <span class="number">30</span>, <span class="number">5000</span>);
+
+<span class="comment">// خطأ: لا يمكن الوصول إلى حقل خاص!</span>
+<span class="class-name">System</span>.out.<span class="method">println</span>(emp.name);  <span class="comment">// خطأ ترجمة!</span>
+
+<span class="comment">// الإصلاح: استخدم دالة getter</span>
+<span class="class-name">System</span>.out.<span class="method">println</span>(emp.<span class="method">getName</span>());  <span class="comment">// صحيح</span>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>الخلط بين الفئة والكائن</h4>
+                <p>الفئة هي قالب؛ الكائن هو نسخة. لا يمكنك استدعاء دوال النسخة على اسم الفئة.</p>
+                <div class="code-block">
+<span class="comment">// خطأ: لا يمكن استدعاء دالة نسخة على اسم الفئة</span>
+<span class="class-name">Employee</span>.<span class="method">displayInfo</span>();  <span class="comment">// خطأ ترجمة!</span>
+
+<span class="comment">// الإصلاح: استدعاء على كائن</span>
+<span class="class-name">Employee</span> emp = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"أحمد"</span>, <span class="number">30</span>, <span class="number">5000</span>);
+emp.<span class="method">displayInfo</span>();  <span class="comment">// صحيح</span>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>عدم استخدام <code class="code-inline">this</code> عند الحاجة</h4>
+                <p>عندما يكون للمعامل نفس اسم متغير النسخة، استخدم <code class="code-inline">this</code> للتمييز بينهما.</p>
+                <div class="code-block">
+<span class="comment">// خطأ: المعامل يحجب متغير النسخة</span>
+<span class="keyword">public</span> <span class="type">void</span> <span class="method">setName</span>(<span class="class-name">String</span> name) {
+    name = name;  <span class="comment">// يسند المعامل لنفسه — لا يفعل شيئاً!</span>
+}
+
+<span class="comment">// الإصلاح: استخدم this للإشارة إلى متغير النسخة</span>
+<span class="keyword">public</span> <span class="type">void</span> <span class="method">setName</span>(<span class="class-name">String</span> name) {
+    <span class="keyword">this</span>.name = name;  <span class="comment">// صحيح: يسند المعامل للحقل</span>
+}
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section id="summary" class="content-section summary">
+            <h2>الملخص والنقاط الرئيسية</h2>
+
+            <h3>ما تعلمناه</h3>
+            <ol>
+                <li><strong>البرمجة كائنية التوجه تبني البرمجيات حول الكائنات</strong> - الكائنات تجمع البيانات (الخصائص) والسلوك (الدوال) في وحدة واحدة.</li>
+
+                <li><strong>الفئة هي مخطط</strong> - تحدد البنية والسلوك الذي ستمتلكه الكائنات من ذلك النوع.</li>
+
+                <li><strong>الكائنات هي نسخ من الفئات</strong> - تُنشأ باستخدام الكلمة المفتاحية <code class="code-inline">new</code>، كل كائن لديه نسخته الخاصة من متغيرات النسخة.</li>
+
+                <li><strong>عامل النقطة يصل إلى الأعضاء</strong> - استخدم <code class="code-inline">object.method()</code> أو <code class="code-inline">object.field</code> للتفاعل مع كائن.</li>
+
+                <li><strong>متغيرات النسخة تخزن حالة الكائن</strong> - عرّفها <code class="code-inline">private</code> للتغليف.</li>
+
+                <li><strong>Getters و Setters توفر وصولاً متحكماً</strong> - تسمح بالتحقق وحماية البيانات الداخلية.</li>
+
+                <li><strong>مخططات UML تصوّر بنية الفئة</strong> - ترميز قياسي مع - و+ و# لمحددات الوصول.</li>
+
+                <li><strong>الكائنات يمكن أن تتفاعل مع بعضها</strong> - يمكن لكائن أن يحمل مرجعاً لكائن آخر، مما ينمذج العلاقات الواقعية.</li>
+
+                <li><strong>الكائنات لها دورة حياة</strong> - الإنشاء والاستخدام وجمع القمامة عندما لا يُشار إليها.</li>
+
+                <li><strong>تجنب أخطاء OOP الشائعة</strong> - نسيان new، الوصول إلى الأعضاء الخاصة مباشرة، الخلط بين الفئة والكائن.</li>
+            </ol>
+
+            <div class="key-message">
+                <p><strong>التطلع إلى الأمام:</strong> في المحاضرة الخامسة، سنتعمق أكثر في الدوال، ونتعلم عن المعاملات والقيم المُرجعة وتحميل الدوال الزائد وكيفية تنظيم السلوك بفعالية في الفئات.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <section id="credits">
+            <h2>المصادر</h2>
+            <p>المحتوى مشتق من "Java How to Program, 9th Edition"</p>
+        </section>
+
+        <p style="text-align: center; margin-top: 2rem;">
+            <a href="../index_ar.html">→ العودة إلى الصفحة الرئيسية</a>
+        </p>
+    </footer>
+</body>
+</html>

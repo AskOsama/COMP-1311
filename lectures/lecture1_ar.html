@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحاضرة الأولى: مقدمة في جافا</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <a href="lecture1.html" class="lang-button" title="Switch to English">English</a>
+    </div>
+
+    <header>
+        <h1>مقدمة في جافا</h1>
+        <p class="subtitle">المحاضرة الأولى: أساسيات برمجة جافا</p>
+    </header>
+
+    <nav class="table-of-contents no-print">
+        <h2>المحتويات</h2>
+        <ul>
+            <li><a href="#objectives">أهداف التعلم</a></li>
+            <li><a href="#why-java">1. لماذا ندرس جافا؟</a></li>
+            <li><a href="#java-platform">2. مكونات منصة جافا</a></li>
+            <li><a href="#compilation">3. كيف تُنفذ برامج جافا</a></li>
+            <li><a href="#first-program">4. برنامجك الأول في جافا</a></li>
+            <li><a href="#structure">5. تفاصيل بنية البرنامج</a></li>
+            <li><a href="#data-types">6. المتغيرات وأنواع البيانات</a></li>
+            <li><a href="#operators">7. نظرة عامة على العمليات</a></li>
+            <li><a href="#oop-intro">8. الطبيعة كائنية التوجه لجافا</a></li>
+            <li><a href="#summary">الملخص</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Learning Objectives -->
+        <section id="objectives" class="learning-objectives">
+            <h2>أهداف التعلم</h2>
+            <p>بنهاية هذه المحاضرة، ستكون قادراً على:</p>
+            <ul>
+                <li>شرح لماذا جافا لغة برمجة شائعة</li>
+                <li>تحديد مكونات منصة جافا (JDK, JRE, JVM)</li>
+                <li>فهم كيف تحقق جافا استقلالية المنصة</li>
+                <li>كتابة وترجمة وتشغيل برنامج جافا بسيط</li>
+                <li>تحديد البنية الأساسية لبرنامج جافا</li>
+                <li>التعرف على أنواع البيانات الأولية في جافا</li>
+                <li>فهم الطبيعة كائنية التوجه لجافا</li>
+            </ul>
+        </section>
+
+        <!-- Section 1: Why Study Java? -->
+        <section id="why-java" class="content-section">
+            <h2>1. لماذا ندرس جافا؟</h2>
+
+            <div class="definition">
+                <h3>ما هي جافا؟</h3>
+                <p><strong>جافا</strong> هي لغة برمجة عالية المستوى، كائنية التوجه، مستقلة عن المنصة، طورتها شركة Sun Microsystems (الآن Oracle) في عام 1995.</p>
+            </div>
+
+            <h3>الميزات الرئيسية لجافا</h3>
+            <ul>
+                <li><strong>مستقلة عن المنصة:</strong> "اكتب مرة، شغّل في أي مكان" - برامج جافا تعمل على أي جهاز يحتوي على JVM</li>
+                <li><strong>كائنية التوجه:</strong> كل شيء هو كائن له بيانات وسلوك</li>
+                <li><strong>آمنة:</strong> ميزات أمان مدمجة تمنع الوصول غير المصرح به</li>
+                <li><strong>متينة:</strong> إدارة ذاكرة قوية ومعالجة استثناءات</li>
+                <li><strong>قابلة للنقل:</strong> نفس البايت كود يعمل على جميع المنصات</li>
+                <li><strong>متعددة الخيوط:</strong> دعم مدمج للبرمجة المتزامنة</li>
+            </ul>
+
+            <div class="key-message">
+                <p><strong>الاعتماد الصناعي:</strong> جافا تستخدم من قبل ملايين المطورين حول العالم وتشغل تطبيقات المؤسسات وتطبيقات أندرويد وخدمات الويب وأكثر. وهي دائماً في مقدمة لغات البرمجة.</p>
+            </div>
+        </section>
+
+        <!-- Section 2: Java Platform Components -->
+        <section id="java-platform" class="content-section">
+            <h2>2. مكونات منصة جافا</h2>
+
+            <p>تتكون منصة جافا من عدة مكونات رئيسية:</p>
+
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">العلاقة بين JDK و JRE و JVM</h3>
+                </div>
+                <div class="jvm-architecture">
+                    <div class="jvm-layer layer-source" style="max-width: 600px;">
+                        <strong>JDK (حزمة تطوير جافا)</strong><br>
+                        <small>مترجم javac + أدوات تصحيح + مكتبات التطوير</small>
+                    </div>
+                    <div class="jvm-layer layer-compiler" style="max-width: 500px;">
+                        <strong>JRE (بيئة تشغيل جافا)</strong><br>
+                        <small>مكتبات فئات جافا + مكونات وقت التشغيل</small>
+                    </div>
+                    <div class="jvm-layer layer-jvm" style="max-width: 400px;">
+                        <strong>JVM (الآلة الافتراضية لجافا)</strong><br>
+                        <small>تنفذ البايت كود على نظام المضيف</small>
+                    </div>
+                </div>
+                <p class="diagram-note">JDK يحتوي على JRE، الذي يحتوي على JVM</p>
+            </div>
+
+            <article class="java-concept">
+                <h4>JDK (حزمة تطوير جافا)</h4>
+                <p>بيئة التطوير الكاملة لبناء تطبيقات جافا:</p>
+                <ul>
+                    <li><code class="code-inline">javac</code> - مترجم جافا</li>
+                    <li><code class="code-inline">java</code> - مفسر جافا</li>
+                    <li><code class="code-inline">javadoc</code> - مولد التوثيق</li>
+                    <li>مكتبات وأدوات التطوير</li>
+                </ul>
+            </article>
+
+            <article class="java-concept">
+                <h4>JRE (بيئة تشغيل جافا)</h4>
+                <p>مطلوب لتشغيل تطبيقات جافا (لكن ليس لتطويرها):</p>
+                <ul>
+                    <li>مكتبات فئات جافا</li>
+                    <li>مكونات وقت التشغيل</li>
+                    <li>JVM</li>
+                </ul>
+            </article>
+
+            <article class="java-concept">
+                <h4>JVM (الآلة الافتراضية لجافا)</h4>
+                <p>قلب قدرة جافا "اكتب مرة، شغّل في أي مكان":</p>
+                <ul>
+                    <li>تنفذ بايت كود جافا</li>
+                    <li>توفر استقلالية المنصة</li>
+                    <li>تدير الذاكرة (جمع القمامة)</li>
+                    <li>كل نظام تشغيل له تنفيذ JVM خاص به</li>
+                </ul>
+            </article>
+
+            <div class="tip-box">
+                <h4>نقطة مهمة</h4>
+                <p><strong>JRE = JVM + مكتبات الفئات</strong><br>
+                <strong>JDK = JRE + أدوات المطور</strong></p>
+            </div>
+        </section>
+
+        <!-- Section 3: How Java Programs Execute -->
+        <section id="compilation" class="content-section">
+            <h2>3. كيف تُنفذ برامج جافا</h2>
+
+            <p>تستخدم جافا عملية ترجمة من خطوتين تمكن من استقلالية المنصة:</p>
+
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">تدفق ترجمة وتنفيذ جافا</h3>
+                </div>
+                <div class="compilation-flow">
+                    <div class="flow-step" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+                        📝 الكود المصدري<br><small>(.java)</small>
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #f89820, #b07219); color: white;">
+                        ⚙️ مترجم javac
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #5382a1, #2c5aa0); color: white;">
+                        📦 البايت كود<br><small>(.class)</small>
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #e74c3c, #c0392b); color: white;">
+                        🖥️ JVM
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #2c3e50, #1a252f); color: white;">
+                        ⚡ كود الآلة
+                    </div>
+                </div>
+            </div>
+
+            <h3>العملية خطوة بخطوة</h3>
+            <ol>
+                <li><strong>الكتابة:</strong> إنشاء الكود المصدري في ملف <code class="code-inline">.java</code></li>
+                <li><strong>الترجمة:</strong> مترجم <code class="code-inline">javac</code> يحول الكود المصدري إلى بايت كود (ملف <code class="code-inline">.class</code>)</li>
+                <li><strong>التحميل:</strong> محمّل الفئات يجلب البايت كود إلى ذاكرة JVM</li>
+                <li><strong>التحقق:</strong> مدقق البايت كود يفحص انتهاكات الأمان</li>
+                <li><strong>التنفيذ:</strong> JVM تفسر البايت كود أو تستخدم ترجمة JIT</li>
+            </ol>
+
+            <div class="key-message">
+                <p><strong>استقلالية المنصة:</strong> البايت كود هو نفسه على جميع المنصات. فقط JVM تختلف حسب نظام التشغيل، تترجم البايت كود إلى كود الآلة الأصلي.</p>
+            </div>
+
+            <a href="../demos/jvm_compilation_demo.html" class="demo-link">تشغيل عرض ترجمة جافا التفاعلي</a>
+        </section>
+
+        <!-- Section 4: Your First Java Program -->
+        <section id="first-program" class="content-section">
+            <h2>4. برنامجك الأول في جافا</h2>
+
+            <p>لنكتب برنامج "Hello World" الكلاسيكي في جافا:</p>
+
+            <div class="code-block">
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="class-name">Welcome1</span> {
+    <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">void</span> <span class="method">main</span>(<span class="class-name">String</span>[] args) {
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"مرحباً ببرمجة جافا!"</span>);
+    }
+}
+            </div>
+
+            <h3>كيفية الترجمة والتشغيل</h3>
+            <div class="code-block">
+<span class="comment">// الخطوة 1: احفظ الكود باسم Welcome1.java</span>
+
+<span class="comment">// الخطوة 2: ترجم البرنامج</span>
+$ javac Welcome1.java
+
+<span class="comment">// الخطوة 3: شغّل البرنامج</span>
+$ java Welcome1
+
+<span class="comment">// المخرجات:</span>
+مرحباً ببرمجة جافا!
+            </div>
+
+            <div class="warning-box">
+                <h4>قواعد مهمة</h4>
+                <ul>
+                    <li>اسم الملف <strong>يجب أن يطابق</strong> اسم الفئة العامة تماماً</li>
+                    <li>جافا <strong>حساسة لحالة الأحرف</strong>: <code class="code-inline">Welcome1</code> و <code class="code-inline">welcome1</code> مختلفان</li>
+                    <li>كل جملة تنتهي بـ<strong>فاصلة منقوطة</strong> (;)</li>
+                </ul>
+            </div>
+
+            <a href="../demos/hello_world_demo.html" class="demo-link">تشغيل عرض مستكشف Hello World</a>
+        </section>
+
+        <!-- Section 5: Program Structure Details -->
+        <section id="structure" class="content-section">
+            <h2>5. تفاصيل بنية البرنامج</h2>
+
+            <p>كل برنامج جافا له بنية محددة. لنحللها:</p>
+
+            <article class="java-concept">
+                <h4>تعريف الفئة</h4>
+                <p><code class="code-inline">public class Welcome1</code></p>
+                <ul>
+                    <li><code class="code-inline">public</code> - معدّل وصول (مرئي للجميع)</li>
+                    <li><code class="code-inline">class</code> - كلمة مفتاحية لتعريف فئة</li>
+                    <li><code class="code-inline">Welcome1</code> - اسم الفئة (يجب أن يطابق اسم الملف)</li>
+                </ul>
+            </article>
+
+            <article class="java-concept">
+                <h4>الدالة main()</h4>
+                <p><code class="code-inline">public static void main(String[] args)</code></p>
+                <ul>
+                    <li><code class="code-inline">public</code> - يمكن الوصول إليها من أي مكان</li>
+                    <li><code class="code-inline">static</code> - يمكن استدعاؤها بدون إنشاء كائن</li>
+                    <li><code class="code-inline">void</code> - لا تُرجع شيئاً</li>
+                    <li><code class="code-inline">main</code> - نقطة دخول البرنامج</li>
+                    <li><code class="code-inline">String[] args</code> - وسائط سطر الأوامر</li>
+                </ul>
+            </article>
+
+            <article class="java-concept">
+                <h4>جملة الإخراج</h4>
+                <p><code class="code-inline">System.out.println("نص")</code></p>
+                <ul>
+                    <li><code class="code-inline">System</code> - فئة مدمجة</li>
+                    <li><code class="code-inline">out</code> - تدفق الإخراج</li>
+                    <li><code class="code-inline">println</code> - دالة للطباعة مع سطر جديد</li>
+                    <li><code class="code-inline">print</code> - دالة للطباعة بدون سطر جديد</li>
+                    <li><code class="code-inline">printf</code> - إخراج منسق</li>
+                </ul>
+            </article>
+        </section>
+
+        <!-- Section 6: Variables and Data Types -->
+        <section id="data-types" class="content-section">
+            <h2>6. المتغيرات وأنواع البيانات</h2>
+
+            <div class="definition">
+                <h3>ما هو المتغير؟</h3>
+                <p><strong>المتغير</strong> هو موقع ذاكرة مسمى يحتفظ بقيمة بيانات من نوع بيانات معين. النوع يحدد الحجم والعمليات المسموحة.</p>
+            </div>
+
+            <h3>أنواع البيانات الأولية في جافا</h3>
+
+            <div class="data-types-grid">
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔢</div>
+                    <h4>byte</h4>
+                    <p>عدد صحيح 8-بت</p>
+                    <span class="data-type-size">-128 إلى 127</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔢</div>
+                    <h4>short</h4>
+                    <p>عدد صحيح 16-بت</p>
+                    <span class="data-type-size">-32,768 إلى 32,767</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔢</div>
+                    <h4>int</h4>
+                    <p>عدد صحيح 32-بت</p>
+                    <span class="data-type-size">±2.1 مليار</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔢</div>
+                    <h4>long</h4>
+                    <p>عدد صحيح 64-بت</p>
+                    <span class="data-type-size">أرقام كبيرة جداً</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔟</div>
+                    <h4>float</h4>
+                    <p>عشري 32-بت</p>
+                    <span class="data-type-size">~7 أرقام عشرية</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔟</div>
+                    <h4>double</h4>
+                    <p>عشري 64-بت</p>
+                    <span class="data-type-size">~15 أرقام عشرية</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔤</div>
+                    <h4>char</h4>
+                    <p>يونيكود 16-بت</p>
+                    <span class="data-type-size">حرف واحد</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">✓✗</div>
+                    <h4>boolean</h4>
+                    <p>صح/خطأ</p>
+                    <span class="data-type-size">1 بت (منطقي)</span>
+                </div>
+            </div>
+
+            <a href="../demos/data_types_demo.html" class="demo-link">تشغيل عرض أنواع البيانات التفاعلي</a>
+        </section>
+
+        <!-- Section 7: Operators Overview -->
+        <section id="operators" class="content-section">
+            <h2>7. نظرة عامة على العمليات</h2>
+
+            <p>توفر جافا عمليات متنوعة لإجراء العمليات على البيانات:</p>
+
+            <div class="operator-categories">
+                <div class="operator-card">
+                    <h4>العمليات الحسابية</h4>
+                    <p>تجري الحسابات الرياضية</p>
+                    <div class="operator-list">
+                        <span class="operator-item">+</span>
+                        <span class="operator-item">-</span>
+                        <span class="operator-item">*</span>
+                        <span class="operator-item">/</span>
+                        <span class="operator-item">%</span>
+                    </div>
+                </div>
+
+                <div class="operator-card">
+                    <h4>العمليات العلائقية</h4>
+                    <p>تقارن القيم</p>
+                    <div class="operator-list">
+                        <span class="operator-item">></span>
+                        <span class="operator-item"><</span>
+                        <span class="operator-item">>=</span>
+                        <span class="operator-item"><=</span>
+                        <span class="operator-item">==</span>
+                        <span class="operator-item">!=</span>
+                    </div>
+                </div>
+
+                <div class="operator-card">
+                    <h4>العمليات المنطقية</h4>
+                    <p>تجمع التعبيرات المنطقية</p>
+                    <div class="operator-list">
+                        <span class="operator-item">&&</span>
+                        <span class="operator-item">||</span>
+                        <span class="operator-item">!</span>
+                    </div>
+                </div>
+
+                <div class="operator-card">
+                    <h4>عمليات الإسناد</h4>
+                    <p>تسند القيم للمتغيرات</p>
+                    <div class="operator-list">
+                        <span class="operator-item">=</span>
+                        <span class="operator-item">+=</span>
+                        <span class="operator-item">-=</span>
+                        <span class="operator-item">*=</span>
+                        <span class="operator-item">/=</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Object-Oriented Nature of Java -->
+        <section id="oop-intro" class="content-section">
+            <h2>8. الطبيعة كائنية التوجه لجافا</h2>
+
+            <div class="definition">
+                <h3>ما هي OOP؟</h3>
+                <p><strong>البرمجة كائنية التوجه (OOP)</strong> هي نموذج برمجة يعتمد على مفهوم "الكائنات" التي تحتوي على بيانات (سمات) وكود (دوال).</p>
+            </div>
+
+            <h3>الركائز الأربع لـ OOP</h3>
+
+            <div class="data-types-grid">
+                <div class="data-type-card">
+                    <div class="data-type-icon">📦</div>
+                    <h4>التغليف</h4>
+                    <p>تجميع البيانات والدوال، إخفاء التفاصيل الداخلية</p>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">👨‍👩‍👧</div>
+                    <h4>الوراثة</h4>
+                    <p>إنشاء فئات جديدة من فئات موجودة</p>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🎭</div>
+                    <h4>تعدد الأشكال</h4>
+                    <p>نفس الواجهة، تنفيذات مختلفة</p>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🎨</div>
+                    <h4>التجريد</h4>
+                    <p>إظهار الميزات الأساسية، إخفاء التعقيد</p>
+                </div>
+            </div>
+
+            <div class="key-message">
+                <p><strong>قادم:</strong> سنستكشف كل من هذه المفاهيم بعمق في المحاضرات القادمة. الآن، افهم أن جافا مصممة أساساً حول الكائنات والفئات.</p>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section id="summary" class="content-section summary">
+            <h2>الملخص والنقاط الرئيسية</h2>
+
+            <h3>ما تعلمناه</h3>
+            <ol>
+                <li><strong>جافا قوية ومتعددة الاستخدامات</strong> - مستقلة عن المنصة، كائنية التوجه، ومستخدمة على نطاق واسع في تطبيقات المؤسسات.</li>
+
+                <li><strong>منصة جافا لها ثلاث طبقات</strong> - JDK (التطوير)، JRE (وقت التشغيل)، و JVM (التنفيذ).</li>
+
+                <li><strong>ترجمة من خطوتين</strong> - الكود المصدري ← البايت كود ← كود الآلة تمكن من "اكتب مرة، شغّل في أي مكان".</li>
+
+                <li><strong>بنية البرنامج صارمة</strong> - كل برنامج يحتاج فئة، والتنفيذ يبدأ من <code class="code-inline">main()</code>.</li>
+
+                <li><strong>ثمانية أنواع أولية</strong> - int, double, float, byte, short, long, char, و boolean تغطي جميع احتياجات البيانات الأساسية.</li>
+
+                <li><strong>العمليات تمكن الحسابات</strong> - العمليات الحسابية والعلائقية والمنطقية والإسناد تتلاعب بالبيانات.</li>
+
+                <li><strong>جافا كائنية التوجه بالكامل</strong> - مبنية حول مفاهيم التغليف والوراثة وتعدد الأشكال والتجريد.</li>
+            </ol>
+
+            <div class="key-message">
+                <p><strong>التطلع إلى الأمام:</strong> في المحاضرة الثانية، سنتعمق في المتغيرات وأنواع البيانات ونتعلم عن تحويل الأنواع والثوابت.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <section id="credits">
+            <h2>المصادر</h2>
+            <p>المحتوى مشتق من "Java How to Program, 9th Edition"</p>
+        </section>
+
+        <p style="text-align: center; margin-top: 2rem;">
+            <a href="../index_ar.html">→ العودة إلى الصفحة الرئيسية</a>
+        </p>
+    </footer>
+</body>
+</html>

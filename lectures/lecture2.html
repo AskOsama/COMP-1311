@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecture 2: Variables, Declaration, and Types</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <a href="lecture2_ar.html" class="lang-button" title="Switch to Arabic">العربية</a>
+    </div>
+
+    <header>
+        <h1>Variables, Declaration, and Types</h1>
+        <p class="subtitle">Lecture 2: Understanding Java Data Types and Variables</p>
+    </header>
+
+    <nav class="table-of-contents no-print">
+        <h2>Contents</h2>
+        <ul>
+            <li><a href="#objectives">Learning Objectives</a></li>
+            <li><a href="#understanding-variables">1. Understanding Variables</a></li>
+            <li><a href="#primitive-types">2. Primitive Data Types</a></li>
+            <li><a href="#declaration">3. Declaration & Initialization</a></li>
+            <li><a href="#naming-rules">4. Naming Rules & Conventions</a></li>
+            <li><a href="#type-conversion">5. Type Conversion</a></li>
+            <li><a href="#constants">6. Constants</a></li>
+            <li><a href="#scanner-input">7. Scanner Input</a></li>
+            <li><a href="#arithmetic">8. Arithmetic Expressions</a></li>
+            <li><a href="#summary">Summary</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Learning Objectives -->
+        <section id="objectives" class="learning-objectives">
+            <h2>Learning Objectives</h2>
+            <p>By the end of this lecture, you will be able to:</p>
+            <ul>
+                <li>Explain what variables are and how they work in memory</li>
+                <li>Identify and use all 8 primitive data types in Java</li>
+                <li>Declare and initialize variables correctly</li>
+                <li>Apply proper naming conventions for identifiers</li>
+                <li>Perform type conversion (widening and narrowing)</li>
+                <li>Create and use constants with the <code class="code-inline">final</code> keyword</li>
+                <li>Read user input using the Scanner class</li>
+                <li>Write arithmetic expressions with correct operator precedence</li>
+            </ul>
+        </section>
+
+        <!-- Section 1: Understanding Variables -->
+        <section id="understanding-variables" class="content-section">
+            <h2>1. Understanding Variables</h2>
+
+            <div class="definition">
+                <h3>What is a Variable?</h3>
+                <p>A <strong>variable</strong> is a named storage location in computer memory that holds a value. Think of it as a labeled box where you can store and retrieve data.</p>
+            </div>
+
+            <h3>Variable Memory Model</h3>
+            <p>Every variable has three essential components:</p>
+
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">Variable in Memory</h3>
+                </div>
+                <div class="jvm-architecture" style="flex-direction: row; justify-content: center; flex-wrap: wrap;">
+                    <div class="jvm-layer layer-source" style="max-width: 180px;">
+                        <strong>Name</strong><br>
+                        <small>age</small>
+                    </div>
+                    <span class="jvm-arrow" style="font-size: 2em; color: #f89820;">→</span>
+                    <div class="jvm-layer layer-compiler" style="max-width: 180px;">
+                        <strong>Address</strong><br>
+                        <small>0x7FFF5A</small>
+                    </div>
+                    <span class="jvm-arrow" style="font-size: 2em; color: #f89820;">→</span>
+                    <div class="jvm-layer layer-jvm" style="max-width: 180px;">
+                        <strong>Value</strong><br>
+                        <small>25</small>
+                    </div>
+                </div>
+                <p class="diagram-note">The variable name refers to a memory address that contains the actual value</p>
+            </div>
+
+            <article class="java-concept">
+                <h4>Declaration vs Assignment</h4>
+                <ul>
+                    <li><strong>Declaration:</strong> Tells the compiler about the variable's name and type</li>
+                    <li><strong>Assignment:</strong> Stores a value in the variable</li>
+                    <li><strong>Initialization:</strong> Declaration + first assignment combined</li>
+                </ul>
+                <div class="code-block">
+<span class="comment">// Declaration only</span>
+<span class="type">int</span> age;
+
+<span class="comment">// Assignment</span>
+age = <span class="number">25</span>;
+
+<span class="comment">// Initialization (declaration + assignment)</span>
+<span class="type">int</span> score = <span class="number">100</span>;
+                </div>
+            </article>
+
+            <div class="key-message">
+                <p><strong>Important:</strong> Variables must be declared before use and should be initialized before reading their value. Using an uninitialized variable causes a compilation error.</p>
+            </div>
+        </section>
+
+        <!-- Section 2: Primitive Data Types -->
+        <section id="primitive-types" class="content-section">
+            <h2>2. Primitive Data Types</h2>
+
+            <p>Java has <strong>8 primitive data types</strong> that form the building blocks for data manipulation:</p>
+
+            <h3>The 8 Primitive Types</h3>
+
+            <div class="data-types-grid">
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔢</div>
+                    <h4>byte</h4>
+                    <p>8-bit signed integer</p>
+                    <span class="data-type-size">-128 to 127</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔢</div>
+                    <h4>short</h4>
+                    <p>16-bit signed integer</p>
+                    <span class="data-type-size">-32,768 to 32,767</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔢</div>
+                    <h4>int</h4>
+                    <p>32-bit signed integer</p>
+                    <span class="data-type-size">±2.1 billion</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔢</div>
+                    <h4>long</h4>
+                    <p>64-bit signed integer</p>
+                    <span class="data-type-size">±9.2 quintillion</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔟</div>
+                    <h4>float</h4>
+                    <p>32-bit IEEE 754</p>
+                    <span class="data-type-size">~7 decimal digits</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔟</div>
+                    <h4>double</h4>
+                    <p>64-bit IEEE 754</p>
+                    <span class="data-type-size">~15 decimal digits</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔤</div>
+                    <h4>char</h4>
+                    <p>16-bit Unicode</p>
+                    <span class="data-type-size">'\u0000' to '\uffff'</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">✓✗</div>
+                    <h4>boolean</h4>
+                    <p>true or false</p>
+                    <span class="data-type-size">1 bit (logical)</span>
+                </div>
+            </div>
+
+            <h3>Type Examples</h3>
+            <div class="code-block">
+<span class="comment">// Integer types</span>
+<span class="type">byte</span> b = <span class="number">100</span>;           <span class="comment">// 8-bit: -128 to 127</span>
+<span class="type">short</span> s = <span class="number">10000</span>;        <span class="comment">// 16-bit: -32,768 to 32,767</span>
+<span class="type">int</span> i = <span class="number">100000</span>;          <span class="comment">// 32-bit: most common integer type</span>
+<span class="type">long</span> l = <span class="number">100000L</span>;        <span class="comment">// 64-bit: note the 'L' suffix</span>
+
+<span class="comment">// Floating-point types</span>
+<span class="type">float</span> f = <span class="number">3.14f</span>;         <span class="comment">// 32-bit: note the 'f' suffix</span>
+<span class="type">double</span> d = <span class="number">3.14159</span>;      <span class="comment">// 64-bit: default for decimals</span>
+
+<span class="comment">// Character and boolean</span>
+<span class="type">char</span> c = <span class="string">'A'</span>;            <span class="comment">// Single character in single quotes</span>
+<span class="type">boolean</span> flag = <span class="keyword">true</span>;    <span class="comment">// Only true or false</span>
+            </div>
+
+            <div class="tip-box">
+                <h4>Default Values</h4>
+                <p><strong>int</strong> is the default type for integer literals.<br>
+                <strong>double</strong> is the default type for floating-point literals.<br>
+                Use suffix <strong>L</strong> for long and <strong>f</strong> for float.</p>
+            </div>
+
+            <a href="../demos/data_types_demo.html" class="demo-link">Launch Data Types Interactive Demo</a>
+        </section>
+
+        <!-- Section 3: Declaration & Initialization -->
+        <section id="declaration" class="content-section">
+            <h2>3. Declaration & Initialization</h2>
+
+            <div class="definition">
+                <h3>Variable Declaration Syntax</h3>
+                <p>The general syntax for declaring a variable is:<br>
+                <code class="code-inline">dataType variableName;</code> or<br>
+                <code class="code-inline">dataType variableName = initialValue;</code></p>
+            </div>
+
+            <h3>Declaration Patterns</h3>
+            <div class="code-block">
+<span class="comment">// Single variable declaration</span>
+<span class="type">int</span> count;
+
+<span class="comment">// Declaration with initialization</span>
+<span class="type">int</span> total = <span class="number">0</span>;
+
+<span class="comment">// Multiple variables of same type</span>
+<span class="type">int</span> x, y, z;
+
+<span class="comment">// Multiple with initialization</span>
+<span class="type">int</span> a = <span class="number">1</span>, b = <span class="number">2</span>, c = <span class="number">3</span>;
+
+<span class="comment">// Mixed declaration and initialization</span>
+<span class="type">double</span> price, tax = <span class="number">0.08</span>, discount;
+            </div>
+
+            <div class="warning-box">
+                <h4>Common Mistakes</h4>
+                <ul>
+                    <li>Using a variable before declaring it</li>
+                    <li>Reading a variable before initializing it</li>
+                    <li>Declaring the same variable twice in the same scope</li>
+                    <li>Assigning a value outside the type's range</li>
+                </ul>
+            </div>
+
+            <article class="java-concept">
+                <h4>Local Variables vs Instance Variables</h4>
+                <ul>
+                    <li><strong>Local variables</strong> are declared inside methods and must be initialized before use</li>
+                    <li><strong>Instance variables</strong> are declared in classes and get default values (0, false, null)</li>
+                </ul>
+            </article>
+        </section>
+
+        <!-- Section 4: Naming Rules -->
+        <section id="naming-rules" class="content-section">
+            <h2>4. Naming Rules & Conventions</h2>
+
+            <h3>Identifier Rules (Must Follow)</h3>
+            <ul>
+                <li>Can contain letters, digits, underscores (_), and dollar signs ($)</li>
+                <li>Must begin with a letter, underscore, or dollar sign (NOT a digit)</li>
+                <li>Cannot be a Java reserved keyword</li>
+                <li>Case-sensitive: <code class="code-inline">Age</code>, <code class="code-inline">age</code>, and <code class="code-inline">AGE</code> are different</li>
+            </ul>
+
+            <h3>Valid vs Invalid Identifiers</h3>
+            <div class="code-block">
+<span class="comment">// Valid identifiers</span>
+<span class="type">int</span> age;
+<span class="type">int</span> _count;
+<span class="type">int</span> $amount;
+<span class="type">int</span> myVariable;
+<span class="type">int</span> student1;
+
+<span class="comment">// Invalid identifiers</span>
+<span class="type">int</span> <span class="comment">1student;</span>    <span class="comment">// Cannot start with digit</span>
+<span class="type">int</span> <span class="comment">my-var;</span>      <span class="comment">// Hyphen not allowed</span>
+<span class="type">int</span> <span class="comment">my var;</span>      <span class="comment">// Spaces not allowed</span>
+<span class="type">int</span> <span class="comment">class;</span>       <span class="comment">// Reserved keyword</span>
+            </div>
+
+            <h3>Naming Conventions (Best Practices)</h3>
+            <div class="key-message">
+                <p><strong>camelCase</strong> for variable and method names: <code class="code-inline">firstName</code>, <code class="code-inline">calculateTotal</code><br>
+                <strong>PascalCase</strong> for class names: <code class="code-inline">StudentRecord</code>, <code class="code-inline">BankAccount</code><br>
+                <strong>UPPER_SNAKE_CASE</strong> for constants: <code class="code-inline">MAX_VALUE</code>, <code class="code-inline">PI</code></p>
+            </div>
+
+            <div class="tip-box">
+                <h4>Best Practice</h4>
+                <p>Choose meaningful, descriptive names. <code class="code-inline">studentAge</code> is better than <code class="code-inline">sa</code> or <code class="code-inline">x</code>.</p>
+            </div>
+        </section>
+
+        <!-- Section 5: Type Conversion -->
+        <section id="type-conversion" class="content-section">
+            <h2>5. Type Conversion</h2>
+
+            <p>Java provides two types of conversions between compatible types:</p>
+
+            <h3>Type Promotion Hierarchy</h3>
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">Automatic Widening Conversion</h3>
+                </div>
+                <div class="compilation-flow">
+                    <div class="flow-step" style="background: linear-gradient(135deg, #22d3ee, #0891b2); color: white;">
+                        byte
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #a78bfa, #7c3aed); color: white;">
+                        short
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #4ade80, #16a34a); color: white;">
+                        int
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #fbbf24, #d97706); color: white;">
+                        long
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #f472b6, #db2777); color: white;">
+                        float
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #fb923c, #ea580c); color: white;">
+                        double
+                    </div>
+                </div>
+                <p class="diagram-note">char → int also allowed (char is unsigned 16-bit)</p>
+            </div>
+
+            <article class="java-concept">
+                <h4>Widening Conversion (Implicit/Automatic)</h4>
+                <p>Converting from a smaller type to a larger type. Done automatically by Java with no data loss.</p>
+                <div class="code-block">
+<span class="type">int</span> myInt = <span class="number">100</span>;
+<span class="type">double</span> myDouble = myInt;  <span class="comment">// Automatic: 100.0</span>
+
+<span class="type">byte</span> b = <span class="number">10</span>;
+<span class="type">int</span> i = b;                 <span class="comment">// Automatic: 10</span>
+                </div>
+            </article>
+
+            <article class="java-concept">
+                <h4>Narrowing Conversion (Explicit Cast)</h4>
+                <p>Converting from a larger type to a smaller type. Requires explicit casting and may lose data!</p>
+                <div class="code-block">
+<span class="type">double</span> x = <span class="number">9.78</span>;
+<span class="type">int</span> y = (<span class="type">int</span>) x;         <span class="comment">// Explicit cast: y = 9 (decimal lost!)</span>
+
+<span class="type">int</span> large = <span class="number">130</span>;
+<span class="type">byte</span> small = (<span class="type">byte</span>) large; <span class="comment">// Overflow: small = -126</span>
+                </div>
+            </article>
+
+            <div class="warning-box">
+                <h4>Data Loss Warning</h4>
+                <p>Narrowing conversions can cause data loss or unexpected results due to overflow. Always verify the value fits in the target type's range.</p>
+            </div>
+
+            <a href="../demos/type_casting_demo.html" class="demo-link">Launch Type Casting Interactive Demo</a>
+        </section>
+
+        <!-- Section 6: Constants -->
+        <section id="constants" class="content-section">
+            <h2>6. Constants</h2>
+
+            <div class="definition">
+                <h3>What is a Constant?</h3>
+                <p>A <strong>constant</strong> is a variable whose value cannot be changed after initialization. Use the <code class="code-inline">final</code> keyword to declare constants.</p>
+            </div>
+
+            <h3>Declaring Constants</h3>
+            <div class="code-block">
+<span class="comment">// Constant declaration with final keyword</span>
+<span class="keyword">final</span> <span class="type">double</span> PI = <span class="number">3.14159</span>;
+<span class="keyword">final</span> <span class="type">int</span> MAX_STUDENTS = <span class="number">30</span>;
+<span class="keyword">final</span> <span class="type">String</span> UNIVERSITY_NAME = <span class="string">"KSU"</span>;
+
+<span class="comment">// Attempting to change a constant causes error</span>
+PI = <span class="number">3.14</span>;  <span class="comment">// ERROR: cannot assign a value to final variable</span>
+            </div>
+
+            <div class="key-message">
+                <p><strong>Naming Convention:</strong> Constants should be written in <code class="code-inline">UPPER_SNAKE_CASE</code> with underscores separating words.</p>
+            </div>
+
+            <h3>Benefits of Using Constants</h3>
+            <ul>
+                <li><strong>Readability:</strong> <code class="code-inline">MAX_STUDENTS</code> is clearer than <code class="code-inline">30</code></li>
+                <li><strong>Maintainability:</strong> Change value in one place</li>
+                <li><strong>Safety:</strong> Prevents accidental modification</li>
+                <li><strong>Performance:</strong> Compiler can optimize constants</li>
+            </ul>
+        </section>
+
+        <!-- Section 7: Scanner Input -->
+        <section id="scanner-input" class="content-section">
+            <h2>7. Scanner Input</h2>
+
+            <div class="definition">
+                <h3>The Scanner Class</h3>
+                <p><strong>Scanner</strong> is a Java utility class that provides methods to read input from various sources, including keyboard input (System.in).</p>
+            </div>
+
+            <h3>Scanner Setup</h3>
+            <div class="code-block">
+<span class="comment">// Step 1: Import Scanner class</span>
+<span class="keyword">import</span> java.util.Scanner;
+
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="class-name">InputExample</span> {
+    <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">void</span> <span class="method">main</span>(<span class="class-name">String</span>[] args) {
+        <span class="comment">// Step 2: Create Scanner object</span>
+        <span class="class-name">Scanner</span> input = <span class="keyword">new</span> <span class="class-name">Scanner</span>(<span class="class-name">System</span>.in);
+
+        <span class="comment">// Step 3: Use Scanner methods to read input</span>
+        <span class="class-name">System</span>.out.<span class="method">print</span>(<span class="string">"Enter your age: "</span>);
+        <span class="type">int</span> age = input.<span class="method">nextInt</span>();
+
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"You are "</span> + age + <span class="string">" years old."</span>);
+    }
+}
+            </div>
+
+            <h3>Scanner Input Methods</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Returns</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code class="code-inline">nextInt()</code></td>
+                        <td>int</td>
+                        <td>Reads an integer value</td>
+                    </tr>
+                    <tr>
+                        <td><code class="code-inline">nextDouble()</code></td>
+                        <td>double</td>
+                        <td>Reads a double value</td>
+                    </tr>
+                    <tr>
+                        <td><code class="code-inline">nextFloat()</code></td>
+                        <td>float</td>
+                        <td>Reads a float value</td>
+                    </tr>
+                    <tr>
+                        <td><code class="code-inline">nextLong()</code></td>
+                        <td>long</td>
+                        <td>Reads a long value</td>
+                    </tr>
+                    <tr>
+                        <td><code class="code-inline">next()</code></td>
+                        <td>String</td>
+                        <td>Reads a single word</td>
+                    </tr>
+                    <tr>
+                        <td><code class="code-inline">nextLine()</code></td>
+                        <td>String</td>
+                        <td>Reads entire line including spaces</td>
+                    </tr>
+                    <tr>
+                        <td><code class="code-inline">nextBoolean()</code></td>
+                        <td>boolean</td>
+                        <td>Reads true or false</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">Scanner Input Flow</h3>
+                </div>
+                <div class="compilation-flow">
+                    <div class="flow-step" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+                        Keyboard Input
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #f89820, #b07219); color: white;">
+                        Scanner Object
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #4ade80, #16a34a); color: white;">
+                        Variable
+                    </div>
+                </div>
+            </div>
+
+            <a href="../demos/scanner_input_demo.html" class="demo-link">Launch Scanner Input Interactive Demo</a>
+        </section>
+
+        <!-- Section 8: Arithmetic Expressions -->
+        <section id="arithmetic" class="content-section">
+            <h2>8. Arithmetic Expressions</h2>
+
+            <h3>Arithmetic Operators</h3>
+            <div class="operator-categories">
+                <div class="operator-card">
+                    <h4>Basic Operators</h4>
+                    <p>Perform standard math operations</p>
+                    <div class="operator-list">
+                        <span class="operator-item">+</span>
+                        <span class="operator-item">-</span>
+                        <span class="operator-item">*</span>
+                        <span class="operator-item">/</span>
+                        <span class="operator-item">%</span>
+                    </div>
+                </div>
+
+                <div class="operator-card">
+                    <h4>Compound Assignment</h4>
+                    <p>Shorthand for common operations</p>
+                    <div class="operator-list">
+                        <span class="operator-item">+=</span>
+                        <span class="operator-item">-=</span>
+                        <span class="operator-item">*=</span>
+                        <span class="operator-item">/=</span>
+                        <span class="operator-item">%=</span>
+                    </div>
+                </div>
+
+                <div class="operator-card">
+                    <h4>Increment/Decrement</h4>
+                    <p>Add or subtract 1</p>
+                    <div class="operator-list">
+                        <span class="operator-item">++</span>
+                        <span class="operator-item">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Operator Precedence</h3>
+            <div class="code-block">
+<span class="type">int</span> result = <span class="number">2</span> + <span class="number">3</span> * <span class="number">4</span>;      <span class="comment">// result = 14 (not 20!)</span>
+<span class="comment">// * has higher precedence than +</span>
+
+<span class="type">int</span> result2 = (<span class="number">2</span> + <span class="number">3</span>) * <span class="number">4</span>;   <span class="comment">// result2 = 20</span>
+<span class="comment">// Parentheses override precedence</span>
+            </div>
+
+            <article class="java-concept">
+                <h4>Precedence Order (Highest to Lowest)</h4>
+                <ol>
+                    <li><strong>( )</strong> - Parentheses</li>
+                    <li><strong>++ --</strong> - Increment/Decrement</li>
+                    <li><strong>* / %</strong> - Multiplication, Division, Modulus</li>
+                    <li><strong>+ -</strong> - Addition, Subtraction</li>
+                    <li><strong>=</strong> - Assignment</li>
+                </ol>
+            </article>
+
+            <h3>Increment and Decrement</h3>
+            <div class="code-block">
+<span class="type">int</span> x = <span class="number">5</span>;
+
+<span class="comment">// Pre-increment: increment first, then use</span>
+<span class="type">int</span> a = ++x;  <span class="comment">// x becomes 6, a = 6</span>
+
+<span class="comment">// Post-increment: use first, then increment</span>
+<span class="type">int</span> y = <span class="number">5</span>;
+<span class="type">int</span> b = y++;  <span class="comment">// b = 5, then y becomes 6</span>
+
+<span class="comment">// Compound assignment</span>
+<span class="type">int</span> total = <span class="number">10</span>;
+total += <span class="number">5</span>;   <span class="comment">// Same as: total = total + 5; (total = 15)</span>
+total *= <span class="number">2</span>;   <span class="comment">// Same as: total = total * 2; (total = 30)</span>
+            </div>
+
+            <div class="tip-box">
+                <h4>Integer Division</h4>
+                <p>When dividing two integers, Java performs integer division (truncates the decimal):<br>
+                <code class="code-inline">7 / 2 = 3</code> (not 3.5)<br>
+                Use <code class="code-inline">7.0 / 2</code> or <code class="code-inline">(double) 7 / 2</code> to get 3.5</p>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section id="summary" class="content-section summary">
+            <h2>Summary and Key Takeaways</h2>
+
+            <h3>What We've Learned</h3>
+            <ol>
+                <li><strong>Variables are named memory locations</strong> - They store data with a specific type, name, and value.</li>
+
+                <li><strong>Java has 8 primitive types</strong> - byte, short, int, long (integers), float, double (decimals), char (character), boolean (true/false).</li>
+
+                <li><strong>Declaration and initialization</strong> - Declare variables before use, initialize them before reading.</li>
+
+                <li><strong>Naming conventions matter</strong> - Use camelCase for variables, UPPER_SNAKE_CASE for constants.</li>
+
+                <li><strong>Type conversion has two forms</strong> - Widening (automatic, safe) and narrowing (explicit cast, may lose data).</li>
+
+                <li><strong>Constants use final keyword</strong> - Values that shouldn't change during execution.</li>
+
+                <li><strong>Scanner reads user input</strong> - Use appropriate method for each data type (nextInt, nextDouble, etc.).</li>
+
+                <li><strong>Operator precedence affects results</strong> - * and / before + and -. Use parentheses when in doubt.</li>
+            </ol>
+
+            <div class="key-message">
+                <p><strong>Looking Ahead:</strong> In Lecture 3, we'll learn about conditional statements (if-else, switch) and loop statements (while, for, do-while) to control program flow.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <section id="credits">
+            <h2>Credits</h2>
+            <p>Content derived from "Java How to Program, 9th Edition"</p>
+        </section>
+
+        <p style="text-align: center; margin-top: 2rem;">
+            <a href="../index.html">&larr; Back to Course Home</a>
+        </p>
+    </footer>
+</body>
+</html>

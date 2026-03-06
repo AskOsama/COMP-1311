@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Type Casting Visualizer | Interactive Demo</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #b07219;
+            --secondary-color: #f89820;
+            --accent-color: #5382a1;
+            --bg-dark: #1a1a2e;
+            --bg-light: #16213e;
+            --text-light: #e8e8e8;
+            --text-muted: #a0a0a0;
+            --success-color: #4ade80;
+            --warning-color: #fbbf24;
+            --error-color: #f87171;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-light) 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .demo-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .demo-header h1 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .demo-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Type Hierarchy Diagram */
+        .hierarchy-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .hierarchy-section h2 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .type-hierarchy {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            padding: 1rem;
+        }
+
+        .type-box {
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .type-box:hover {
+            transform: scale(1.05);
+        }
+
+        .type-box.selected {
+            border-color: white;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .type-byte { background: linear-gradient(135deg, #22d3ee, #0891b2); }
+        .type-short { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+        .type-int { background: linear-gradient(135deg, #4ade80, #16a34a); }
+        .type-long { background: linear-gradient(135deg, #fbbf24, #d97706); }
+        .type-float { background: linear-gradient(135deg, #f472b6, #db2777); }
+        .type-double { background: linear-gradient(135deg, #fb923c, #ea580c); }
+        .type-char { background: linear-gradient(135deg, #2dd4bf, #0d9488); }
+
+        .arrow {
+            font-size: 1.5rem;
+            color: var(--success-color);
+        }
+
+        .arrow.widening { color: var(--success-color); }
+        .arrow.narrowing { color: var(--error-color); }
+
+        /* Conversion Panel */
+        .conversion-panel {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .conversion-panel h2 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .conversion-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .type-selector {
+            text-align: center;
+        }
+
+        .type-selector h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .type-select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--accent-color);
+            background: var(--bg-dark);
+            color: var(--text-light);
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-family: 'JetBrains Mono', monospace;
+            cursor: pointer;
+        }
+
+        .type-select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+
+        .value-input-group {
+            margin-top: 1rem;
+        }
+
+        .value-input-group label {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .value-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--accent-color);
+            background: var(--bg-dark);
+            color: var(--text-light);
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .conversion-arrow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .conversion-type {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .conversion-type.widening {
+            background: var(--success-color);
+            color: var(--bg-dark);
+        }
+
+        .conversion-type.narrowing {
+            background: var(--error-color);
+            color: white;
+        }
+
+        .conversion-type.same {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .big-arrow {
+            font-size: 3rem;
+        }
+
+        /* Result Display */
+        .result-section {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .result-section h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .result-box {
+            background: var(--bg-dark);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .result-label {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .result-value.error {
+            color: var(--error-color);
+            font-size: 1rem;
+        }
+
+        /* Code Example */
+        .code-example {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .code-example h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .code-line {
+            padding: 0.25rem 0;
+        }
+
+        .keyword { color: #c792ea; }
+        .type-kw { color: #82aaff; }
+        .number { color: #f78c6c; }
+        .comment { color: #676e95; }
+        .cast { color: #ffcb6b; }
+
+        /* Warning Box */
+        .warning-box {
+            background: rgba(248, 113, 113, 0.1);
+            border: 2px solid var(--error-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .warning-box h4 {
+            color: var(--error-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .warning-box p {
+            color: var(--text-muted);
+        }
+
+        /* Info Box */
+        .info-box {
+            background: rgba(74, 222, 128, 0.1);
+            border: 2px solid var(--success-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .info-box h4 {
+            color: var(--success-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-box p {
+            color: var(--text-muted);
+        }
+
+        /* Examples Section */
+        .examples-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+
+        .examples-section h2 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .example-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .example-card.widening {
+            border-left-color: var(--success-color);
+        }
+
+        .example-card.narrowing {
+            border-left-color: var(--error-color);
+        }
+
+        .example-card h4 {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .example-card.widening h4 {
+            color: var(--success-color);
+        }
+
+        .example-card.narrowing h4 {
+            color: var(--error-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .demo-container {
+                padding: 1rem;
+            }
+
+            .demo-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .conversion-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .conversion-arrow {
+                transform: rotate(90deg);
+            }
+
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .type-hierarchy {
+                flex-direction: column;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <a href="../lectures/lecture2.html" class="back-link">
+            <span>&larr;</span> Back to Lecture 2
+        </a>
+
+        <header class="demo-header">
+            <h1>Java Type Casting Visualizer</h1>
+            <p>Understand how Java converts between different data types</p>
+        </header>
+
+        <!-- Type Hierarchy -->
+        <section class="hierarchy-section">
+            <h2>Type Promotion Hierarchy (Widening Direction)</h2>
+            <div class="type-hierarchy">
+                <div class="type-box type-byte" data-type="byte" data-size="1">byte<br><small>1 byte</small></div>
+                <span class="arrow widening">→</span>
+                <div class="type-box type-short" data-type="short" data-size="2">short<br><small>2 bytes</small></div>
+                <span class="arrow widening">→</span>
+                <div class="type-box type-int selected" data-type="int" data-size="4">int<br><small>4 bytes</small></div>
+                <span class="arrow widening">→</span>
+                <div class="type-box type-long" data-type="long" data-size="8">long<br><small>8 bytes</small></div>
+                <span class="arrow widening">→</span>
+                <div class="type-box type-float" data-type="float" data-size="4">float<br><small>4 bytes</small></div>
+                <span class="arrow widening">→</span>
+                <div class="type-box type-double" data-type="double" data-size="8">double<br><small>8 bytes</small></div>
+            </div>
+            <p style="text-align: center; color: var(--text-muted); margin-top: 1rem;">
+                <span class="type-box type-char" style="display: inline-block; padding: 0.5rem 1rem;">char</span>
+                can also widen to int (and beyond)
+            </p>
+        </section>
+
+        <!-- Conversion Panel -->
+        <section class="conversion-panel">
+            <h2>Interactive Type Conversion</h2>
+
+            <div class="conversion-grid">
+                <div class="type-selector">
+                    <h3>Source Type</h3>
+                    <select class="type-select" id="sourceType">
+                        <option value="byte">byte</option>
+                        <option value="short">short</option>
+                        <option value="int" selected>int</option>
+                        <option value="long">long</option>
+                        <option value="float">float</option>
+                        <option value="double">double</option>
+                        <option value="char">char</option>
+                    </select>
+                    <div class="value-input-group">
+                        <label>Enter Value:</label>
+                        <input type="text" class="value-input" id="sourceValue" value="100">
+                    </div>
+                </div>
+
+                <div class="conversion-arrow">
+                    <span class="conversion-type" id="conversionType">Same Type</span>
+                    <span class="big-arrow" id="conversionArrow">→</span>
+                </div>
+
+                <div class="type-selector">
+                    <h3>Target Type</h3>
+                    <select class="type-select" id="targetType">
+                        <option value="byte">byte</option>
+                        <option value="short">short</option>
+                        <option value="int" selected>int</option>
+                        <option value="long">long</option>
+                        <option value="float">float</option>
+                        <option value="double">double</option>
+                        <option value="char">char</option>
+                    </select>
+                    <div class="value-input-group">
+                        <label>Result:</label>
+                        <input type="text" class="value-input" id="targetValue" readonly>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-section">
+                <h3>Conversion Details</h3>
+                <div class="result-grid">
+                    <div class="result-box">
+                        <div class="result-label">Original Value</div>
+                        <div class="result-value" id="originalValue">100</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="result-label">Converted Value</div>
+                        <div class="result-value" id="convertedValue">100</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="code-example" id="codeExample">
+                <h3>Java Code:</h3>
+                <div class="code-line"><span class="type-kw">int</span> original = <span class="number">100</span>;</div>
+                <div class="code-line"><span class="type-kw">int</span> converted = original; <span class="comment">// Same type, no cast needed</span></div>
+            </div>
+
+            <div id="messageBox"></div>
+        </section>
+
+        <!-- Examples Section -->
+        <section class="examples-section">
+            <h2>Common Conversion Examples</h2>
+
+            <div class="examples-grid">
+                <div class="example-card widening">
+                    <h4>Widening (Automatic)</h4>
+                    <div class="code-example">
+                        <div class="code-line"><span class="type-kw">int</span> i = <span class="number">100</span>;</div>
+                        <div class="code-line"><span class="type-kw">double</span> d = i; <span class="comment">// 100.0</span></div>
+                        <div class="code-line"></div>
+                        <div class="code-line"><span class="type-kw">byte</span> b = <span class="number">10</span>;</div>
+                        <div class="code-line"><span class="type-kw">int</span> x = b; <span class="comment">// 10</span></div>
+                    </div>
+                </div>
+
+                <div class="example-card narrowing">
+                    <h4>Narrowing (Explicit Cast Required)</h4>
+                    <div class="code-example">
+                        <div class="code-line"><span class="type-kw">double</span> d = <span class="number">9.78</span>;</div>
+                        <div class="code-line"><span class="type-kw">int</span> i = <span class="cast">(int)</span> d; <span class="comment">// 9</span></div>
+                        <div class="code-line"></div>
+                        <div class="code-line"><span class="type-kw">int</span> big = <span class="number">130</span>;</div>
+                        <div class="code-line"><span class="type-kw">byte</span> b = <span class="cast">(byte)</span> big; <span class="comment">// -126 (overflow!)</span></div>
+                    </div>
+                </div>
+
+                <div class="example-card widening">
+                    <h4>char to int (Widening)</h4>
+                    <div class="code-example">
+                        <div class="code-line"><span class="type-kw">char</span> c = <span class="string">'A'</span>;</div>
+                        <div class="code-line"><span class="type-kw">int</span> ascii = c; <span class="comment">// 65</span></div>
+                        <div class="code-line"></div>
+                        <div class="code-line"><span class="type-kw">char</span> d = <span class="string">'9'</span>;</div>
+                        <div class="code-line"><span class="type-kw">int</span> digit = d - <span class="string">'0'</span>; <span class="comment">// 9</span></div>
+                    </div>
+                </div>
+
+                <div class="example-card narrowing">
+                    <h4>Precision Loss (float/double)</h4>
+                    <div class="code-example">
+                        <div class="code-line"><span class="type-kw">long</span> big = <span class="number">123456789012345L</span>;</div>
+                        <div class="code-line"><span class="type-kw">float</span> f = big;</div>
+                        <div class="code-line"><span class="comment">// f = 1.23456788E14 (precision lost!)</span></div>
+                        <div class="code-line"></div>
+                        <div class="code-line"><span class="type-kw">double</span> d = <span class="number">0.1</span> + <span class="number">0.2</span>;</div>
+                        <div class="code-line"><span class="comment">// d = 0.30000000000000004</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Type information
+        const types = {
+            byte: { min: -128, max: 127, size: 1, order: 0, isFloat: false },
+            short: { min: -32768, max: 32767, size: 2, order: 1, isFloat: false },
+            int: { min: -2147483648, max: 2147483647, size: 4, order: 2, isFloat: false },
+            long: { min: BigInt('-9223372036854775808'), max: BigInt('9223372036854775807'), size: 8, order: 3, isFloat: false },
+            float: { size: 4, order: 4, isFloat: true },
+            double: { size: 8, order: 5, isFloat: true },
+            char: { min: 0, max: 65535, size: 2, order: 1.5, isFloat: false }
+        };
+
+        const sourceType = document.getElementById('sourceType');
+        const targetType = document.getElementById('targetType');
+        const sourceValue = document.getElementById('sourceValue');
+        const targetValue = document.getElementById('targetValue');
+        const conversionType = document.getElementById('conversionType');
+        const conversionArrow = document.getElementById('conversionArrow');
+        const originalValueDisplay = document.getElementById('originalValue');
+        const convertedValueDisplay = document.getElementById('convertedValue');
+        const codeExample = document.getElementById('codeExample');
+        const messageBox = document.getElementById('messageBox');
+
+        function updateConversion() {
+            const source = sourceType.value;
+            const target = targetType.value;
+            let value = sourceValue.value;
+
+            // Handle char input
+            if (source === 'char' && value.length === 1 && isNaN(parseInt(value))) {
+                value = value.charCodeAt(0);
+            } else if (source === 'char') {
+                value = parseInt(value) || 65; // Default to 'A'
+            } else {
+                value = parseFloat(value) || 0;
+            }
+
+            const sourceInfo = types[source];
+            const targetInfo = types[target];
+
+            // Determine conversion type
+            let isWidening, isSame, converted;
+
+            if (source === target) {
+                isSame = true;
+                isWidening = false;
+                converted = value;
+            } else if (source === 'char') {
+                // char to anything
+                isWidening = targetInfo.order >= 2; // int or higher
+                converted = convertValue(value, target);
+            } else if (target === 'char') {
+                // anything to char
+                isWidening = false;
+                converted = convertValue(value, target);
+            } else {
+                isWidening = targetInfo.order > sourceInfo.order;
+                converted = convertValue(value, target);
+            }
+
+            // Update UI
+            if (isSame) {
+                conversionType.textContent = 'Same Type';
+                conversionType.className = 'conversion-type same';
+                conversionArrow.style.color = 'var(--accent-color)';
+            } else if (isWidening) {
+                conversionType.textContent = 'Widening (Auto)';
+                conversionType.className = 'conversion-type widening';
+                conversionArrow.style.color = 'var(--success-color)';
+            } else {
+                conversionType.textContent = 'Narrowing (Cast)';
+                conversionType.className = 'conversion-type narrowing';
+                conversionArrow.style.color = 'var(--error-color)';
+            }
+
+            targetValue.value = formatValue(converted, target);
+            originalValueDisplay.textContent = formatValue(value, source);
+            convertedValueDisplay.textContent = formatValue(converted, target);
+
+            // Check for data loss
+            const hasDataLoss = checkDataLoss(value, converted, source, target);
+
+            // Update code example
+            updateCodeExample(source, target, value, converted, isWidening, isSame);
+
+            // Update message box
+            updateMessageBox(isWidening, isSame, hasDataLoss, source, target, value, converted);
+        }
+
+        function convertValue(value, targetType) {
+            const info = types[targetType];
+
+            if (targetType === 'char') {
+                let charCode = Math.floor(value) & 0xFFFF;
+                return charCode;
+            }
+
+            if (info.isFloat) {
+                return value;
+            }
+
+            // Integer conversion with overflow simulation
+            let intValue = Math.floor(value);
+
+            switch (targetType) {
+                case 'byte':
+                    return ((intValue + 128) % 256 + 256) % 256 - 128;
+                case 'short':
+                    return ((intValue + 32768) % 65536 + 65536) % 65536 - 32768;
+                case 'int':
+                    return intValue | 0;
+                case 'long':
+                    return intValue; // Simplified for demo
+                default:
+                    return value;
+            }
+        }
+
+        function formatValue(value, type) {
+            if (type === 'char') {
+                const charCode = Math.floor(value) & 0xFFFF;
+                const char = String.fromCharCode(charCode);
+                return `'${char}' (${charCode})`;
+            }
+            if (type === 'float' || type === 'double') {
+                if (Number.isInteger(value)) {
+                    return value + '.0';
+                }
+                return value.toString();
+            }
+            return value.toString();
+        }
+
+        function checkDataLoss(original, converted, sourceType, targetType) {
+            if (sourceType === targetType) return false;
+
+            // Floating point to integer loses decimal
+            if ((sourceType === 'float' || sourceType === 'double') &&
+                !types[targetType].isFloat) {
+                return !Number.isInteger(original);
+            }
+
+            // Check overflow
+            const info = types[targetType];
+            if (!info.isFloat && info.min !== undefined) {
+                const orig = Math.floor(original);
+                return orig < info.min || orig > info.max;
+            }
+
+            return false;
+        }
+
+        function updateCodeExample(source, target, value, converted, isWidening, isSame) {
+            let sourceVal = source === 'char' ? `'${String.fromCharCode(value)}'` : value;
+            if (source === 'long' && !source.toString().includes('L')) {
+                sourceVal = value + 'L';
+            }
+            if (source === 'float' && !value.toString().includes('f')) {
+                sourceVal = value + 'f';
+            }
+
+            let code = `<h3>Java Code:</h3>`;
+            code += `<div class="code-line"><span class="type-kw">${source}</span> original = <span class="number">${sourceVal}</span>;</div>`;
+
+            if (isSame) {
+                code += `<div class="code-line"><span class="type-kw">${target}</span> converted = original; <span class="comment">// Same type, no cast needed</span></div>`;
+            } else if (isWidening) {
+                code += `<div class="code-line"><span class="type-kw">${target}</span> converted = original; <span class="comment">// Widening - automatic</span></div>`;
+            } else {
+                code += `<div class="code-line"><span class="type-kw">${target}</span> converted = <span class="cast">(${target})</span> original; <span class="comment">// Narrowing - explicit cast required</span></div>`;
+            }
+
+            code += `<div class="code-line"><span class="comment">// converted = ${formatValue(converted, target)}</span></div>`;
+
+            codeExample.innerHTML = code;
+        }
+
+        function updateMessageBox(isWidening, isSame, hasDataLoss, source, target, original, converted) {
+            if (isSame) {
+                messageBox.innerHTML = '';
+                return;
+            }
+
+            if (isWidening && !hasDataLoss) {
+                messageBox.innerHTML = `
+                    <div class="info-box">
+                        <h4>Safe Widening Conversion</h4>
+                        <p>Converting from <strong>${source}</strong> to <strong>${target}</strong> is automatic and safe.
+                        No data is lost because the target type can hold all values of the source type.</p>
+                    </div>
+                `;
+            } else if (!isWidening && hasDataLoss) {
+                messageBox.innerHTML = `
+                    <div class="warning-box">
+                        <h4>Data Loss Warning!</h4>
+                        <p>Converting from <strong>${source}</strong> to <strong>${target}</strong> caused data loss!<br>
+                        Original value: <strong>${formatValue(original, source)}</strong><br>
+                        Converted value: <strong>${formatValue(converted, target)}</strong><br>
+                        Always verify the value fits in the target type's range.</p>
+                    </div>
+                `;
+            } else if (!isWidening) {
+                messageBox.innerHTML = `
+                    <div class="warning-box">
+                        <h4>Explicit Cast Required</h4>
+                        <p>Converting from <strong>${source}</strong> to <strong>${target}</strong> is a narrowing conversion.
+                        You must use an explicit cast: <code>(${target})</code>.
+                        Be careful - this conversion may lose data if the value is too large!</p>
+                    </div>
+                `;
+            } else {
+                messageBox.innerHTML = '';
+            }
+        }
+
+        // Event listeners
+        sourceType.addEventListener('change', () => {
+            // Set appropriate default value
+            if (sourceType.value === 'char') {
+                sourceValue.value = 'A';
+            } else if (sourceType.value === 'boolean') {
+                sourceValue.value = 'true';
+            } else {
+                sourceValue.value = '100';
+            }
+            updateConversion();
+        });
+
+        targetType.addEventListener('change', updateConversion);
+        sourceValue.addEventListener('input', updateConversion);
+
+        // Initialize
+        updateConversion();
+    </script>
+</body>
+</html>

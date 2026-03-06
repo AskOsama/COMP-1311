@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحاضرة الثالثة: الجمل الشرطية والتكرارية</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <a href="lecture3.html" class="lang-button" title="Switch to English">English</a>
+    </div>
+
+    <header>
+        <h1>الجمل الشرطية والتكرارية</h1>
+        <p class="subtitle">المحاضرة الثالثة: التحكم في تدفق البرنامج في جافا</p>
+    </header>
+
+    <nav class="table-of-contents no-print">
+        <h2>المحتويات</h2>
+        <ul>
+            <li><a href="#objectives">أهداف التعلم</a></li>
+            <li><a href="#decision-making">1. نظرة عامة على اتخاذ القرار</a></li>
+            <li><a href="#if-statement">2. جملة if</a></li>
+            <li><a href="#if-else">3. جملة if-else</a></li>
+            <li><a href="#nested-if">4. جملة if-else المتداخلة</a></li>
+            <li><a href="#switch">5. جملة switch</a></li>
+            <li><a href="#for-loop">6. حلقة for</a></li>
+            <li><a href="#while-loop">7. حلقة while</a></li>
+            <li><a href="#do-while">8. حلقة do-while</a></li>
+            <li><a href="#common-mistakes">9. الأخطاء الشائعة</a></li>
+            <li><a href="#summary">الملخص</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Learning Objectives -->
+        <section id="objectives" class="learning-objectives">
+            <h2>أهداف التعلم</h2>
+            <p>بنهاية هذه المحاضرة، ستكون قادراً على:</p>
+            <ul>
+                <li>استخدام الجمل الشرطية (if، if-else، if-else المتداخلة) لاتخاذ القرارات في البرامج</li>
+                <li>تطبيق جملة switch للاختيار متعدد الفروع</li>
+                <li>تنفيذ التكرار باستخدام حلقات for وwhile وdo-while</li>
+                <li>تحديد وتجنب الأخطاء الشائعة مع جمل التحكم في التدفق</li>
+            </ul>
+        </section>
+
+        <!-- Section 1: Decision Making Overview -->
+        <section id="decision-making" class="content-section">
+            <h2>1. نظرة عامة على اتخاذ القرار</h2>
+
+            <div class="definition">
+                <h3>ما هو اتخاذ القرار؟</h3>
+                <p><strong>اتخاذ القرار</strong> يسمح للبرنامج باختيار مسارات تنفيذ مختلفة بناءً على شروط. بدلاً من تنفيذ كل سطر بالتتابع، يقيّم البرنامج شرطاً ويقرر أي كتلة من الكود سيتم تنفيذها.</p>
+            </div>
+
+            <h3>أنواع جمل التحكم</h3>
+            <p>توفر جافا فئتين رئيسيتين من جمل التحكم في التدفق:</p>
+
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">جمل التحكم في التدفق</h3>
+                </div>
+                <div class="jvm-architecture" style="flex-direction: row; justify-content: center; flex-wrap: wrap; gap: 2rem;">
+                    <div class="jvm-layer layer-source" style="max-width: 250px;">
+                        <strong>جمل الاختيار</strong><br>
+                        <small>if, if-else, switch</small>
+                    </div>
+                    <div class="jvm-layer layer-jvm" style="max-width: 250px;">
+                        <strong>جمل التكرار</strong><br>
+                        <small>for, while, do-while</small>
+                    </div>
+                </div>
+                <p class="diagram-note">جمل الاختيار تختار مساراً؛ جمل التكرار تكرر مساراً</p>
+            </div>
+
+            <article class="java-concept">
+                <h4>التعبيرات المنطقية</h4>
+                <p>تعتمد جمل التحكم على <strong>التعبيرات المنطقية</strong> التي تُقيَّم إلى <code class="code-inline">true</code> أو <code class="code-inline">false</code>.</p>
+                <div class="code-block">
+<span class="comment">// عوامل المقارنة</span>
+<span class="type">int</span> x = <span class="number">10</span>;
+x == <span class="number">10</span>   <span class="comment">// true  (يساوي)</span>
+x != <span class="number">5</span>    <span class="comment">// true  (لا يساوي)</span>
+x > <span class="number">5</span>     <span class="comment">// true  (أكبر من)</span>
+x < <span class="number">20</span>    <span class="comment">// true  (أصغر من)</span>
+x >= <span class="number">10</span>   <span class="comment">// true  (أكبر من أو يساوي)</span>
+x <= <span class="number">10</span>   <span class="comment">// true  (أصغر من أو يساوي)</span>
+                </div>
+            </article>
+        </section>
+
+        <!-- Section 2: if Statement -->
+        <section id="if-statement" class="content-section">
+            <h2>2. جملة if</h2>
+
+            <div class="definition">
+                <h3>جملة if البسيطة</h3>
+                <p>جملة <code class="code-inline">if</code> تنفذ كتلة من الكود <strong>فقط إذا</strong> كان الشرط صحيحاً. إذا كان الشرط خاطئاً، يتم تخطي الكتلة بالكامل.</p>
+            </div>
+
+            <h3>الصيغة</h3>
+            <div class="code-block">
+<span class="keyword">if</span> (condition) {
+    <span class="comment">// الكود الذي يُنفَّذ عندما يكون الشرط صحيحاً</span>
+}
+            </div>
+
+            <h3>مخطط التدفق</h3>
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">تدفق جملة if</h3>
+                </div>
+                <div class="compilation-flow">
+                    <div class="flow-step" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+                        تقييم الشرط
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #4ade80, #16a34a); color: white;">
+                        صحيح؟ تنفيذ الكتلة
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #f89820, #b07219); color: white;">
+                        متابعة البرنامج
+                    </div>
+                </div>
+            </div>
+
+            <h3>مثال</h3>
+            <div class="code-block">
+<span class="type">int</span> temperature = <span class="number">35</span>;
+
+<span class="keyword">if</span> (temperature > <span class="number">30</span>) {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"إنه يوم حار!"</span>);
+}
+<span class="comment">// المخرج: إنه يوم حار!</span>
+            </div>
+
+            <div class="tip-box">
+                <h4>أفضل ممارسة</h4>
+                <p>استخدم دائماً الأقواس المعقوفة <code class="code-inline">{}</code> حتى لكتل if ذات السطر الواحد. هذا يمنع الأخطاء عند إضافة جمل أخرى لاحقاً.</p>
+            </div>
+        </section>
+
+        <!-- Section 3: if-else Statement -->
+        <section id="if-else" class="content-section">
+            <h2>3. جملة if-else</h2>
+
+            <div class="definition">
+                <h3>القرار ذو المسارين</h3>
+                <p>جملة <code class="code-inline">if-else</code> توفر مسارين: مسار عندما يكون الشرط صحيحاً وآخر عندما يكون خاطئاً. دائماً يتم تنفيذ أحد المسارين بالضبط.</p>
+            </div>
+
+            <h3>الصيغة</h3>
+            <div class="code-block">
+<span class="keyword">if</span> (condition) {
+    <span class="comment">// الكود عندما يكون الشرط صحيحاً</span>
+} <span class="keyword">else</span> {
+    <span class="comment">// الكود عندما يكون الشرط خاطئاً</span>
+}
+            </div>
+
+            <h3>مخطط التدفق</h3>
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">تدفق جملة if-else</h3>
+                </div>
+                <div class="compilation-flow">
+                    <div class="flow-step" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+                        تقييم الشرط
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #4ade80, #16a34a); color: white;">
+                        صحيح ← الكتلة أ
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #f87171, #dc2626); color: white;">
+                        خاطئ ← الكتلة ب
+                    </div>
+                </div>
+            </div>
+
+            <h3>مثال: زوجي أو فردي</h3>
+            <div class="code-block">
+<span class="type">int</span> number = <span class="number">7</span>;
+
+<span class="keyword">if</span> (number % <span class="number">2</span> == <span class="number">0</span>) {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(number + <span class="string">" عدد زوجي."</span>);
+} <span class="keyword">else</span> {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(number + <span class="string">" عدد فردي."</span>);
+}
+<span class="comment">// المخرج: 7 عدد فردي.</span>
+            </div>
+
+            <article class="java-concept">
+                <h4>مثال: موجب أو سالب</h4>
+                <div class="code-block">
+<span class="type">int</span> value = -<span class="number">3</span>;
+
+<span class="keyword">if</span> (value >= <span class="number">0</span>) {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"موجب أو صفر"</span>);
+} <span class="keyword">else</span> {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"سالب"</span>);
+}
+<span class="comment">// المخرج: سالب</span>
+                </div>
+            </article>
+        </section>
+
+        <!-- Section 4: Nested if-else -->
+        <section id="nested-if" class="content-section">
+            <h2>4. جملة if-else المتداخلة</h2>
+
+            <div class="definition">
+                <h3>القرارات متعددة الشروط</h3>
+                <p><strong>if-else المتداخلة</strong> (وتسمى أيضاً <code class="code-inline">if-else if-else</code>) تسمح لك باختبار شروط متعددة بالتتابع. أول شرط يكون صحيحاً يتم تنفيذ كتلته؛ والباقي يتم تخطيها.</p>
+            </div>
+
+            <h3>الصيغة</h3>
+            <div class="code-block">
+<span class="keyword">if</span> (condition1) {
+    <span class="comment">// الكتلة 1</span>
+} <span class="keyword">else</span> <span class="keyword">if</span> (condition2) {
+    <span class="comment">// الكتلة 2</span>
+} <span class="keyword">else</span> <span class="keyword">if</span> (condition3) {
+    <span class="comment">// الكتلة 3</span>
+} <span class="keyword">else</span> {
+    <span class="comment">// الكتلة الافتراضية (لا شيء مما سبق)</span>
+}
+            </div>
+
+            <h3>مثال: حساب التقدير</h3>
+            <div class="code-block">
+<span class="type">int</span> score = <span class="number">85</span>;
+
+<span class="keyword">if</span> (score >= <span class="number">90</span>) {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"التقدير: A"</span>);
+} <span class="keyword">else</span> <span class="keyword">if</span> (score >= <span class="number">80</span>) {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"التقدير: B"</span>);
+} <span class="keyword">else</span> <span class="keyword">if</span> (score >= <span class="number">70</span>) {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"التقدير: C"</span>);
+} <span class="keyword">else</span> <span class="keyword">if</span> (score >= <span class="number">60</span>) {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"التقدير: D"</span>);
+} <span class="keyword">else</span> {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"التقدير: F"</span>);
+}
+<span class="comment">// المخرج: التقدير: B</span>
+            </div>
+
+            <div class="key-message">
+                <p><strong>مهم:</strong> يتم فحص الشروط من الأعلى إلى الأسفل. بمجرد أن يكون الشرط صحيحاً، تُنفَّذ كتلته ولا يتم تقييم الشروط المتبقية.</p>
+            </div>
+
+            <div class="tip-box">
+                <h4>الترتيب مهم</h4>
+                <p>ضع الشرط الأكثر تقييداً أولاً. إذا فحصت <code class="code-inline">score >= 60</code> قبل <code class="code-inline">score >= 90</code>، فإن كل من حصل على 90+ سيحصل خطأً على تقدير "D".</p>
+            </div>
+        </section>
+
+        <!-- Section 5: switch Statement -->
+        <section id="switch" class="content-section">
+            <h2>5. جملة switch</h2>
+
+            <div class="definition">
+                <h3>الاختيار متعدد الفروع</h3>
+                <p>جملة <code class="code-inline">switch</code> تختار كتلة كود واحدة من عدة كتل للتنفيذ بناءً على قيمة تعبير. وهي مثالية عند مقارنة متغير واحد بعدة قيم ثابتة.</p>
+            </div>
+
+            <h3>الصيغة</h3>
+            <div class="code-block">
+<span class="keyword">switch</span> (expression) {
+    <span class="keyword">case</span> value1:
+        <span class="comment">// كود القيمة الأولى</span>
+        <span class="keyword">break</span>;
+    <span class="keyword">case</span> value2:
+        <span class="comment">// كود القيمة الثانية</span>
+        <span class="keyword">break</span>;
+    <span class="keyword">default</span>:
+        <span class="comment">// كود عندما لا تتطابق أي حالة</span>
+}
+            </div>
+
+            <h3>مثال: يوم في الأسبوع</h3>
+            <div class="code-block">
+<span class="type">int</span> day = <span class="number">3</span>;
+
+<span class="keyword">switch</span> (day) {
+    <span class="keyword">case</span> <span class="number">1</span>:
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"الأحد"</span>);
+        <span class="keyword">break</span>;
+    <span class="keyword">case</span> <span class="number">2</span>:
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"الاثنين"</span>);
+        <span class="keyword">break</span>;
+    <span class="keyword">case</span> <span class="number">3</span>:
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"الثلاثاء"</span>);
+        <span class="keyword">break</span>;
+    <span class="keyword">case</span> <span class="number">4</span>:
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"الأربعاء"</span>);
+        <span class="keyword">break</span>;
+    <span class="keyword">case</span> <span class="number">5</span>:
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"الخميس"</span>);
+        <span class="keyword">break</span>;
+    <span class="keyword">case</span> <span class="number">6</span>:
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"الجمعة"</span>);
+        <span class="keyword">break</span>;
+    <span class="keyword">case</span> <span class="number">7</span>:
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"السبت"</span>);
+        <span class="keyword">break</span>;
+    <span class="keyword">default</span>:
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"يوم غير صالح"</span>);
+}
+<span class="comment">// المخرج: الثلاثاء</span>
+            </div>
+
+            <article class="java-concept">
+                <h4>نقاط رئيسية حول switch</h4>
+                <ul>
+                    <li><strong>break:</strong> تخرج من كتلة switch. بدونها، يستمر التنفيذ "بالسقوط" إلى الحالة التالية.</li>
+                    <li><strong>default:</strong> اختيارية. تُنفَّذ عندما لا تتطابق أي حالة (مثل else الأخيرة).</li>
+                    <li><strong>الأنواع المسموحة:</strong> byte, short, int, char, String, والتعدادات (enums).</li>
+                    <li><strong>قيم الحالات:</strong> يجب أن تكون ثوابت (حرفية أو متغيرات final)، وليست تعبيرات.</li>
+                </ul>
+            </article>
+
+            <div class="warning-box">
+                <h4>تحذير السقوط</h4>
+                <p>إذا نسيت جملة <code class="code-inline">break</code>، سيستمر التنفيذ في الحالة التالية! وهذا يسمى "السقوط" وهو مصدر شائع للأخطاء.</p>
+            </div>
+        </section>
+
+        <!-- Section 6: for Loop -->
+        <section id="for-loop" class="content-section">
+            <h2>6. حلقة for</h2>
+
+            <div class="definition">
+                <h3>التكرار المتحكم بعداد</h3>
+                <p>حلقة <code class="code-inline">for</code> هي الأفضل عندما تعرف <strong>بالضبط عدد المرات</strong> التي تريد التكرار فيها. تجمع التهيئة والشرط والتحديث في سطر واحد.</p>
+            </div>
+
+            <h3>الصيغة</h3>
+            <div class="code-block">
+<span class="keyword">for</span> (initialization; condition; update) {
+    <span class="comment">// الكود المراد تكراره</span>
+}
+            </div>
+
+            <h3>مخطط التدفق</h3>
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">تدفق تنفيذ حلقة for</h3>
+                </div>
+                <div class="compilation-flow">
+                    <div class="flow-step" style="background: linear-gradient(135deg, #22d3ee, #0891b2); color: white;">
+                        التهيئة
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+                        فحص الشرط
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #4ade80, #16a34a); color: white;">
+                        تنفيذ الجسم
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #fbbf24, #d97706); color: white;">
+                        تحديث العداد
+                    </div>
+                </div>
+                <p class="diagram-note">الخطوات 2-4 تتكرر حتى يصبح الشرط خاطئاً</p>
+            </div>
+
+            <h3>مثال: طباعة الأرقام من 1 إلى 10</h3>
+            <div class="code-block">
+<span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">1</span>; i <= <span class="number">10</span>; i++) {
+    <span class="class-name">System</span>.out.<span class="method">print</span>(i + <span class="string">" "</span>);
+}
+<span class="comment">// المخرج: 1 2 3 4 5 6 7 8 9 10</span>
+            </div>
+
+            <article class="java-concept">
+                <h4>أمثلة إضافية على حلقة for</h4>
+                <div class="code-block">
+<span class="comment">// مجموع الأرقام من 1 إلى 100</span>
+<span class="type">int</span> sum = <span class="number">0</span>;
+<span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">1</span>; i <= <span class="number">100</span>; i++) {
+    sum += i;
+}
+<span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"المجموع = "</span> + sum);
+<span class="comment">// المخرج: المجموع = 5050</span>
+
+<span class="comment">// العد التنازلي</span>
+<span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">5</span>; i >= <span class="number">1</span>; i--) {
+    <span class="class-name">System</span>.out.<span class="method">print</span>(i + <span class="string">" "</span>);
+}
+<span class="comment">// المخرج: 5 4 3 2 1</span>
+
+<span class="comment">// القفز بمقدار 2</span>
+<span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i <= <span class="number">10</span>; i += <span class="number">2</span>) {
+    <span class="class-name">System</span>.out.<span class="method">print</span>(i + <span class="string">" "</span>);
+}
+<span class="comment">// المخرج: 0 2 4 6 8 10</span>
+                </div>
+            </article>
+        </section>
+
+        <!-- Section 7: while Loop -->
+        <section id="while-loop" class="content-section">
+            <h2>7. حلقة while</h2>
+
+            <div class="definition">
+                <h3>حلقة الاختبار المسبق</h3>
+                <p>حلقة <code class="code-inline">while</code> تفحص الشرط <strong>قبل</strong> كل تكرار. إذا كان الشرط خاطئاً من البداية، لن يتم تنفيذ الجسم أبداً (صفر تكرارات ممكن).</p>
+            </div>
+
+            <h3>الصيغة</h3>
+            <div class="code-block">
+<span class="keyword">while</span> (condition) {
+    <span class="comment">// الكود المراد تكراره</span>
+    <span class="comment">// يجب تحديث شيء ما لجعل الشرط خاطئاً في النهاية!</span>
+}
+            </div>
+
+            <h3>مخطط التدفق</h3>
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">تدفق حلقة while</h3>
+                </div>
+                <div class="compilation-flow">
+                    <div class="flow-step" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+                        فحص الشرط
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #4ade80, #16a34a); color: white;">
+                        صحيح؟ تنفيذ الجسم
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #fbbf24, #d97706); color: white;">
+                        تكرار
+                    </div>
+                </div>
+                <p class="diagram-note">يُفحص الشرط أولاً. إذا كان خاطئاً ابتداءً، لن يعمل الجسم أبداً.</p>
+            </div>
+
+            <h3>مثال: متحكم بعداد</h3>
+            <div class="code-block">
+<span class="type">int</span> count = <span class="number">1</span>;
+
+<span class="keyword">while</span> (count <= <span class="number">5</span>) {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"العدد: "</span> + count);
+    count++;
+}
+<span class="comment">// المخرج:</span>
+<span class="comment">// العدد: 1</span>
+<span class="comment">// العدد: 2</span>
+<span class="comment">// العدد: 3</span>
+<span class="comment">// العدد: 4</span>
+<span class="comment">// العدد: 5</span>
+            </div>
+
+            <article class="java-concept">
+                <h4>متى نستخدم while مقابل for</h4>
+                <ul>
+                    <li><strong>حلقة for:</strong> عندما تعرف عدد التكرارات بالضبط (مثلاً: العد من 1 إلى 100)</li>
+                    <li><strong>حلقة while:</strong> عندما يعتمد عدد التكرارات على شرط (مثلاً: القراءة حتى نهاية الملف، الانتظار حتى يدخل المستخدم "خروج")</li>
+                </ul>
+            </article>
+
+            <div class="key-message">
+                <p><strong>مهم:</strong> تأكد دائماً أن جسم الحلقة يغير شيئاً ما سيجعل الشرط خاطئاً في النهاية. وإلا، ستحصل على حلقة لا نهائية!</p>
+            </div>
+        </section>
+
+        <!-- Section 8: do-while Loop -->
+        <section id="do-while" class="content-section">
+            <h2>8. حلقة do-while</h2>
+
+            <div class="definition">
+                <h3>حلقة الاختبار اللاحق</h3>
+                <p>حلقة <code class="code-inline">do-while</code> تفحص الشرط <strong>بعد</strong> كل تكرار. هذا يضمن أن الجسم يُنفَّذ <strong>مرة واحدة على الأقل</strong>، حتى لو كان الشرط خاطئاً من البداية.</p>
+            </div>
+
+            <h3>الصيغة</h3>
+            <div class="code-block">
+<span class="keyword">do</span> {
+    <span class="comment">// الكود المراد تكراره (يُنفَّذ مرة واحدة على الأقل)</span>
+} <span class="keyword">while</span> (condition);
+            </div>
+
+            <h3>مخطط التدفق</h3>
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">تدفق حلقة do-while</h3>
+                </div>
+                <div class="compilation-flow">
+                    <div class="flow-step" style="background: linear-gradient(135deg, #4ade80, #16a34a); color: white;">
+                        تنفيذ الجسم
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+                        فحص الشرط
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #fbbf24, #d97706); color: white;">
+                        صحيح؟ تكرار
+                    </div>
+                </div>
+                <p class="diagram-note">يُنفَّذ الجسم أولاً، ثم يُفحص الشرط. مضمون تنفيذ مرة واحدة على الأقل.</p>
+            </div>
+
+            <h3>مثال</h3>
+            <div class="code-block">
+<span class="type">int</span> num = <span class="number">1</span>;
+
+<span class="keyword">do</span> {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"الرقم: "</span> + num);
+    num++;
+} <span class="keyword">while</span> (num <= <span class="number">3</span>);
+<span class="comment">// المخرج:</span>
+<span class="comment">// الرقم: 1</span>
+<span class="comment">// الرقم: 2</span>
+<span class="comment">// الرقم: 3</span>
+            </div>
+
+            <h3>المقارنة: while مقابل do-while</h3>
+            <div class="code-block">
+<span class="comment">// while: يُفحص الشرط أولاً — قد لا يعمل الجسم أبداً</span>
+<span class="type">int</span> x = <span class="number">10</span>;
+<span class="keyword">while</span> (x < <span class="number">5</span>) {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(x);  <span class="comment">// لن يُنفَّذ أبداً!</span>
+    x++;
+}
+
+<span class="comment">// do-while: يعمل الجسم أولاً — يعمل مرة واحدة على الأقل دائماً</span>
+<span class="type">int</span> y = <span class="number">10</span>;
+<span class="keyword">do</span> {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(y);  <span class="comment">// يطبع 10 مرة واحدة</span>
+    y++;
+} <span class="keyword">while</span> (y < <span class="number">5</span>);
+            </div>
+
+            <div class="tip-box">
+                <h4>متى نستخدم do-while</h4>
+                <p>استخدم <code class="code-inline">do-while</code> عندما تحتاج أن يعمل الكود مرة واحدة على الأقل، مثل البرامج المبنية على القوائم حيث تعرض القائمة قبل فحص اختيار المستخدم.</p>
+            </div>
+        </section>
+
+        <!-- Section 9: Common Mistakes -->
+        <section id="common-mistakes" class="content-section">
+            <h2>9. الأخطاء الشائعة</h2>
+
+            <div class="warning-box">
+                <h4>الحلقات اللانهائية</h4>
+                <p>حلقة لا تنتهي أبداً لأن الشرط لا يصبح خاطئاً أبداً. سيتجمد برنامجك أو يعمل للأبد.</p>
+                <div class="code-block">
+<span class="comment">// خطأ: i لا يتم تحديثه أبداً — حلقة لا نهائية!</span>
+<span class="type">int</span> i = <span class="number">0</span>;
+<span class="keyword">while</span> (i < <span class="number">10</span>) {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(i);
+    <span class="comment">// ناقص: ;++i</span>
+}
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>أخطاء الفرق بواحد</h4>
+                <p>التكرار مرة أكثر أو أقل مما هو مطلوب بسبب شروط حدود غير صحيحة.</p>
+                <div class="code-block">
+<span class="comment">// المقصود: طباعة 1 إلى 10</span>
+<span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">1</span>; i < <span class="number">10</span>; i++) {  <span class="comment">// خطأ: يطبع 1 إلى 9 فقط!</span>
+    <span class="class-name">System</span>.out.<span class="method">print</span>(i + <span class="string">" "</span>);
+}
+
+<span class="comment">// الإصلاح: استخدم 10 =></span>
+<span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">1</span>; i <= <span class="number">10</span>; i++) {  <span class="comment">// صحيح: يطبع 1 إلى 10</span>
+    <span class="class-name">System</span>.out.<span class="method">print</span>(i + <span class="string">" "</span>);
+}
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>استخدام = بدلاً من ==</h4>
+                <p>علامة <code class="code-inline">=</code> المفردة هي إسناد وليست مقارنة. في الشروط، استخدم دائماً <code class="code-inline">==</code> للتحقق من المساواة.</p>
+                <div class="code-block">
+<span class="type">int</span> x = <span class="number">5</span>;
+
+<span class="comment">// خطأ: هذا يسند 10 إلى x بدلاً من المقارنة!</span>
+<span class="keyword">if</span> (x = <span class="number">10</span>) {  <span class="comment">// خطأ ترجمة في جافا (ليس boolean)</span>
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"متساوي"</span>);
+}
+
+<span class="comment">// صحيح: استخدم == للمقارنة</span>
+<span class="keyword">if</span> (x == <span class="number">10</span>) {
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"متساوي"</span>);
+}
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>نسيان break في switch</h4>
+                <p>بدون <code class="code-inline">break</code>، يستمر التنفيذ في الحالة التالية.</p>
+                <div class="code-block">
+<span class="type">int</span> day = <span class="number">1</span>;
+<span class="keyword">switch</span> (day) {
+    <span class="keyword">case</span> <span class="number">1</span>:
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"الأحد"</span>);
+        <span class="comment">// break ناقصة! يسقط إلى الحالة 2</span>
+    <span class="keyword">case</span> <span class="number">2</span>:
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"الاثنين"</span>);
+        <span class="keyword">break</span>;
+}
+<span class="comment">// المخرج: الأحد</span>
+<span class="comment">//         الاثنين  (غير مقصود!)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section id="summary" class="content-section summary">
+            <h2>الملخص والنقاط الرئيسية</h2>
+
+            <h3>ما تعلمناه</h3>
+            <ol>
+                <li><strong>جمل الاختيار تتحكم في أي كود يعمل</strong> - if وif-else وswitch تسمح للبرنامج باتخاذ قرارات بناءً على شروط.</li>
+
+                <li><strong>جمل if تتعامل مع الشروط البسيطة</strong> - تنفذ كتلة فقط عندما يكون الشرط صحيحاً.</li>
+
+                <li><strong>if-else توفر مسارين</strong> - كتلة للصحيح وأخرى للخاطئ. if-else المتداخلة تتعامل مع شروط متعددة.</li>
+
+                <li><strong>switch تطابق مقابل قيم محددة</strong> - بديل نظيف لسلاسل if-else الطويلة للقيم المنفصلة. دائماً ضع break وdefault.</li>
+
+                <li><strong>حلقات for متحكمة بعداد</strong> - الأفضل عندما يكون عدد التكرارات معروفاً. تجمع التهيئة والشرط والتحديث.</li>
+
+                <li><strong>حلقات while متحكمة بشرط</strong> - تفحص الشرط قبل التنفيذ. قد تُنفَّذ صفر مرات.</li>
+
+                <li><strong>do-while تضمن تنفيذاً واحداً على الأقل</strong> - تفحص الشرط بعد تشغيل الجسم.</li>
+
+                <li><strong>احذر من الأخطاء الشائعة</strong> - الحلقات اللانهائية، أخطاء الفرق بواحد، = مقابل ==، ونسيان break.</li>
+            </ol>
+
+            <div class="key-message">
+                <p><strong>التطلع إلى الأمام:</strong> في المحاضرة الرابعة، سنستكشف البرمجة كائنية التوجه (OOP)، ونتعلم عن الفئات والكائنات وكيفية نمذجة كيانات العالم الحقيقي في جافا.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <section id="credits">
+            <h2>المصادر</h2>
+            <p>المحتوى مشتق من "Java How to Program, 9th Edition"</p>
+        </section>
+
+        <p style="text-align: center; margin-top: 2rem;">
+            <a href="../index_ar.html">→ العودة إلى الصفحة الرئيسية</a>
+        </p>
+    </footer>
+</body>
+</html>

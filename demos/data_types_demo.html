@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Data Types Visualizer | Interactive Demo</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #b07219;
+            --secondary-color: #f89820;
+            --accent-color: #5382a1;
+            --bg-dark: #1a1a2e;
+            --bg-light: #16213e;
+            --text-light: #e8e8e8;
+            --text-muted: #a0a0a0;
+            --success-color: #4ade80;
+            --warning-color: #fbbf24;
+            --error-color: #f87171;
+            --byte-color: #22d3ee;
+            --short-color: #a78bfa;
+            --int-color: #4ade80;
+            --long-color: #fbbf24;
+            --float-color: #f472b6;
+            --double-color: #fb923c;
+            --char-color: #2dd4bf;
+            --boolean-color: #f87171;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-light) 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .demo-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .demo-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .demo-header h1 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .demo-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .category-tab {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--accent-color);
+            background: transparent;
+            color: var(--text-light);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .category-tab:hover {
+            background: rgba(83, 130, 161, 0.2);
+        }
+
+        .category-tab.active {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        /* Data Types Grid */
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .type-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .type-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--type-color);
+        }
+
+        .type-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--type-color);
+        }
+
+        .type-card.selected {
+            border-color: var(--type-color);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 30px rgba(var(--type-rgb), 0.3);
+        }
+
+        .type-card[data-type="byte"] { --type-color: var(--byte-color); --type-rgb: 34, 211, 238; }
+        .type-card[data-type="short"] { --type-color: var(--short-color); --type-rgb: 167, 139, 250; }
+        .type-card[data-type="int"] { --type-color: var(--int-color); --type-rgb: 74, 222, 128; }
+        .type-card[data-type="long"] { --type-color: var(--long-color); --type-rgb: 251, 191, 36; }
+        .type-card[data-type="float"] { --type-color: var(--float-color); --type-rgb: 244, 114, 182; }
+        .type-card[data-type="double"] { --type-color: var(--double-color); --type-rgb: 251, 146, 60; }
+        .type-card[data-type="char"] { --type-color: var(--char-color); --type-rgb: 45, 212, 191; }
+        .type-card[data-type="boolean"] { --type-color: var(--boolean-color); --type-rgb: 248, 113, 113; }
+
+        .type-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .type-name {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--type-color);
+        }
+
+        .type-size {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .type-description {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .type-range {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+        }
+
+        .type-range .label {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .type-range .value {
+            color: var(--type-color);
+            word-break: break-all;
+        }
+
+        /* Memory Visualization Panel */
+        .memory-panel {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .memory-panel h2 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .memory-visualization {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .memory-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .memory-label {
+            min-width: 100px;
+            text-align: right;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .memory-bytes {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .memory-byte {
+            width: 60px;
+            height: 50px;
+            background: var(--bg-dark);
+            border: 2px solid var(--accent-color);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            transition: all 0.3s;
+        }
+
+        .memory-byte.active {
+            border-color: var(--secondary-color);
+            background: rgba(248, 152, 32, 0.1);
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .memory-byte .byte-value {
+            font-size: 0.75rem;
+            color: var(--secondary-color);
+        }
+
+        .memory-byte .byte-index {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+        }
+
+        .binary-display {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .binary-display .label {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .binary-bits {
+            display: flex;
+            justify-content: center;
+            gap: 2px;
+            flex-wrap: wrap;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .bit {
+            width: 24px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-dark);
+            border-radius: 4px;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .bit.one {
+            background: var(--secondary-color);
+            color: var(--bg-dark);
+        }
+
+        .bit.zero {
+            color: var(--text-muted);
+        }
+
+        .bit-separator {
+            width: 8px;
+        }
+
+        /* Value Input Section */
+        .value-input-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .value-input-section h2 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .value-input {
+            padding: 0.75rem 1rem;
+            font-size: 1.1rem;
+            border: 2px solid var(--accent-color);
+            background: var(--bg-dark);
+            color: var(--text-light);
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            width: 250px;
+            text-align: center;
+        }
+
+        .value-input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+
+        .visualize-btn {
+            padding: 0.75rem 2rem;
+            background: var(--secondary-color);
+            color: var(--bg-dark);
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .visualize-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .input-hint {
+            width: 100%;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        .error-message {
+            color: var(--error-color);
+            text-align: center;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Comparison Chart */
+        .comparison-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+
+        .comparison-section h2 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .comparison-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .comparison-bar {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .bar-label {
+            min-width: 80px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+        }
+
+        .bar-container {
+            flex: 1;
+            height: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1s ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .bar-fill[data-type="byte"] { background: var(--byte-color); }
+        .bar-fill[data-type="short"] { background: var(--short-color); }
+        .bar-fill[data-type="int"] { background: var(--int-color); }
+        .bar-fill[data-type="long"] { background: var(--long-color); }
+        .bar-fill[data-type="float"] { background: var(--float-color); }
+        .bar-fill[data-type="double"] { background: var(--double-color); }
+        .bar-fill[data-type="char"] { background: var(--char-color); }
+        .bar-fill[data-type="boolean"] { background: var(--boolean-color); }
+
+        /* Code Example Section */
+        .code-example {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .code-example h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .code-block {
+            background: var(--bg-dark);
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .code-line {
+            display: block;
+            padding: 0.25rem 0;
+        }
+
+        .keyword { color: #c792ea; }
+        .type-keyword { color: #82aaff; }
+        .string { color: #c3e88d; }
+        .number { color: #f78c6c; }
+        .comment { color: #676e95; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .demo-container {
+                padding: 1rem;
+            }
+
+            .demo-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .types-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .memory-byte {
+                width: 45px;
+                height: 40px;
+            }
+
+            .bit {
+                width: 18px;
+                height: 24px;
+                font-size: 0.75rem;
+            }
+
+            .category-tabs {
+                gap: 0.5rem;
+            }
+
+            .category-tab {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <a href="../lectures/lecture1.html" class="back-link">
+            <span>&larr;</span> Back to Lecture 1
+        </a>
+
+        <header class="demo-header">
+            <h1>Java Data Types Visualizer</h1>
+            <p>Explore how Java stores different data types in memory</p>
+        </header>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs">
+            <button class="category-tab active" data-category="all">All Types</button>
+            <button class="category-tab" data-category="integer">Integer Types</button>
+            <button class="category-tab" data-category="floating">Floating Point</button>
+            <button class="category-tab" data-category="other">Other Types</button>
+        </div>
+
+        <!-- Data Types Grid -->
+        <div class="types-grid" id="typesGrid">
+            <!-- Byte -->
+            <div class="type-card" data-type="byte" data-category="integer">
+                <div class="type-header">
+                    <span class="type-name">byte</span>
+                    <span class="type-size">1 byte (8 bits)</span>
+                </div>
+                <p class="type-description">Smallest integer type. Useful for saving memory in large arrays.</p>
+                <div class="type-range">
+                    <div class="label">Range:</div>
+                    <div class="value">-128 to 127</div>
+                </div>
+            </div>
+
+            <!-- Short -->
+            <div class="type-card" data-type="short" data-category="integer">
+                <div class="type-header">
+                    <span class="type-name">short</span>
+                    <span class="type-size">2 bytes (16 bits)</span>
+                </div>
+                <p class="type-description">Short integer. Rarely used in modern Java applications.</p>
+                <div class="type-range">
+                    <div class="label">Range:</div>
+                    <div class="value">-32,768 to 32,767</div>
+                </div>
+            </div>
+
+            <!-- Int -->
+            <div class="type-card selected" data-type="int" data-category="integer">
+                <div class="type-header">
+                    <span class="type-name">int</span>
+                    <span class="type-size">4 bytes (32 bits)</span>
+                </div>
+                <p class="type-description">Default integer type. Most commonly used for whole numbers.</p>
+                <div class="type-range">
+                    <div class="label">Range:</div>
+                    <div class="value">-2,147,483,648 to 2,147,483,647</div>
+                </div>
+            </div>
+
+            <!-- Long -->
+            <div class="type-card" data-type="long" data-category="integer">
+                <div class="type-header">
+                    <span class="type-name">long</span>
+                    <span class="type-size">8 bytes (64 bits)</span>
+                </div>
+                <p class="type-description">Large integer type. Use when int is not large enough.</p>
+                <div class="type-range">
+                    <div class="label">Range:</div>
+                    <div class="value">-9,223,372,036,854,775,808 to 9,223,372,036,854,775,807</div>
+                </div>
+            </div>
+
+            <!-- Float -->
+            <div class="type-card" data-type="float" data-category="floating">
+                <div class="type-header">
+                    <span class="type-name">float</span>
+                    <span class="type-size">4 bytes (32 bits)</span>
+                </div>
+                <p class="type-description">Single-precision floating point. Use suffix 'f' (e.g., 3.14f).</p>
+                <div class="type-range">
+                    <div class="label">Range:</div>
+                    <div class="value">±3.4 × 10³⁸ (7 decimal digits)</div>
+                </div>
+            </div>
+
+            <!-- Double -->
+            <div class="type-card" data-type="double" data-category="floating">
+                <div class="type-header">
+                    <span class="type-name">double</span>
+                    <span class="type-size">8 bytes (64 bits)</span>
+                </div>
+                <p class="type-description">Double-precision floating point. Default for decimal numbers.</p>
+                <div class="type-range">
+                    <div class="label">Range:</div>
+                    <div class="value">±1.7 × 10³⁰⁸ (15 decimal digits)</div>
+                </div>
+            </div>
+
+            <!-- Char -->
+            <div class="type-card" data-type="char" data-category="other">
+                <div class="type-header">
+                    <span class="type-name">char</span>
+                    <span class="type-size">2 bytes (16 bits)</span>
+                </div>
+                <p class="type-description">Single Unicode character. Uses single quotes (e.g., 'A').</p>
+                <div class="type-range">
+                    <div class="label">Range:</div>
+                    <div class="value">'\u0000' to '\uffff' (0 to 65,535)</div>
+                </div>
+            </div>
+
+            <!-- Boolean -->
+            <div class="type-card" data-type="boolean" data-category="other">
+                <div class="type-header">
+                    <span class="type-name">boolean</span>
+                    <span class="type-size">1 bit (JVM dependent)</span>
+                </div>
+                <p class="type-description">Logical type with only two values: true or false.</p>
+                <div class="type-range">
+                    <div class="label">Values:</div>
+                    <div class="value">true or false</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Value Input Section -->
+        <div class="value-input-section">
+            <h2>Enter a Value to Visualize</h2>
+            <div class="input-container">
+                <input type="text" id="valueInput" class="value-input" placeholder="Enter a value (e.g., 42)" value="42">
+                <button class="visualize-btn" id="visualizeBtn">Visualize</button>
+            </div>
+            <p class="input-hint" id="inputHint">Selected type: <strong>int</strong> — Enter a whole number between -2,147,483,648 and 2,147,483,647</p>
+            <p class="error-message" id="errorMessage"></p>
+        </div>
+
+        <!-- Memory Visualization Panel -->
+        <div class="memory-panel">
+            <h2>Memory Representation</h2>
+            <div class="memory-visualization">
+                <div class="memory-row">
+                    <span class="memory-label">Bytes:</span>
+                    <div class="memory-bytes" id="memoryBytes">
+                        <!-- Bytes will be generated dynamically -->
+                    </div>
+                </div>
+                <div class="binary-display">
+                    <div class="label">Binary Representation (32 bits for int)</div>
+                    <div class="binary-bits" id="binaryBits">
+                        <!-- Bits will be generated dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Size Comparison Chart -->
+        <div class="comparison-section">
+            <h2>Data Type Size Comparison</h2>
+            <div class="comparison-chart" id="comparisonChart">
+                <!-- Bars will be generated dynamically -->
+            </div>
+
+            <!-- Code Example -->
+            <div class="code-example">
+                <h3>Declaration Examples:</h3>
+                <div class="code-block" id="codeBlock">
+                    <code>
+                        <span class="code-line"><span class="type-keyword">byte</span> b = <span class="number">100</span>;</span>
+                        <span class="code-line"><span class="type-keyword">short</span> s = <span class="number">10000</span>;</span>
+                        <span class="code-line"><span class="type-keyword">int</span> i = <span class="number">100000</span>;</span>
+                        <span class="code-line"><span class="type-keyword">long</span> l = <span class="number">100000L</span>; <span class="comment">// Note the 'L' suffix</span></span>
+                        <span class="code-line"><span class="type-keyword">float</span> f = <span class="number">3.14f</span>; <span class="comment">// Note the 'f' suffix</span></span>
+                        <span class="code-line"><span class="type-keyword">double</span> d = <span class="number">3.14159265359</span>;</span>
+                        <span class="code-line"><span class="type-keyword">char</span> c = <span class="string">'A'</span>;</span>
+                        <span class="code-line"><span class="type-keyword">boolean</span> flag = <span class="keyword">true</span>;</span>
+                    </code>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data type information
+        const dataTypes = {
+            byte: { bits: 8, bytes: 1, min: -128, max: 127, category: 'integer' },
+            short: { bits: 16, bytes: 2, min: -32768, max: 32767, category: 'integer' },
+            int: { bits: 32, bytes: 4, min: -2147483648, max: 2147483647, category: 'integer' },
+            long: { bits: 64, bytes: 8, min: BigInt('-9223372036854775808'), max: BigInt('9223372036854775807'), category: 'integer' },
+            float: { bits: 32, bytes: 4, category: 'floating' },
+            double: { bits: 64, bytes: 8, category: 'floating' },
+            char: { bits: 16, bytes: 2, min: 0, max: 65535, category: 'other' },
+            boolean: { bits: 1, bytes: 1, category: 'other' }
+        };
+
+        let selectedType = 'int';
+        let currentValue = 42;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeTypeCards();
+            initializeCategoryTabs();
+            initializeComparisonChart();
+            visualizeValue(currentValue);
+        });
+
+        function initializeTypeCards() {
+            const cards = document.querySelectorAll('.type-card');
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    // Remove selected from all
+                    cards.forEach(c => c.classList.remove('selected'));
+                    // Add selected to clicked
+                    card.classList.add('selected');
+                    selectedType = card.dataset.type;
+                    updateInputHint();
+
+                    // Re-visualize with current value
+                    const input = document.getElementById('valueInput');
+                    visualizeValue(input.value);
+                });
+            });
+        }
+
+        function initializeCategoryTabs() {
+            const tabs = document.querySelectorAll('.category-tab');
+            const cards = document.querySelectorAll('.type-card');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Update active tab
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    const category = tab.dataset.category;
+
+                    // Filter cards
+                    cards.forEach(card => {
+                        if (category === 'all' || card.dataset.category === category) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+
+        function initializeComparisonChart() {
+            const chart = document.getElementById('comparisonChart');
+            const maxBytes = 8; // long/double have 8 bytes
+
+            const types = ['byte', 'short', 'int', 'long', 'float', 'double', 'char', 'boolean'];
+
+            chart.innerHTML = types.map(type => {
+                const info = dataTypes[type];
+                const width = (info.bytes / maxBytes) * 100;
+                return `
+                    <div class="comparison-bar">
+                        <span class="bar-label">${type}</span>
+                        <div class="bar-container">
+                            <div class="bar-fill" data-type="${type}" style="width: 0%;">
+                                ${info.bytes} byte${info.bytes > 1 ? 's' : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Animate bars
+            setTimeout(() => {
+                types.forEach(type => {
+                    const info = dataTypes[type];
+                    const width = (info.bytes / maxBytes) * 100;
+                    const bar = chart.querySelector(`[data-type="${type}"]`);
+                    bar.style.width = width + '%';
+                });
+            }, 100);
+        }
+
+        function updateInputHint() {
+            const hint = document.getElementById('inputHint');
+            const info = dataTypes[selectedType];
+
+            let hintText = `Selected type: <strong>${selectedType}</strong> — `;
+
+            switch (selectedType) {
+                case 'byte':
+                case 'short':
+                case 'int':
+                    hintText += `Enter a whole number between ${info.min.toLocaleString()} and ${info.max.toLocaleString()}`;
+                    break;
+                case 'long':
+                    hintText += `Enter a large whole number (use suffix L in Java)`;
+                    break;
+                case 'float':
+                case 'double':
+                    hintText += `Enter a decimal number (e.g., 3.14)`;
+                    break;
+                case 'char':
+                    hintText += `Enter a single character (e.g., A) or Unicode value (0-65535)`;
+                    break;
+                case 'boolean':
+                    hintText += `Enter 'true' or 'false'`;
+                    break;
+            }
+
+            hint.innerHTML = hintText;
+        }
+
+        document.getElementById('visualizeBtn').addEventListener('click', () => {
+            const input = document.getElementById('valueInput');
+            visualizeValue(input.value);
+        });
+
+        document.getElementById('valueInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                visualizeValue(e.target.value);
+            }
+        });
+
+        function visualizeValue(value) {
+            const errorMsg = document.getElementById('errorMessage');
+            errorMsg.textContent = '';
+
+            const info = dataTypes[selectedType];
+            let numValue;
+            let binaryStr;
+
+            try {
+                switch (selectedType) {
+                    case 'boolean':
+                        if (value.toLowerCase() === 'true') {
+                            numValue = 1;
+                            binaryStr = '1';
+                        } else if (value.toLowerCase() === 'false') {
+                            numValue = 0;
+                            binaryStr = '0';
+                        } else {
+                            throw new Error('Boolean must be "true" or "false"');
+                        }
+                        break;
+
+                    case 'char':
+                        if (value.length === 1) {
+                            numValue = value.charCodeAt(0);
+                        } else {
+                            numValue = parseInt(value);
+                            if (isNaN(numValue) || numValue < 0 || numValue > 65535) {
+                                throw new Error('Char must be a single character or 0-65535');
+                            }
+                        }
+                        binaryStr = numValue.toString(2).padStart(info.bits, '0');
+                        break;
+
+                    case 'float':
+                    case 'double':
+                        numValue = parseFloat(value);
+                        if (isNaN(numValue)) {
+                            throw new Error('Invalid floating point number');
+                        }
+                        // For floating point, show IEEE 754 representation (simplified)
+                        binaryStr = floatToBinary(numValue, selectedType);
+                        break;
+
+                    case 'long':
+                        numValue = BigInt(value);
+                        if (numValue < info.min || numValue > info.max) {
+                            throw new Error(`Value out of range for ${selectedType}`);
+                        }
+                        // Convert BigInt to binary with two's complement for negative
+                        if (numValue < 0n) {
+                            // Two's complement for 64-bit
+                            numValue = (1n << 64n) + numValue;
+                        }
+                        binaryStr = numValue.toString(2).padStart(info.bits, '0');
+                        break;
+
+                    default: // byte, short, int
+                        numValue = parseInt(value);
+                        if (isNaN(numValue)) {
+                            throw new Error('Invalid integer');
+                        }
+                        if (numValue < info.min || numValue > info.max) {
+                            throw new Error(`Value out of range for ${selectedType}`);
+                        }
+                        // Two's complement for negative numbers
+                        if (numValue < 0) {
+                            numValue = (1 << info.bits) + numValue;
+                        }
+                        binaryStr = numValue.toString(2).padStart(info.bits, '0');
+                        break;
+                }
+
+                currentValue = value;
+                updateMemoryDisplay(binaryStr, info);
+
+            } catch (e) {
+                errorMsg.textContent = e.message;
+            }
+        }
+
+        function floatToBinary(num, type) {
+            const bits = type === 'float' ? 32 : 64;
+            const buffer = new ArrayBuffer(bits / 8);
+            const view = new DataView(buffer);
+
+            if (type === 'float') {
+                view.setFloat32(0, num, false); // big-endian
+            } else {
+                view.setFloat64(0, num, false);
+            }
+
+            let binary = '';
+            for (let i = 0; i < bits / 8; i++) {
+                binary += view.getUint8(i).toString(2).padStart(8, '0');
+            }
+            return binary;
+        }
+
+        function updateMemoryDisplay(binaryStr, info) {
+            const memoryBytesContainer = document.getElementById('memoryBytes');
+            const binaryBitsContainer = document.getElementById('binaryBits');
+
+            // Pad binary string to full size
+            binaryStr = binaryStr.padStart(info.bits, '0');
+
+            // Split into bytes
+            const bytes = [];
+            for (let i = 0; i < binaryStr.length; i += 8) {
+                bytes.push(binaryStr.substr(i, 8));
+            }
+
+            // Update memory bytes display
+            memoryBytesContainer.innerHTML = bytes.map((byte, index) => {
+                const hexValue = parseInt(byte, 2).toString(16).toUpperCase().padStart(2, '0');
+                return `
+                    <div class="memory-byte active" style="animation-delay: ${index * 0.1}s">
+                        <span class="byte-value">0x${hexValue}</span>
+                        <span class="byte-index">Byte ${index}</span>
+                    </div>
+                `;
+            }).join('');
+
+            // Update binary display
+            const binaryLabel = document.querySelector('.binary-display .label');
+            binaryLabel.textContent = `Binary Representation (${info.bits} bits for ${selectedType})`;
+
+            // Show bits grouped by bytes with separators
+            let bitsHtml = '';
+            for (let i = 0; i < binaryStr.length; i++) {
+                if (i > 0 && i % 8 === 0) {
+                    bitsHtml += '<span class="bit-separator"></span>';
+                }
+                const bit = binaryStr[i];
+                bitsHtml += `<span class="bit ${bit === '1' ? 'one' : 'zero'}">${bit}</span>`;
+            }
+            binaryBitsContainer.innerHTML = bitsHtml;
+
+            // Animate bits
+            const bitElements = binaryBitsContainer.querySelectorAll('.bit');
+            bitElements.forEach((bit, index) => {
+                bit.style.opacity = '0';
+                bit.style.transform = 'scale(0)';
+                setTimeout(() => {
+                    bit.style.transition = 'all 0.2s ease-out';
+                    bit.style.opacity = '1';
+                    bit.style.transform = 'scale(1)';
+                }, index * 20);
+            });
+        }
+
+        // Initialize with default value
+        updateInputHint();
+    </script>
+</body>
+</html>

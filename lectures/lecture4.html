@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecture 4: OOP - Classes & Objects</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <a href="lecture4_ar.html" class="lang-button" title="Switch to Arabic">العربية</a>
+    </div>
+
+    <header>
+        <h1>OOP: Classes & Objects</h1>
+        <p class="subtitle">Lecture 4: Introduction to Object-Oriented Programming in Java</p>
+    </header>
+
+    <nav class="table-of-contents no-print">
+        <h2>Contents</h2>
+        <ul>
+            <li><a href="#objectives">Learning Objectives</a></li>
+            <li><a href="#what-is-oop">1. What is OOP?</a></li>
+            <li><a href="#what-is-class">2. What is a Class?</a></li>
+            <li><a href="#what-is-object">3. What is an Object?</a></li>
+            <li><a href="#accessing-members">4. Accessing Class Members</a></li>
+            <li><a href="#instance-variables">5. Instance Variables</a></li>
+            <li><a href="#accessors-mutators">6. Accessors & Mutators</a></li>
+            <li><a href="#uml-diagram">7. UML Class Diagram</a></li>
+            <li><a href="#object-interaction">8. Object Interaction</a></li>
+            <li><a href="#object-lifecycle">9. Object Lifecycle</a></li>
+            <li><a href="#common-mistakes">10. Common Mistakes</a></li>
+            <li><a href="#summary">Summary</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Learning Objectives -->
+        <section id="objectives" class="learning-objectives">
+            <h2>Learning Objectives</h2>
+            <p>By the end of this lecture, you will be able to:</p>
+            <ul>
+                <li>Explain the principles of Object-Oriented Programming</li>
+                <li>Define classes with attributes and methods in Java</li>
+                <li>Create objects using the <code class="code-inline">new</code> keyword</li>
+                <li>Access object members using the dot operator</li>
+                <li>Implement accessors (getters) and mutators (setters) for encapsulation</li>
+            </ul>
+        </section>
+
+        <!-- Section 1: What is OOP? -->
+        <section id="what-is-oop" class="content-section">
+            <h2>1. What is OOP?</h2>
+
+            <div class="definition">
+                <h3>Object-Oriented Programming</h3>
+                <p><strong>Object-Oriented Programming (OOP)</strong> is a programming methodology that models software around real-world objects. Each object combines <strong>attributes</strong> (data) and <strong>behaviors</strong> (methods) into a single unit.</p>
+            </div>
+
+            <h3>OOP vs Procedural Programming</h3>
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">Programming Paradigms</h3>
+                </div>
+                <div class="jvm-architecture" style="flex-direction: row; justify-content: center; flex-wrap: wrap; gap: 2rem;">
+                    <div class="jvm-layer layer-source" style="max-width: 280px;">
+                        <strong>Procedural</strong><br>
+                        <small>Focus on functions/procedures.<br>Data and functions are separate.</small>
+                    </div>
+                    <div class="jvm-layer layer-jvm" style="max-width: 280px;">
+                        <strong>Object-Oriented</strong><br>
+                        <small>Focus on objects.<br>Data and functions are combined.</small>
+                    </div>
+                </div>
+            </div>
+
+            <article class="java-concept">
+                <h4>Real-World Analogy</h4>
+                <p>Think of a <strong>car</strong> as an object:</p>
+                <ul>
+                    <li><strong>Attributes (data):</strong> color, model, speed, fuel level</li>
+                    <li><strong>Behaviors (methods):</strong> accelerate(), brake(), turn(), refuel()</li>
+                </ul>
+                <p>OOP lets us model this same structure in code.</p>
+            </article>
+
+            <div class="key-message">
+                <p><strong>Core Idea:</strong> OOP organizes code into objects that contain both the data and the operations that work on that data. This makes programs easier to design, maintain, and extend.</p>
+            </div>
+        </section>
+
+        <!-- Section 2: What is a Class? -->
+        <section id="what-is-class" class="content-section">
+            <h2>2. What is a Class?</h2>
+
+            <div class="definition">
+                <h3>Class as a Blueprint</h3>
+                <p>A <strong>class</strong> is a blueprint or template that defines the attributes and methods that its objects will have. A class itself is not an object; it describes what objects of that type will look like.</p>
+            </div>
+
+            <h3>Class Structure</h3>
+            <div class="code-block">
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="class-name">Employee</span> {
+    <span class="comment">// Attributes (instance variables)</span>
+    <span class="keyword">private</span> <span class="class-name">String</span> name;
+    <span class="keyword">private</span> <span class="type">int</span> age;
+    <span class="keyword">private</span> <span class="type">double</span> salary;
+
+    <span class="comment">// Constructor</span>
+    <span class="keyword">public</span> <span class="method">Employee</span>(<span class="class-name">String</span> name, <span class="type">int</span> age, <span class="type">double</span> salary) {
+        <span class="keyword">this</span>.name = name;
+        <span class="keyword">this</span>.age = age;
+        <span class="keyword">this</span>.salary = salary;
+    }
+
+    <span class="comment">// Method</span>
+    <span class="keyword">public</span> <span class="type">void</span> <span class="method">displayInfo</span>() {
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Name: "</span> + name);
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Age: "</span> + age);
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Salary: "</span> + salary);
+    }
+}
+            </div>
+
+            <article class="java-concept">
+                <h4>Components of a Class</h4>
+                <ul>
+                    <li><strong>Class name:</strong> Identifier following PascalCase convention (e.g., <code class="code-inline">Employee</code>)</li>
+                    <li><strong>Attributes (fields):</strong> Variables that store the object's state</li>
+                    <li><strong>Constructor:</strong> Special method that initializes new objects</li>
+                    <li><strong>Methods:</strong> Functions that define the object's behavior</li>
+                </ul>
+            </article>
+
+            <div class="tip-box">
+                <h4>One Class Per File</h4>
+                <p>By convention, each public class is in its own <code class="code-inline">.java</code> file with the same name as the class. The <code class="code-inline">Employee</code> class goes in <code class="code-inline">Employee.java</code>.</p>
+            </div>
+        </section>
+
+        <!-- Section 3: What is an Object? -->
+        <section id="what-is-object" class="content-section">
+            <h2>3. What is an Object?</h2>
+
+            <div class="definition">
+                <h3>Object = Instance of a Class</h3>
+                <p>An <strong>object</strong> is a specific instance of a class. If the class is the blueprint, the object is the actual house built from that blueprint. Each object has its own copy of the attributes defined in the class.</p>
+            </div>
+
+            <h3>Creating Objects with <code class="code-inline">new</code></h3>
+            <div class="code-block">
+<span class="comment">// Creating objects from the Employee class</span>
+<span class="class-name">Employee</span> emp1 = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"Ahmed"</span>, <span class="number">30</span>, <span class="number">5000.0</span>);
+<span class="class-name">Employee</span> emp2 = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"Sara"</span>, <span class="number">25</span>, <span class="number">4500.0</span>);
+            </div>
+
+            <h3>Object Creation Flow</h3>
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">How Objects Are Created</h3>
+                </div>
+                <div class="compilation-flow">
+                    <div class="flow-step" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+                        Declare Variable
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #f89820, #b07219); color: white;">
+                        new Keyword
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #4ade80, #16a34a); color: white;">
+                        Call Constructor
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #f472b6, #db2777); color: white;">
+                        Object in Memory
+                    </div>
+                </div>
+                <p class="diagram-note">The new keyword allocates memory and the constructor initializes the object</p>
+            </div>
+
+            <article class="java-concept">
+                <h4>Multiple Objects, One Class</h4>
+                <p>You can create as many objects as needed from the same class. Each object is independent and has its own data.</p>
+                <div class="code-block">
+<span class="class-name">Employee</span> emp1 = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"Ahmed"</span>, <span class="number">30</span>, <span class="number">5000.0</span>);
+<span class="class-name">Employee</span> emp2 = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"Sara"</span>, <span class="number">25</span>, <span class="number">4500.0</span>);
+<span class="class-name">Employee</span> emp3 = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"Omar"</span>, <span class="number">28</span>, <span class="number">4800.0</span>);
+
+<span class="comment">// Each object has its own name, age, and salary</span>
+emp1.<span class="method">displayInfo</span>();  <span class="comment">// Ahmed's info</span>
+emp2.<span class="method">displayInfo</span>();  <span class="comment">// Sara's info</span>
+                </div>
+            </article>
+        </section>
+
+        <!-- Section 4: Accessing Class Members -->
+        <section id="accessing-members" class="content-section">
+            <h2>4. Accessing Class Members</h2>
+
+            <div class="definition">
+                <h3>The Dot Operator</h3>
+                <p>The <strong>dot operator</strong> (<code class="code-inline">.</code>) is used to access an object's members (attributes and methods). The syntax is <code class="code-inline">objectName.memberName</code>.</p>
+            </div>
+
+            <h3>Accessing Methods</h3>
+            <div class="code-block">
+<span class="comment">// Calling a method on an object</span>
+emp1.<span class="method">displayInfo</span>();
+
+<span class="comment">// Calling a method that returns a value</span>
+<span class="class-name">String</span> name = emp1.<span class="method">getName</span>();
+<span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Name: "</span> + name);
+            </div>
+
+            <h3>Accessing Public Fields (not recommended)</h3>
+            <div class="code-block">
+<span class="comment">// If a field is public (not recommended)</span>
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="class-name">Point</span> {
+    <span class="keyword">public</span> <span class="type">int</span> x;
+    <span class="keyword">public</span> <span class="type">int</span> y;
+}
+
+<span class="class-name">Point</span> p = <span class="keyword">new</span> <span class="class-name">Point</span>();
+p.x = <span class="number">10</span>;   <span class="comment">// Direct access to field</span>
+p.y = <span class="number">20</span>;
+<span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"("</span> + p.x + <span class="string">", "</span> + p.y + <span class="string">")"</span>);
+            </div>
+
+            <div class="warning-box">
+                <h4>Why Not Public Fields?</h4>
+                <p>Making fields <code class="code-inline">public</code> allows anyone to change the data without validation. Use <code class="code-inline">private</code> fields with getters/setters instead (see Section 6).</p>
+            </div>
+        </section>
+
+        <!-- Section 5: Instance Variables -->
+        <section id="instance-variables" class="content-section">
+            <h2>5. Instance Variables</h2>
+
+            <div class="definition">
+                <h3>Object State</h3>
+                <p><strong>Instance variables</strong> (also called fields) store the state of an object. Each object has its own copy of instance variables, so changing one object's data doesn't affect another.</p>
+            </div>
+
+            <h3>Declaring Instance Variables</h3>
+            <div class="code-block">
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="class-name">Student</span> {
+    <span class="comment">// Instance variables (private for encapsulation)</span>
+    <span class="keyword">private</span> <span class="class-name">String</span> name;
+    <span class="keyword">private</span> <span class="type">int</span> id;
+    <span class="keyword">private</span> <span class="type">double</span> gpa;
+
+    <span class="comment">// Constructor</span>
+    <span class="keyword">public</span> <span class="method">Student</span>(<span class="class-name">String</span> name, <span class="type">int</span> id) {
+        <span class="keyword">this</span>.name = name;
+        <span class="keyword">this</span>.id = id;
+        <span class="keyword">this</span>.gpa = <span class="number">0.0</span>;  <span class="comment">// default GPA</span>
+    }
+}
+            </div>
+
+            <article class="java-concept">
+                <h4>Instance vs Local Variables</h4>
+                <ul>
+                    <li><strong>Instance variables:</strong> Declared in the class (outside methods). Each object gets its own copy. Have default values (0, false, null).</li>
+                    <li><strong>Local variables:</strong> Declared inside methods. Only exist during method execution. Must be initialized before use.</li>
+                </ul>
+                <div class="code-block">
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="class-name">Example</span> {
+    <span class="keyword">private</span> <span class="type">int</span> count;   <span class="comment">// Instance variable (default: 0)</span>
+
+    <span class="keyword">public</span> <span class="type">void</span> <span class="method">doSomething</span>() {
+        <span class="type">int</span> temp = <span class="number">10</span>;   <span class="comment">// Local variable (must initialize)</span>
+        count += temp;
+    }
+}
+                </div>
+            </article>
+
+            <div class="key-message">
+                <p><strong>Best Practice:</strong> Always declare instance variables as <code class="code-inline">private</code> to protect the object's internal state. This is a fundamental principle of encapsulation.</p>
+            </div>
+        </section>
+
+        <!-- Section 6: Accessors & Mutators -->
+        <section id="accessors-mutators" class="content-section">
+            <h2>6. Accessors & Mutators</h2>
+
+            <div class="definition">
+                <h3>Getters and Setters</h3>
+                <p><strong>Accessors (getters)</strong> are methods that return the value of a private field. <strong>Mutators (setters)</strong> are methods that modify the value of a private field. Together, they provide controlled access to an object's data.</p>
+            </div>
+
+            <h3>Example with Getters and Setters</h3>
+            <div class="code-block">
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="class-name">Employee</span> {
+    <span class="keyword">private</span> <span class="class-name">String</span> name;
+    <span class="keyword">private</span> <span class="type">double</span> salary;
+
+    <span class="comment">// Constructor</span>
+    <span class="keyword">public</span> <span class="method">Employee</span>(<span class="class-name">String</span> name, <span class="type">double</span> salary) {
+        <span class="keyword">this</span>.name = name;
+        <span class="keyword">this</span>.<span class="method">setSalary</span>(salary);  <span class="comment">// Use setter for validation</span>
+    }
+
+    <span class="comment">// Getter (accessor) for name</span>
+    <span class="keyword">public</span> <span class="class-name">String</span> <span class="method">getName</span>() {
+        <span class="keyword">return</span> name;
+    }
+
+    <span class="comment">// Setter (mutator) for name</span>
+    <span class="keyword">public</span> <span class="type">void</span> <span class="method">setName</span>(<span class="class-name">String</span> name) {
+        <span class="keyword">this</span>.name = name;
+    }
+
+    <span class="comment">// Getter for salary</span>
+    <span class="keyword">public</span> <span class="type">double</span> <span class="method">getSalary</span>() {
+        <span class="keyword">return</span> salary;
+    }
+
+    <span class="comment">// Setter for salary with validation</span>
+    <span class="keyword">public</span> <span class="type">void</span> <span class="method">setSalary</span>(<span class="type">double</span> salary) {
+        <span class="keyword">if</span> (salary >= <span class="number">0</span>) {
+            <span class="keyword">this</span>.salary = salary;
+        } <span class="keyword">else</span> {
+            <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Error: Salary cannot be negative!"</span>);
+        }
+    }
+}
+            </div>
+
+            <h3>Using Getters and Setters</h3>
+            <div class="code-block">
+<span class="class-name">Employee</span> emp = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"Ahmed"</span>, <span class="number">5000.0</span>);
+
+<span class="comment">// Reading values with getters</span>
+<span class="class-name">System</span>.out.<span class="method">println</span>(emp.<span class="method">getName</span>());     <span class="comment">// Ahmed</span>
+<span class="class-name">System</span>.out.<span class="method">println</span>(emp.<span class="method">getSalary</span>());   <span class="comment">// 5000.0</span>
+
+<span class="comment">// Modifying values with setters</span>
+emp.<span class="method">setName</span>(<span class="string">"Ahmed Ali"</span>);
+emp.<span class="method">setSalary</span>(<span class="number">5500.0</span>);
+
+emp.<span class="method">setSalary</span>(-<span class="number">100</span>);  <span class="comment">// Error: Salary cannot be negative!</span>
+            </div>
+
+            <div class="tip-box">
+                <h4>Why Use Getters/Setters?</h4>
+                <p><strong>Validation:</strong> Setters can check if data is valid before accepting it.<br>
+                <strong>Control:</strong> You decide what can be read and what can be changed.<br>
+                <strong>Flexibility:</strong> You can change the internal representation without affecting code that uses the class.</p>
+            </div>
+        </section>
+
+        <!-- Section 7: UML Class Diagram -->
+        <section id="uml-diagram" class="content-section">
+            <h2>7. UML Class Diagram</h2>
+
+            <div class="definition">
+                <h3>Visual Class Representation</h3>
+                <p><strong>UML (Unified Modeling Language)</strong> class diagrams provide a standard way to visualize the structure of a class. They show the class name, attributes, and methods in a three-section box.</p>
+            </div>
+
+            <h3>UML Diagram Structure</h3>
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">Employee Class - UML Diagram</h3>
+                </div>
+                <div class="jvm-architecture" style="max-width: 400px; margin: 0 auto;">
+                    <div class="jvm-layer layer-compiler" style="border-bottom: 2px solid #e2e8f0; text-align: center;">
+                        <strong>Employee</strong>
+                    </div>
+                    <div class="jvm-layer layer-source" style="border-bottom: 2px solid #e2e8f0; text-align: left; font-family: monospace; font-size: 0.9em;">
+                        - name: String<br>
+                        - age: int<br>
+                        - salary: double
+                    </div>
+                    <div class="jvm-layer layer-jvm" style="text-align: left; font-family: monospace; font-size: 0.9em;">
+                        + Employee(name, age, salary)<br>
+                        + getName(): String<br>
+                        + setName(name): void<br>
+                        + getSalary(): double<br>
+                        + setSalary(salary): void<br>
+                        + displayInfo(): void
+                    </div>
+                </div>
+            </div>
+
+            <article class="java-concept">
+                <h4>UML Notation</h4>
+                <ul>
+                    <li><strong>- (minus):</strong> <code class="code-inline">private</code> access modifier</li>
+                    <li><strong>+ (plus):</strong> <code class="code-inline">public</code> access modifier</li>
+                    <li><strong># (hash):</strong> <code class="code-inline">protected</code> access modifier</li>
+                    <li><strong>Top section:</strong> Class name</li>
+                    <li><strong>Middle section:</strong> Attributes (fields)</li>
+                    <li><strong>Bottom section:</strong> Methods (operations)</li>
+                </ul>
+            </article>
+        </section>
+
+        <!-- Section 8: Object Interaction -->
+        <section id="object-interaction" class="content-section">
+            <h2>8. Object Interaction</h2>
+
+            <div class="definition">
+                <h3>Objects Working Together</h3>
+                <p>In real programs, objects interact with each other by calling methods and passing data. One object can use another object as a parameter, return value, or field.</p>
+            </div>
+
+            <h3>Example: Department and Employee</h3>
+            <div class="code-block">
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="class-name">Department</span> {
+    <span class="keyword">private</span> <span class="class-name">String</span> name;
+    <span class="keyword">private</span> <span class="class-name">Employee</span> manager;
+
+    <span class="keyword">public</span> <span class="method">Department</span>(<span class="class-name">String</span> name, <span class="class-name">Employee</span> manager) {
+        <span class="keyword">this</span>.name = name;
+        <span class="keyword">this</span>.manager = manager;
+    }
+
+    <span class="keyword">public</span> <span class="type">void</span> <span class="method">displayDepartment</span>() {
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Department: "</span> + name);
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Manager: "</span> + manager.<span class="method">getName</span>());
+    }
+}
+            </div>
+
+            <h3>Using Multiple Objects</h3>
+            <div class="code-block">
+<span class="comment">// Create Employee objects</span>
+<span class="class-name">Employee</span> ahmed = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"Ahmed"</span>, <span class="number">35</span>, <span class="number">8000.0</span>);
+<span class="class-name">Employee</span> sara = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"Sara"</span>, <span class="number">28</span>, <span class="number">6000.0</span>);
+
+<span class="comment">// Create Department with Employee as manager</span>
+<span class="class-name">Department</span> it = <span class="keyword">new</span> <span class="class-name">Department</span>(<span class="string">"IT"</span>, ahmed);
+<span class="class-name">Department</span> hr = <span class="keyword">new</span> <span class="class-name">Department</span>(<span class="string">"HR"</span>, sara);
+
+it.<span class="method">displayDepartment</span>();
+<span class="comment">// Output:</span>
+<span class="comment">// Department: IT</span>
+<span class="comment">// Manager: Ahmed</span>
+            </div>
+
+            <div class="key-message">
+                <p><strong>Key Concept:</strong> Objects can contain references to other objects. This is how we model relationships between real-world entities in code.</p>
+            </div>
+        </section>
+
+        <!-- Section 9: Object Lifecycle -->
+        <section id="object-lifecycle" class="content-section">
+            <h2>9. Object Lifecycle</h2>
+
+            <div class="definition">
+                <h3>Creating and Using Objects in Programs</h3>
+                <p>Objects can be created anywhere in your code: in loops, in method calls, or as temporary values. Understanding when objects are created and when they become eligible for garbage collection helps you write efficient programs.</p>
+            </div>
+
+            <h3>Objects in Loops</h3>
+            <div class="code-block">
+<span class="comment">// Creating multiple objects in a loop</span>
+<span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">1</span>; i <= <span class="number">3</span>; i++) {
+    <span class="class-name">Employee</span> emp = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"Emp"</span> + i, <span class="number">20</span> + i, <span class="number">3000.0</span> + i * <span class="number">500</span>);
+    emp.<span class="method">displayInfo</span>();
+    <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"---"</span>);
+}
+<span class="comment">// Creates 3 separate Employee objects</span>
+            </div>
+
+            <h3>Object Lifecycle Flow</h3>
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">Object Lifecycle</h3>
+                </div>
+                <div class="compilation-flow">
+                    <div class="flow-step" style="background: linear-gradient(135deg, #22d3ee, #0891b2); color: white;">
+                        Declaration
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #4ade80, #16a34a); color: white;">
+                        Instantiation (new)
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #f89820, #b07219); color: white;">
+                        Usage
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #f87171, #dc2626); color: white;">
+                        Garbage Collection
+                    </div>
+                </div>
+                <p class="diagram-note">When no variable references an object, it becomes eligible for garbage collection</p>
+            </div>
+
+            <article class="java-concept">
+                <h4>Temporary Objects</h4>
+                <p>Sometimes objects are used briefly and not stored in a variable:</p>
+                <div class="code-block">
+<span class="comment">// Temporary object — used immediately, then eligible for GC</span>
+<span class="class-name">System</span>.out.<span class="method">println</span>(<span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"Temp"</span>, <span class="number">20</span>, <span class="number">0</span>).<span class="method">getName</span>());
+
+<span class="comment">// Reassigning a reference — old object becomes eligible for GC</span>
+<span class="class-name">Employee</span> emp = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"A"</span>, <span class="number">25</span>, <span class="number">3000</span>);
+emp = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"B"</span>, <span class="number">30</span>, <span class="number">4000</span>);  <span class="comment">// "A" object is now unreachable</span>
+                </div>
+            </article>
+        </section>
+
+        <!-- Section 10: Common Mistakes -->
+        <section id="common-mistakes" class="content-section">
+            <h2>10. Common Mistakes</h2>
+
+            <div class="warning-box">
+                <h4>Forgetting the <code class="code-inline">new</code> Keyword</h4>
+                <p>Declaring a variable does not create an object. You must use <code class="code-inline">new</code> to instantiate it.</p>
+                <div class="code-block">
+<span class="comment">// BUG: emp is null — no object was created!</span>
+<span class="class-name">Employee</span> emp;
+emp.<span class="method">displayInfo</span>();  <span class="comment">// NullPointerException!</span>
+
+<span class="comment">// Fix: Use new to create an object</span>
+<span class="class-name">Employee</span> emp = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"Ahmed"</span>, <span class="number">30</span>, <span class="number">5000</span>);
+emp.<span class="method">displayInfo</span>();  <span class="comment">// Works correctly</span>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>Accessing Private Members Directly</h4>
+                <p>Private fields cannot be accessed from outside the class.</p>
+                <div class="code-block">
+<span class="class-name">Employee</span> emp = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"Ahmed"</span>, <span class="number">30</span>, <span class="number">5000</span>);
+
+<span class="comment">// BUG: Cannot access private field!</span>
+<span class="class-name">System</span>.out.<span class="method">println</span>(emp.name);  <span class="comment">// Compilation error!</span>
+
+<span class="comment">// Fix: Use the getter method</span>
+<span class="class-name">System</span>.out.<span class="method">println</span>(emp.<span class="method">getName</span>());  <span class="comment">// Correct</span>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>Confusing Class and Object</h4>
+                <p>A class is a template; an object is an instance. You cannot call instance methods on the class name.</p>
+                <div class="code-block">
+<span class="comment">// BUG: Cannot call instance method on class name</span>
+<span class="class-name">Employee</span>.<span class="method">displayInfo</span>();  <span class="comment">// Compilation error!</span>
+
+<span class="comment">// Fix: Call on an object</span>
+<span class="class-name">Employee</span> emp = <span class="keyword">new</span> <span class="class-name">Employee</span>(<span class="string">"Ahmed"</span>, <span class="number">30</span>, <span class="number">5000</span>);
+emp.<span class="method">displayInfo</span>();  <span class="comment">// Correct</span>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>Not Using <code class="code-inline">this</code> When Needed</h4>
+                <p>When a parameter has the same name as an instance variable, use <code class="code-inline">this</code> to distinguish them.</p>
+                <div class="code-block">
+<span class="comment">// BUG: parameter shadows instance variable</span>
+<span class="keyword">public</span> <span class="type">void</span> <span class="method">setName</span>(<span class="class-name">String</span> name) {
+    name = name;  <span class="comment">// Assigns parameter to itself — does nothing!</span>
+}
+
+<span class="comment">// Fix: use this to refer to the instance variable</span>
+<span class="keyword">public</span> <span class="type">void</span> <span class="method">setName</span>(<span class="class-name">String</span> name) {
+    <span class="keyword">this</span>.name = name;  <span class="comment">// Correct: assigns parameter to field</span>
+}
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section id="summary" class="content-section summary">
+            <h2>Summary and Key Takeaways</h2>
+
+            <h3>What We've Learned</h3>
+            <ol>
+                <li><strong>OOP models software around objects</strong> - Objects combine data (attributes) and behavior (methods) into a single unit.</li>
+
+                <li><strong>A class is a blueprint</strong> - It defines the structure and behavior that objects of that type will have.</li>
+
+                <li><strong>Objects are instances of classes</strong> - Created using the <code class="code-inline">new</code> keyword, each object has its own copy of instance variables.</li>
+
+                <li><strong>The dot operator accesses members</strong> - Use <code class="code-inline">object.method()</code> or <code class="code-inline">object.field</code> to interact with an object.</li>
+
+                <li><strong>Instance variables store object state</strong> - Declare them <code class="code-inline">private</code> for encapsulation.</li>
+
+                <li><strong>Getters and setters provide controlled access</strong> - They allow validation and protect internal data.</li>
+
+                <li><strong>UML diagrams visualize class structure</strong> - Standard notation with -, +, # for access modifiers.</li>
+
+                <li><strong>Objects can interact with each other</strong> - One object can hold a reference to another, modeling real-world relationships.</li>
+
+                <li><strong>Objects have a lifecycle</strong> - Creation, usage, and garbage collection when no longer referenced.</li>
+
+                <li><strong>Avoid common OOP mistakes</strong> - Forgetting new, accessing private members directly, confusing class and object.</li>
+            </ol>
+
+            <div class="key-message">
+                <p><strong>Looking Ahead:</strong> In Lecture 5, we'll dive deeper into methods, learning about parameters, return values, method overloading, and how to organize behavior effectively in classes.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <section id="credits">
+            <h2>Credits</h2>
+            <p>Content derived from "Java How to Program, 9th Edition"</p>
+        </section>
+
+        <p style="text-align: center; margin-top: 2rem;">
+            <a href="../index.html">&larr; Back to Course Home</a>
+        </p>
+    </footer>
+</body>
+</html>

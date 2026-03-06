@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World Explorer | Computer Programming 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #b07219;
+            --secondary-color: #f89820;
+            --accent-color: #5382a1;
+            --success-color: #28a745;
+            --light-gray: #f8f9fa;
+            --code-bg: #282c34;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #b07219 0%, #f89820 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        h1 {
+            font-size: 2em;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Code Display */
+        .code-container {
+            background: var(--code-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        .code-line {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .line-number {
+            color: #5c6370;
+            min-width: 30px;
+            user-select: none;
+        }
+
+        .code-segment {
+            padding: 2px 4px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 1px;
+        }
+
+        .code-segment:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .code-segment.active {
+            background: rgba(248, 152, 32, 0.3);
+            box-shadow: 0 0 10px rgba(248, 152, 32, 0.5);
+        }
+
+        .keyword { color: #c678dd; }
+        .class-name { color: #e5c07b; }
+        .method { color: #61afef; }
+        .string { color: #98c379; }
+        .bracket { color: #abb2bf; }
+        .type { color: #e06c75; }
+        .plain { color: #abb2bf; }
+
+        /* Info Panel */
+        .info-panel {
+            background: var(--light-gray);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            min-height: 200px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .info-panel h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-panel p {
+            line-height: 1.7;
+            margin-bottom: 0.75rem;
+        }
+
+        .info-panel code {
+            background: var(--code-bg);
+            color: #f89820;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 0.9em;
+        }
+
+        .info-panel ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .info-panel li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        /* Quick Reference */
+        .quick-ref {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .ref-card {
+            background: white;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .ref-card:hover {
+            border-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .ref-card.active {
+            border-color: var(--secondary-color);
+            background: #fff8e1;
+        }
+
+        .ref-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 0.95em;
+        }
+
+        .ref-card p {
+            color: #666;
+            font-size: 0.85em;
+            line-height: 1.4;
+        }
+
+        /* Instructions */
+        .instructions {
+            text-align: center;
+            padding: 1rem;
+            background: #e3f2fd;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .instructions p {
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .code-container {
+                font-size: 0.9em;
+                padding: 1rem;
+            }
+
+            .quick-ref {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../lectures/lecture1.html#first-program" class="back-link">&larr; Back to Lecture 1</a>
+
+        <header>
+            <h1>Hello World Explorer</h1>
+            <p class="subtitle">Click on any part of the code to learn what it does</p>
+        </header>
+
+        <div class="instructions">
+            <p>👆 Click on highlighted code segments below to learn about each part of a Java program</p>
+        </div>
+
+        <!-- Code Display -->
+        <div class="code-container">
+            <div class="code-line">
+                <span class="line-number">1</span>
+                <span class="code-segment keyword" data-info="public-class" onclick="showInfo('public-class')">public</span>
+                <span class="code-segment keyword" data-info="class-keyword" onclick="showInfo('class-keyword')">class</span>
+                <span class="code-segment class-name" data-info="class-name" onclick="showInfo('class-name')">Welcome1</span>
+                <span class="code-segment bracket" data-info="class-body" onclick="showInfo('class-body')">{</span>
+            </div>
+            <div class="code-line">
+                <span class="line-number">2</span>
+                <span class="plain">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+                <span class="code-segment keyword" data-info="public-method" onclick="showInfo('public-method')">public</span>
+                <span class="code-segment keyword" data-info="static-keyword" onclick="showInfo('static-keyword')">static</span>
+                <span class="code-segment type" data-info="void-keyword" onclick="showInfo('void-keyword')">void</span>
+                <span class="code-segment method" data-info="main-method" onclick="showInfo('main-method')">main</span>
+                <span class="code-segment bracket" data-info="parameters" onclick="showInfo('parameters')">(String[] args)</span>
+                <span class="code-segment bracket" data-info="method-body" onclick="showInfo('method-body')">{</span>
+            </div>
+            <div class="code-line">
+                <span class="line-number">3</span>
+                <span class="plain">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+                <span class="code-segment class-name" data-info="system-out" onclick="showInfo('system-out')">System.out</span>
+                <span class="plain">.</span>
+                <span class="code-segment method" data-info="println-method" onclick="showInfo('println-method')">println</span>
+                <span class="bracket">(</span>
+                <span class="code-segment string" data-info="string-literal" onclick="showInfo('string-literal')">"Welcome to Java!"</span>
+                <span class="bracket">)</span>
+                <span class="code-segment plain" data-info="semicolon" onclick="showInfo('semicolon')">;</span>
+            </div>
+            <div class="code-line">
+                <span class="line-number">4</span>
+                <span class="plain">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+                <span class="bracket">}</span>
+            </div>
+            <div class="code-line">
+                <span class="line-number">5</span>
+                <span class="bracket">}</span>
+            </div>
+        </div>
+
+        <!-- Info Panel -->
+        <div class="info-panel" id="info-panel">
+            <h3>👋 Welcome to the Code Explorer!</h3>
+            <p>This interactive demo helps you understand every part of a basic Java program.</p>
+            <p>Click on any <span style="background: rgba(248, 152, 32, 0.3); padding: 2px 6px; border-radius: 4px;">highlighted code</span> above to learn what it does.</p>
+            <p>Or click one of the quick reference cards below to jump to a specific topic.</p>
+        </div>
+
+        <!-- Quick Reference Cards -->
+        <div class="quick-ref">
+            <div class="ref-card" onclick="showInfo('public-class')">
+                <h4>public</h4>
+                <p>Access modifier - who can see this?</p>
+            </div>
+            <div class="ref-card" onclick="showInfo('class-keyword')">
+                <h4>class</h4>
+                <p>Blueprint for creating objects</p>
+            </div>
+            <div class="ref-card" onclick="showInfo('main-method')">
+                <h4>main()</h4>
+                <p>Entry point of the program</p>
+            </div>
+            <div class="ref-card" onclick="showInfo('static-keyword')">
+                <h4>static</h4>
+                <p>Belongs to class, not object</p>
+            </div>
+            <div class="ref-card" onclick="showInfo('system-out')">
+                <h4>System.out</h4>
+                <p>Standard output stream</p>
+            </div>
+            <div class="ref-card" onclick="showInfo('println-method')">
+                <h4>println()</h4>
+                <p>Print with new line</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const infoData = {
+            'public-class': {
+                title: '🔓 public (Access Modifier)',
+                content: `
+                    <p><code>public</code> is an <strong>access modifier</strong> that determines who can access this class.</p>
+                    <p>When applied to a class:</p>
+                    <ul>
+                        <li><strong>public</strong> - The class can be accessed from any other class</li>
+                        <li>If not specified - Only accessible within the same package</li>
+                    </ul>
+                    <p><strong>Important:</strong> A Java file can only have ONE public class, and its name must match the filename!</p>
+                `
+            },
+            'class-keyword': {
+                title: '📦 class Keyword',
+                content: `
+                    <p><code>class</code> is a keyword used to declare a class in Java.</p>
+                    <p>A class is like a <strong>blueprint</strong> that defines:</p>
+                    <ul>
+                        <li><strong>Attributes</strong> - Data the object holds (variables)</li>
+                        <li><strong>Methods</strong> - Actions the object can perform (functions)</li>
+                    </ul>
+                    <p>Everything in Java is inside a class - Java is fully object-oriented!</p>
+                `
+            },
+            'class-name': {
+                title: '📝 Class Name (Welcome1)',
+                content: `
+                    <p><code>Welcome1</code> is the <strong>name of the class</strong>.</p>
+                    <p><strong>Naming conventions:</strong></p>
+                    <ul>
+                        <li>Start with an uppercase letter</li>
+                        <li>Use CamelCase for multiple words (MyFirstProgram)</li>
+                        <li>Must match the filename exactly (Welcome1.java)</li>
+                        <li>Cannot be a reserved keyword</li>
+                    </ul>
+                    <p><strong>Remember:</strong> Java is case-sensitive! <code>Welcome1</code> and <code>welcome1</code> are different.</p>
+                `
+            },
+            'class-body': {
+                title: '{ } Class Body',
+                content: `
+                    <p>The <strong>curly braces</strong> <code>{ }</code> define the <strong>body of the class</strong>.</p>
+                    <p>Everything between these braces belongs to the class:</p>
+                    <ul>
+                        <li>Variables (attributes/fields)</li>
+                        <li>Methods (functions)</li>
+                        <li>Constructors</li>
+                        <li>Nested classes</li>
+                    </ul>
+                    <p>Every opening <code>{</code> must have a matching closing <code>}</code>.</p>
+                `
+            },
+            'public-method': {
+                title: '🔓 public (Method Access)',
+                content: `
+                    <p>When <code>public</code> is applied to a method, it means the method can be called from anywhere.</p>
+                    <p>For the <code>main()</code> method, it <strong>must be public</strong> because the JVM needs to access it to start your program.</p>
+                `
+            },
+            'static-keyword': {
+                title: '⚡ static Keyword',
+                content: `
+                    <p><code>static</code> means the method belongs to the <strong>class itself</strong>, not to instances (objects) of the class.</p>
+                    <p>Why main() must be static:</p>
+                    <ul>
+                        <li>The JVM calls main() before any objects are created</li>
+                        <li>It doesn't need an object to run</li>
+                        <li>There's only ONE main method per program entry point</li>
+                    </ul>
+                    <p>Static methods can be called as: <code>ClassName.methodName()</code></p>
+                `
+            },
+            'void-keyword': {
+                title: '🚫 void Return Type',
+                content: `
+                    <p><code>void</code> means the method <strong>does not return any value</strong>.</p>
+                    <p>Other return types could be:</p>
+                    <ul>
+                        <li><code>int</code> - returns an integer</li>
+                        <li><code>String</code> - returns text</li>
+                        <li><code>boolean</code> - returns true/false</li>
+                        <li><code>double</code> - returns a decimal number</li>
+                    </ul>
+                    <p>The main() method always returns void because there's no caller to receive a return value.</p>
+                `
+            },
+            'main-method': {
+                title: '🚀 main() Method',
+                content: `
+                    <p><code>main</code> is the <strong>entry point</strong> of every Java program.</p>
+                    <p>When you run a Java program, the JVM looks for this exact method signature:</p>
+                    <p><code>public static void main(String[] args)</code></p>
+                    <p><strong>The signature must be exact!</strong></p>
+                    <ul>
+                        <li>Must be <code>public</code> (JVM needs access)</li>
+                        <li>Must be <code>static</code> (no object needed)</li>
+                        <li>Must return <code>void</code></li>
+                        <li>Must be named <code>main</code></li>
+                        <li>Must accept <code>String[] args</code></li>
+                    </ul>
+                `
+            },
+            'parameters': {
+                title: '📥 Method Parameters (String[] args)',
+                content: `
+                    <p><code>String[] args</code> is the <strong>parameter</strong> that main() accepts.</p>
+                    <p>It's an array of Strings that holds <strong>command-line arguments</strong>.</p>
+                    <p><strong>Example:</strong></p>
+                    <p><code>java Welcome1 Hello World</code></p>
+                    <ul>
+                        <li><code>args[0]</code> = "Hello"</li>
+                        <li><code>args[1]</code> = "World"</li>
+                    </ul>
+                    <p>You can also write it as <code>String args[]</code> - both are valid!</p>
+                `
+            },
+            'method-body': {
+                title: '{ } Method Body',
+                content: `
+                    <p>The curly braces after the method signature define the <strong>method body</strong>.</p>
+                    <p>All the code that executes when the method is called goes here.</p>
+                    <p>Statements are executed in order, from top to bottom.</p>
+                `
+            },
+            'system-out': {
+                title: '🖨️ System.out',
+                content: `
+                    <p><code>System.out</code> is the <strong>standard output stream</strong> in Java.</p>
+                    <p>Let's break it down:</p>
+                    <ul>
+                        <li><code>System</code> - A built-in class in java.lang package</li>
+                        <li><code>out</code> - A static field of System class (PrintStream object)</li>
+                    </ul>
+                    <p>This is connected to the console/terminal where output appears.</p>
+                    <p>There's also <code>System.in</code> for input and <code>System.err</code> for errors.</p>
+                `
+            },
+            'println-method': {
+                title: '📝 println() Method',
+                content: `
+                    <p><code>println()</code> prints text and then moves to a <strong>new line</strong>.</p>
+                    <p><strong>Related methods:</strong></p>
+                    <ul>
+                        <li><code>print()</code> - Prints without new line</li>
+                        <li><code>println()</code> - Prints with new line</li>
+                        <li><code>printf()</code> - Formatted printing</li>
+                    </ul>
+                    <p><strong>Example:</strong></p>
+                    <p><code>System.out.print("Hello ");</code></p>
+                    <p><code>System.out.println("World!");</code></p>
+                    <p>Output: <code>Hello World!</code></p>
+                `
+            },
+            'string-literal': {
+                title: '💬 String Literal',
+                content: `
+                    <p><code>"Welcome to Java!"</code> is a <strong>String literal</strong> - text enclosed in double quotes.</p>
+                    <p><strong>Rules:</strong></p>
+                    <ul>
+                        <li>Must use double quotes <code>" "</code> (not single quotes)</li>
+                        <li>Single quotes are for <code>char</code>: <code>'A'</code></li>
+                        <li>Can include special characters with backslash: <code>\\n</code> (new line), <code>\\t</code> (tab)</li>
+                    </ul>
+                    <p><strong>Example:</strong> <code>"Hello\\nWorld"</code> prints on two lines.</p>
+                `
+            },
+            'semicolon': {
+                title: '; Semicolon',
+                content: `
+                    <p>The <strong>semicolon</strong> marks the <strong>end of a statement</strong> in Java.</p>
+                    <p><strong>Important:</strong></p>
+                    <ul>
+                        <li>Every statement must end with a semicolon</li>
+                        <li>Forgetting it causes a compilation error!</li>
+                        <li>Class and method declarations don't need semicolons after <code>{</code> or <code>}</code></li>
+                    </ul>
+                    <p>This is different from Python, which uses indentation instead.</p>
+                `
+            }
+        };
+
+        function showInfo(key) {
+            const data = infoData[key];
+            const panel = document.getElementById('info-panel');
+
+            panel.innerHTML = `
+                <h3>${data.title}</h3>
+                ${data.content}
+            `;
+
+            // Remove active class from all segments and cards
+            document.querySelectorAll('.code-segment').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.ref-card').forEach(c => c.classList.remove('active'));
+
+            // Add active class to clicked segment
+            const segment = document.querySelector(`.code-segment[data-info="${key}"]`);
+            if (segment) segment.classList.add('active');
+
+            // Find and activate corresponding ref card
+            document.querySelectorAll('.ref-card').forEach(card => {
+                if (card.onclick.toString().includes(key)) {
+                    card.classList.add('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

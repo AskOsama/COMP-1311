@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحاضرة الثانية: المتغيرات والتعريف والأنواع</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <a href="lecture2.html" class="lang-button" title="Switch to English">English</a>
+    </div>
+
+    <header>
+        <h1>المتغيرات والتعريف والأنواع</h1>
+        <p class="subtitle">المحاضرة الثانية: فهم أنواع البيانات والمتغيرات في جافا</p>
+    </header>
+
+    <nav class="table-of-contents no-print">
+        <h2>المحتويات</h2>
+        <ul>
+            <li><a href="#objectives">أهداف التعلم</a></li>
+            <li><a href="#understanding-variables">1. فهم المتغيرات</a></li>
+            <li><a href="#primitive-types">2. أنواع البيانات الأولية</a></li>
+            <li><a href="#declaration">3. التعريف والتهيئة</a></li>
+            <li><a href="#naming-rules">4. قواعد واتفاقيات التسمية</a></li>
+            <li><a href="#type-conversion">5. تحويل الأنواع</a></li>
+            <li><a href="#constants">6. الثوابت</a></li>
+            <li><a href="#scanner-input">7. الإدخال باستخدام Scanner</a></li>
+            <li><a href="#arithmetic">8. التعبيرات الحسابية</a></li>
+            <li><a href="#summary">الملخص</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Learning Objectives -->
+        <section id="objectives" class="learning-objectives">
+            <h2>أهداف التعلم</h2>
+            <p>بنهاية هذه المحاضرة، ستكون قادراً على:</p>
+            <ul>
+                <li>شرح ما هي المتغيرات وكيف تعمل في الذاكرة</li>
+                <li>تحديد واستخدام جميع أنواع البيانات الأولية الثمانية في جافا</li>
+                <li>تعريف وتهيئة المتغيرات بشكل صحيح</li>
+                <li>تطبيق اتفاقيات التسمية الصحيحة للمعرّفات</li>
+                <li>إجراء تحويل الأنواع (التوسيع والتضييق)</li>
+                <li>إنشاء واستخدام الثوابت باستخدام الكلمة المفتاحية <code class="code-inline">final</code></li>
+                <li>قراءة إدخال المستخدم باستخدام فئة Scanner</li>
+                <li>كتابة تعبيرات حسابية مع أولوية العمليات الصحيحة</li>
+            </ul>
+        </section>
+
+        <!-- Section 1: Understanding Variables -->
+        <section id="understanding-variables" class="content-section">
+            <h2>1. فهم المتغيرات</h2>
+
+            <div class="definition">
+                <h3>ما هو المتغير؟</h3>
+                <p><strong>المتغير</strong> هو موقع تخزين مسمى في ذاكرة الحاسوب يحتفظ بقيمة. فكر فيه كصندوق مسمى حيث يمكنك تخزين واسترجاع البيانات.</p>
+            </div>
+
+            <h3>نموذج المتغير في الذاكرة</h3>
+            <p>كل متغير له ثلاثة مكونات أساسية:</p>
+
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">المتغير في الذاكرة</h3>
+                </div>
+                <div class="jvm-architecture" style="flex-direction: row; justify-content: center; flex-wrap: wrap;">
+                    <div class="jvm-layer layer-source" style="max-width: 180px;">
+                        <strong>الاسم</strong><br>
+                        <small>age</small>
+                    </div>
+                    <span class="jvm-arrow" style="font-size: 2em; color: #f89820;">←</span>
+                    <div class="jvm-layer layer-compiler" style="max-width: 180px;">
+                        <strong>العنوان</strong><br>
+                        <small>0x7FFF5A</small>
+                    </div>
+                    <span class="jvm-arrow" style="font-size: 2em; color: #f89820;">←</span>
+                    <div class="jvm-layer layer-jvm" style="max-width: 180px;">
+                        <strong>القيمة</strong><br>
+                        <small>25</small>
+                    </div>
+                </div>
+                <p class="diagram-note">اسم المتغير يشير إلى عنوان ذاكرة يحتوي على القيمة الفعلية</p>
+            </div>
+
+            <article class="java-concept">
+                <h4>التعريف مقابل الإسناد</h4>
+                <ul>
+                    <li><strong>التعريف:</strong> يخبر المترجم عن اسم المتغير ونوعه</li>
+                    <li><strong>الإسناد:</strong> يخزن قيمة في المتغير</li>
+                    <li><strong>التهيئة:</strong> التعريف + أول إسناد معاً</li>
+                </ul>
+                <div class="code-block">
+<span class="comment">// التعريف فقط</span>
+<span class="type">int</span> age;
+
+<span class="comment">// الإسناد</span>
+age = <span class="number">25</span>;
+
+<span class="comment">// التهيئة (التعريف + الإسناد)</span>
+<span class="type">int</span> score = <span class="number">100</span>;
+                </div>
+            </article>
+
+            <div class="key-message">
+                <p><strong>مهم:</strong> يجب تعريف المتغيرات قبل استخدامها ويجب تهيئتها قبل قراءة قيمتها. استخدام متغير غير مهيأ يسبب خطأ في الترجمة.</p>
+            </div>
+        </section>
+
+        <!-- Section 2: Primitive Data Types -->
+        <section id="primitive-types" class="content-section">
+            <h2>2. أنواع البيانات الأولية</h2>
+
+            <p>جافا لديها <strong>8 أنواع بيانات أولية</strong> تشكل اللبنات الأساسية لمعالجة البيانات:</p>
+
+            <h3>الأنواع الأولية الثمانية</h3>
+
+            <div class="data-types-grid">
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔢</div>
+                    <h4>byte</h4>
+                    <p>عدد صحيح 8-بت</p>
+                    <span class="data-type-size">-128 إلى 127</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔢</div>
+                    <h4>short</h4>
+                    <p>عدد صحيح 16-بت</p>
+                    <span class="data-type-size">-32,768 إلى 32,767</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔢</div>
+                    <h4>int</h4>
+                    <p>عدد صحيح 32-بت</p>
+                    <span class="data-type-size">±2.1 مليار</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔢</div>
+                    <h4>long</h4>
+                    <p>عدد صحيح 64-بت</p>
+                    <span class="data-type-size">±9.2 كوينتيليون</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔟</div>
+                    <h4>float</h4>
+                    <p>IEEE 754 32-بت</p>
+                    <span class="data-type-size">~7 أرقام عشرية</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔟</div>
+                    <h4>double</h4>
+                    <p>IEEE 754 64-بت</p>
+                    <span class="data-type-size">~15 أرقام عشرية</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔤</div>
+                    <h4>char</h4>
+                    <p>يونيكود 16-بت</p>
+                    <span class="data-type-size">'\u0000' إلى '\uffff'</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">✓✗</div>
+                    <h4>boolean</h4>
+                    <p>صح أو خطأ</p>
+                    <span class="data-type-size">1 بت (منطقي)</span>
+                </div>
+            </div>
+
+            <h3>أمثلة على الأنواع</h3>
+            <div class="code-block">
+<span class="comment">// أنواع الأعداد الصحيحة</span>
+<span class="type">byte</span> b = <span class="number">100</span>;           <span class="comment">// 8-بت: -128 إلى 127</span>
+<span class="type">short</span> s = <span class="number">10000</span>;        <span class="comment">// 16-بت: -32,768 إلى 32,767</span>
+<span class="type">int</span> i = <span class="number">100000</span>;          <span class="comment">// 32-بت: أكثر نوع صحيح شيوعاً</span>
+<span class="type">long</span> l = <span class="number">100000L</span>;        <span class="comment">// 64-بت: لاحظ اللاحقة 'L'</span>
+
+<span class="comment">// أنواع الأعداد العشرية</span>
+<span class="type">float</span> f = <span class="number">3.14f</span>;         <span class="comment">// 32-بت: لاحظ اللاحقة 'f'</span>
+<span class="type">double</span> d = <span class="number">3.14159</span>;      <span class="comment">// 64-بت: الافتراضي للعشريات</span>
+
+<span class="comment">// الحرف والمنطقي</span>
+<span class="type">char</span> c = <span class="string">'A'</span>;            <span class="comment">// حرف واحد بين علامتي اقتباس مفردة</span>
+<span class="type">boolean</span> flag = <span class="keyword">true</span>;    <span class="comment">// فقط true أو false</span>
+            </div>
+
+            <div class="tip-box">
+                <h4>القيم الافتراضية</h4>
+                <p><strong>int</strong> هو النوع الافتراضي للأرقام الصحيحة.<br>
+                <strong>double</strong> هو النوع الافتراضي للأرقام العشرية.<br>
+                استخدم اللاحقة <strong>L</strong> لـ long و <strong>f</strong> لـ float.</p>
+            </div>
+
+            <a href="../demos/data_types_demo.html" class="demo-link">تشغيل عرض أنواع البيانات التفاعلي</a>
+        </section>
+
+        <!-- Section 3: Declaration & Initialization -->
+        <section id="declaration" class="content-section">
+            <h2>3. التعريف والتهيئة</h2>
+
+            <div class="definition">
+                <h3>صيغة تعريف المتغير</h3>
+                <p>الصيغة العامة لتعريف متغير هي:<br>
+                <code class="code-inline">dataType variableName;</code> أو<br>
+                <code class="code-inline">dataType variableName = initialValue;</code></p>
+            </div>
+
+            <h3>أنماط التعريف</h3>
+            <div class="code-block">
+<span class="comment">// تعريف متغير واحد</span>
+<span class="type">int</span> count;
+
+<span class="comment">// تعريف مع تهيئة</span>
+<span class="type">int</span> total = <span class="number">0</span>;
+
+<span class="comment">// متغيرات متعددة من نفس النوع</span>
+<span class="type">int</span> x, y, z;
+
+<span class="comment">// متعددة مع تهيئة</span>
+<span class="type">int</span> a = <span class="number">1</span>, b = <span class="number">2</span>, c = <span class="number">3</span>;
+
+<span class="comment">// تعريف وتهيئة مختلط</span>
+<span class="type">double</span> price, tax = <span class="number">0.08</span>, discount;
+            </div>
+
+            <div class="warning-box">
+                <h4>أخطاء شائعة</h4>
+                <ul>
+                    <li>استخدام متغير قبل تعريفه</li>
+                    <li>قراءة متغير قبل تهيئته</li>
+                    <li>تعريف نفس المتغير مرتين في نفس النطاق</li>
+                    <li>إسناد قيمة خارج نطاق النوع</li>
+                </ul>
+            </div>
+
+            <article class="java-concept">
+                <h4>المتغيرات المحلية مقابل متغيرات النسخة</h4>
+                <ul>
+                    <li><strong>المتغيرات المحلية</strong> تُعرَّف داخل الدوال ويجب تهيئتها قبل الاستخدام</li>
+                    <li><strong>متغيرات النسخة</strong> تُعرَّف في الفئات وتحصل على قيم افتراضية (0، false، null)</li>
+                </ul>
+            </article>
+        </section>
+
+        <!-- Section 4: Naming Rules -->
+        <section id="naming-rules" class="content-section">
+            <h2>4. قواعد واتفاقيات التسمية</h2>
+
+            <h3>قواعد المعرّفات (يجب اتباعها)</h3>
+            <ul>
+                <li>يمكن أن تحتوي على حروف وأرقام وشرطات سفلية (_) وعلامات دولار ($)</li>
+                <li>يجب أن تبدأ بحرف أو شرطة سفلية أو علامة دولار (ليس رقم)</li>
+                <li>لا يمكن أن تكون كلمة محجوزة في جافا</li>
+                <li>حساسة لحالة الأحرف: <code class="code-inline">Age</code> و <code class="code-inline">age</code> و <code class="code-inline">AGE</code> مختلفة</li>
+            </ul>
+
+            <h3>معرّفات صحيحة مقابل خاطئة</h3>
+            <div class="code-block">
+<span class="comment">// معرّفات صحيحة</span>
+<span class="type">int</span> age;
+<span class="type">int</span> _count;
+<span class="type">int</span> $amount;
+<span class="type">int</span> myVariable;
+<span class="type">int</span> student1;
+
+<span class="comment">// معرّفات خاطئة</span>
+<span class="type">int</span> <span class="comment">1student;</span>    <span class="comment">// لا يمكن البدء برقم</span>
+<span class="type">int</span> <span class="comment">my-var;</span>      <span class="comment">// الشرطة غير مسموحة</span>
+<span class="type">int</span> <span class="comment">my var;</span>      <span class="comment">// المسافات غير مسموحة</span>
+<span class="type">int</span> <span class="comment">class;</span>       <span class="comment">// كلمة محجوزة</span>
+            </div>
+
+            <h3>اتفاقيات التسمية (أفضل الممارسات)</h3>
+            <div class="key-message">
+                <p><strong>camelCase</strong> لأسماء المتغيرات والدوال: <code class="code-inline">firstName</code>، <code class="code-inline">calculateTotal</code><br>
+                <strong>PascalCase</strong> لأسماء الفئات: <code class="code-inline">StudentRecord</code>، <code class="code-inline">BankAccount</code><br>
+                <strong>UPPER_SNAKE_CASE</strong> للثوابت: <code class="code-inline">MAX_VALUE</code>، <code class="code-inline">PI</code></p>
+            </div>
+
+            <div class="tip-box">
+                <h4>أفضل ممارسة</h4>
+                <p>اختر أسماء ذات معنى ووصفية. <code class="code-inline">studentAge</code> أفضل من <code class="code-inline">sa</code> أو <code class="code-inline">x</code>.</p>
+            </div>
+        </section>
+
+        <!-- Section 5: Type Conversion -->
+        <section id="type-conversion" class="content-section">
+            <h2>5. تحويل الأنواع</h2>
+
+            <p>توفر جافا نوعين من التحويلات بين الأنواع المتوافقة:</p>
+
+            <h3>تسلسل ترقية الأنواع</h3>
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">التحويل التوسيعي التلقائي</h3>
+                </div>
+                <div class="compilation-flow">
+                    <div class="flow-step" style="background: linear-gradient(135deg, #22d3ee, #0891b2); color: white;">
+                        byte
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #a78bfa, #7c3aed); color: white;">
+                        short
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #4ade80, #16a34a); color: white;">
+                        int
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #fbbf24, #d97706); color: white;">
+                        long
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #f472b6, #db2777); color: white;">
+                        float
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #fb923c, #ea580c); color: white;">
+                        double
+                    </div>
+                </div>
+                <p class="diagram-note">char ← int أيضاً مسموح (char هو 16-بت غير موقّع)</p>
+            </div>
+
+            <article class="java-concept">
+                <h4>التحويل التوسيعي (ضمني/تلقائي)</h4>
+                <p>التحويل من نوع أصغر إلى نوع أكبر. يتم تلقائياً بواسطة جافا بدون فقدان بيانات.</p>
+                <div class="code-block">
+<span class="type">int</span> myInt = <span class="number">100</span>;
+<span class="type">double</span> myDouble = myInt;  <span class="comment">// تلقائي: 100.0</span>
+
+<span class="type">byte</span> b = <span class="number">10</span>;
+<span class="type">int</span> i = b;                 <span class="comment">// تلقائي: 10</span>
+                </div>
+            </article>
+
+            <article class="java-concept">
+                <h4>التحويل التضييقي (تحويل صريح)</h4>
+                <p>التحويل من نوع أكبر إلى نوع أصغر. يتطلب تحويلاً صريحاً وقد يفقد بيانات!</p>
+                <div class="code-block">
+<span class="type">double</span> x = <span class="number">9.78</span>;
+<span class="type">int</span> y = (<span class="type">int</span>) x;         <span class="comment">// تحويل صريح: y = 9 (فُقد الكسر!)</span>
+
+<span class="type">int</span> large = <span class="number">130</span>;
+<span class="type">byte</span> small = (<span class="type">byte</span>) large; <span class="comment">// طفحان: small = -126</span>
+                </div>
+            </article>
+
+            <div class="warning-box">
+                <h4>تحذير فقدان البيانات</h4>
+                <p>التحويلات التضييقية يمكن أن تسبب فقدان بيانات أو نتائج غير متوقعة بسبب الطفحان. تحقق دائماً من أن القيمة تناسب نطاق النوع الهدف.</p>
+            </div>
+
+            <a href="../demos/type_casting_demo.html" class="demo-link">تشغيل عرض تحويل الأنواع التفاعلي</a>
+        </section>
+
+        <!-- Section 6: Constants -->
+        <section id="constants" class="content-section">
+            <h2>6. الثوابت</h2>
+
+            <div class="definition">
+                <h3>ما هو الثابت؟</h3>
+                <p><strong>الثابت</strong> هو متغير لا يمكن تغيير قيمته بعد التهيئة. استخدم الكلمة المفتاحية <code class="code-inline">final</code> لتعريف الثوابت.</p>
+            </div>
+
+            <h3>تعريف الثوابت</h3>
+            <div class="code-block">
+<span class="comment">// تعريف ثابت باستخدام الكلمة المفتاحية final</span>
+<span class="keyword">final</span> <span class="type">double</span> PI = <span class="number">3.14159</span>;
+<span class="keyword">final</span> <span class="type">int</span> MAX_STUDENTS = <span class="number">30</span>;
+<span class="keyword">final</span> <span class="type">String</span> UNIVERSITY_NAME = <span class="string">"KSU"</span>;
+
+<span class="comment">// محاولة تغيير ثابت تسبب خطأ</span>
+PI = <span class="number">3.14</span>;  <span class="comment">// خطأ: لا يمكن إسناد قيمة لمتغير نهائي</span>
+            </div>
+
+            <div class="key-message">
+                <p><strong>اتفاقية التسمية:</strong> الثوابت يجب أن تُكتب بـ <code class="code-inline">UPPER_SNAKE_CASE</code> مع شرطات سفلية تفصل الكلمات.</p>
+            </div>
+
+            <h3>فوائد استخدام الثوابت</h3>
+            <ul>
+                <li><strong>القراءة:</strong> <code class="code-inline">MAX_STUDENTS</code> أوضح من <code class="code-inline">30</code></li>
+                <li><strong>الصيانة:</strong> تغيير القيمة في مكان واحد</li>
+                <li><strong>الأمان:</strong> منع التعديل غير المقصود</li>
+                <li><strong>الأداء:</strong> المترجم يمكنه تحسين الثوابت</li>
+            </ul>
+        </section>
+
+        <!-- Section 7: Scanner Input -->
+        <section id="scanner-input" class="content-section">
+            <h2>7. الإدخال باستخدام Scanner</h2>
+
+            <div class="definition">
+                <h3>فئة Scanner</h3>
+                <p><strong>Scanner</strong> هي فئة أدوات في جافا توفر دوال لقراءة الإدخال من مصادر متنوعة، بما في ذلك إدخال لوحة المفاتيح (System.in).</p>
+            </div>
+
+            <h3>إعداد Scanner</h3>
+            <div class="code-block">
+<span class="comment">// الخطوة 1: استيراد فئة Scanner</span>
+<span class="keyword">import</span> java.util.Scanner;
+
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="class-name">InputExample</span> {
+    <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">void</span> <span class="method">main</span>(<span class="class-name">String</span>[] args) {
+        <span class="comment">// الخطوة 2: إنشاء كائن Scanner</span>
+        <span class="class-name">Scanner</span> input = <span class="keyword">new</span> <span class="class-name">Scanner</span>(<span class="class-name">System</span>.in);
+
+        <span class="comment">// الخطوة 3: استخدام دوال Scanner لقراءة الإدخال</span>
+        <span class="class-name">System</span>.out.<span class="method">print</span>(<span class="string">"أدخل عمرك: "</span>);
+        <span class="type">int</span> age = input.<span class="method">nextInt</span>();
+
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"عمرك "</span> + age + <span class="string">" سنة."</span>);
+    }
+}
+            </div>
+
+            <h3>دوال إدخال Scanner</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الدالة</th>
+                        <th>ترجع</th>
+                        <th>الوصف</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code class="code-inline">nextInt()</code></td>
+                        <td>int</td>
+                        <td>تقرأ قيمة صحيحة</td>
+                    </tr>
+                    <tr>
+                        <td><code class="code-inline">nextDouble()</code></td>
+                        <td>double</td>
+                        <td>تقرأ قيمة عشرية مزدوجة</td>
+                    </tr>
+                    <tr>
+                        <td><code class="code-inline">nextFloat()</code></td>
+                        <td>float</td>
+                        <td>تقرأ قيمة عشرية</td>
+                    </tr>
+                    <tr>
+                        <td><code class="code-inline">nextLong()</code></td>
+                        <td>long</td>
+                        <td>تقرأ قيمة صحيحة طويلة</td>
+                    </tr>
+                    <tr>
+                        <td><code class="code-inline">next()</code></td>
+                        <td>String</td>
+                        <td>تقرأ كلمة واحدة</td>
+                    </tr>
+                    <tr>
+                        <td><code class="code-inline">nextLine()</code></td>
+                        <td>String</td>
+                        <td>تقرأ سطراً كاملاً بما فيه المسافات</td>
+                    </tr>
+                    <tr>
+                        <td><code class="code-inline">nextBoolean()</code></td>
+                        <td>boolean</td>
+                        <td>تقرأ true أو false</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">تدفق إدخال Scanner</h3>
+                </div>
+                <div class="compilation-flow">
+                    <div class="flow-step" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+                        إدخال لوحة المفاتيح
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #f89820, #b07219); color: white;">
+                        كائن Scanner
+                    </div>
+                    <span class="flow-arrow">←</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #4ade80, #16a34a); color: white;">
+                        متغير
+                    </div>
+                </div>
+            </div>
+
+            <a href="../demos/scanner_input_demo.html" class="demo-link">تشغيل عرض إدخال Scanner التفاعلي</a>
+        </section>
+
+        <!-- Section 8: Arithmetic Expressions -->
+        <section id="arithmetic" class="content-section">
+            <h2>8. التعبيرات الحسابية</h2>
+
+            <h3>العمليات الحسابية</h3>
+            <div class="operator-categories">
+                <div class="operator-card">
+                    <h4>العمليات الأساسية</h4>
+                    <p>تجري عمليات رياضية قياسية</p>
+                    <div class="operator-list">
+                        <span class="operator-item">+</span>
+                        <span class="operator-item">-</span>
+                        <span class="operator-item">*</span>
+                        <span class="operator-item">/</span>
+                        <span class="operator-item">%</span>
+                    </div>
+                </div>
+
+                <div class="operator-card">
+                    <h4>الإسناد المركب</h4>
+                    <p>اختصار للعمليات الشائعة</p>
+                    <div class="operator-list">
+                        <span class="operator-item">+=</span>
+                        <span class="operator-item">-=</span>
+                        <span class="operator-item">*=</span>
+                        <span class="operator-item">/=</span>
+                        <span class="operator-item">%=</span>
+                    </div>
+                </div>
+
+                <div class="operator-card">
+                    <h4>الزيادة/النقصان</h4>
+                    <p>إضافة أو طرح 1</p>
+                    <div class="operator-list">
+                        <span class="operator-item">++</span>
+                        <span class="operator-item">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3>أولوية العمليات</h3>
+            <div class="code-block">
+<span class="type">int</span> result = <span class="number">2</span> + <span class="number">3</span> * <span class="number">4</span>;      <span class="comment">// result = 14 (ليس 20!)</span>
+<span class="comment">// * لها أولوية أعلى من +</span>
+
+<span class="type">int</span> result2 = (<span class="number">2</span> + <span class="number">3</span>) * <span class="number">4</span>;   <span class="comment">// result2 = 20</span>
+<span class="comment">// الأقواس تتجاوز الأولوية</span>
+            </div>
+
+            <article class="java-concept">
+                <h4>ترتيب الأولوية (من الأعلى للأدنى)</h4>
+                <ol>
+                    <li><strong>( )</strong> - الأقواس</li>
+                    <li><strong>++ --</strong> - الزيادة/النقصان</li>
+                    <li><strong>* / %</strong> - الضرب، القسمة، باقي القسمة</li>
+                    <li><strong>+ -</strong> - الجمع، الطرح</li>
+                    <li><strong>=</strong> - الإسناد</li>
+                </ol>
+            </article>
+
+            <h3>الزيادة والنقصان</h3>
+            <div class="code-block">
+<span class="type">int</span> x = <span class="number">5</span>;
+
+<span class="comment">// زيادة قبلية: زيادة أولاً، ثم استخدام</span>
+<span class="type">int</span> a = ++x;  <span class="comment">// x تصبح 6، a = 6</span>
+
+<span class="comment">// زيادة بعدية: استخدام أولاً، ثم زيادة</span>
+<span class="type">int</span> y = <span class="number">5</span>;
+<span class="type">int</span> b = y++;  <span class="comment">// b = 5، ثم y تصبح 6</span>
+
+<span class="comment">// الإسناد المركب</span>
+<span class="type">int</span> total = <span class="number">10</span>;
+total += <span class="number">5</span>;   <span class="comment">// مثل: total = total + 5; (total = 15)</span>
+total *= <span class="number">2</span>;   <span class="comment">// مثل: total = total * 2; (total = 30)</span>
+            </div>
+
+            <div class="tip-box">
+                <h4>قسمة الأعداد الصحيحة</h4>
+                <p>عند قسمة عددين صحيحين، جافا تجري قسمة صحيحة (تقطع الكسر):<br>
+                <code class="code-inline">7 / 2 = 3</code> (ليس 3.5)<br>
+                استخدم <code class="code-inline">7.0 / 2</code> أو <code class="code-inline">(double) 7 / 2</code> للحصول على 3.5</p>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section id="summary" class="content-section summary">
+            <h2>الملخص والنقاط الرئيسية</h2>
+
+            <h3>ما تعلمناه</h3>
+            <ol>
+                <li><strong>المتغيرات هي مواقع ذاكرة مسماة</strong> - تخزن بيانات بنوع واسم وقيمة محددة.</li>
+
+                <li><strong>جافا لديها 8 أنواع أولية</strong> - byte, short, int, long (أعداد صحيحة)، float, double (أعداد عشرية)، char (حرف)، boolean (صح/خطأ).</li>
+
+                <li><strong>التعريف والتهيئة</strong> - عرّف المتغيرات قبل الاستخدام، هيّئها قبل القراءة.</li>
+
+                <li><strong>اتفاقيات التسمية مهمة</strong> - استخدم camelCase للمتغيرات، UPPER_SNAKE_CASE للثوابت.</li>
+
+                <li><strong>تحويل الأنواع له شكلان</strong> - توسيعي (تلقائي، آمن) وتضييقي (تحويل صريح، قد يفقد بيانات).</li>
+
+                <li><strong>الثوابت تستخدم الكلمة المفتاحية final</strong> - قيم يجب ألا تتغير أثناء التنفيذ.</li>
+
+                <li><strong>Scanner تقرأ إدخال المستخدم</strong> - استخدم الدالة المناسبة لكل نوع بيانات (nextInt, nextDouble, إلخ).</li>
+
+                <li><strong>أولوية العمليات تؤثر على النتائج</strong> - * و / قبل + و -. استخدم الأقواس عند الشك.</li>
+            </ol>
+
+            <div class="key-message">
+                <p><strong>التطلع إلى الأمام:</strong> في المحاضرة الثالثة، سنتعلم عن الجمل الشرطية (if-else، switch) وجمل التكرار (while، for، do-while) للتحكم في تدفق البرنامج.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <section id="credits">
+            <h2>المصادر</h2>
+            <p>المحتوى مشتق من "Java How to Program, 9th Edition"</p>
+        </section>
+
+        <p style="text-align: center; margin-top: 2rem;">
+            <a href="../index_ar.html">→ العودة إلى الصفحة الرئيسية</a>
+        </p>
+    </footer>
+</body>
+</html>

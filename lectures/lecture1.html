@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecture 1: Introduction to Java</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <a href="lecture1_ar.html" class="lang-button" title="Switch to Arabic">العربية</a>
+    </div>
+
+    <header>
+        <h1>Introduction to Java</h1>
+        <p class="subtitle">Lecture 1: Fundamentals of Java Programming</p>
+    </header>
+
+    <nav class="table-of-contents no-print">
+        <h2>Contents</h2>
+        <ul>
+            <li><a href="#objectives">Learning Objectives</a></li>
+            <li><a href="#why-java">1. Why Study Java?</a></li>
+            <li><a href="#java-platform">2. Java Platform Components</a></li>
+            <li><a href="#compilation">3. How Java Programs Execute</a></li>
+            <li><a href="#first-program">4. Your First Java Program</a></li>
+            <li><a href="#structure">5. Program Structure Details</a></li>
+            <li><a href="#data-types">6. Variables and Data Types</a></li>
+            <li><a href="#operators">7. Operators Overview</a></li>
+            <li><a href="#oop-intro">8. Object-Oriented Nature of Java</a></li>
+            <li><a href="#summary">Summary</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Learning Objectives -->
+        <section id="objectives" class="learning-objectives">
+            <h2>Learning Objectives</h2>
+            <p>By the end of this lecture, you will be able to:</p>
+            <ul>
+                <li>Explain why Java is a popular programming language</li>
+                <li>Identify the components of the Java platform (JDK, JRE, JVM)</li>
+                <li>Understand how Java achieves platform independence</li>
+                <li>Write, compile, and run a simple Java program</li>
+                <li>Identify the basic structure of a Java program</li>
+                <li>Recognize Java's primitive data types</li>
+                <li>Understand the object-oriented nature of Java</li>
+            </ul>
+        </section>
+
+        <!-- Section 1: Why Study Java? -->
+        <section id="why-java" class="content-section">
+            <h2>1. Why Study Java?</h2>
+
+            <div class="definition">
+                <h3>What is Java?</h3>
+                <p><strong>Java</strong> is a high-level, object-oriented, platform-independent programming language developed by Sun Microsystems (now Oracle) in 1995.</p>
+            </div>
+
+            <h3>Key Features of Java</h3>
+            <ul>
+                <li><strong>Platform Independent:</strong> "Write Once, Run Anywhere" - Java programs run on any device with a JVM</li>
+                <li><strong>Object-Oriented:</strong> Everything is an object with data and behavior</li>
+                <li><strong>Secure:</strong> Built-in security features prevent unauthorized access</li>
+                <li><strong>Robust:</strong> Strong memory management and exception handling</li>
+                <li><strong>Portable:</strong> Same bytecode runs on all platforms</li>
+                <li><strong>Multi-threaded:</strong> Built-in support for concurrent programming</li>
+            </ul>
+
+            <div class="key-message">
+                <p><strong>Industry Adoption:</strong> Java is used by millions of developers worldwide and powers enterprise applications, Android apps, web services, and more. It's consistently ranked among the top programming languages.</p>
+            </div>
+        </section>
+
+        <!-- Section 2: Java Platform Components -->
+        <section id="java-platform" class="content-section">
+            <h2>2. Java Platform Components</h2>
+
+            <p>The Java platform consists of several key components:</p>
+
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">JDK, JRE, and JVM Relationship</h3>
+                </div>
+                <div class="jvm-architecture">
+                    <div class="jvm-layer layer-source" style="max-width: 600px;">
+                        <strong>JDK (Java Development Kit)</strong><br>
+                        <small>javac compiler + debugging tools + development libraries</small>
+                    </div>
+                    <div class="jvm-layer layer-compiler" style="max-width: 500px;">
+                        <strong>JRE (Java Runtime Environment)</strong><br>
+                        <small>Java class libraries + runtime components</small>
+                    </div>
+                    <div class="jvm-layer layer-jvm" style="max-width: 400px;">
+                        <strong>JVM (Java Virtual Machine)</strong><br>
+                        <small>Executes bytecode on the host system</small>
+                    </div>
+                </div>
+                <p class="diagram-note">JDK contains JRE, which contains JVM</p>
+            </div>
+
+            <article class="java-concept">
+                <h4>JDK (Java Development Kit)</h4>
+                <p>The complete development environment for building Java applications:</p>
+                <ul>
+                    <li><code class="code-inline">javac</code> - The Java compiler</li>
+                    <li><code class="code-inline">java</code> - The Java interpreter</li>
+                    <li><code class="code-inline">javadoc</code> - Documentation generator</li>
+                    <li>Development libraries and tools</li>
+                </ul>
+            </article>
+
+            <article class="java-concept">
+                <h4>JRE (Java Runtime Environment)</h4>
+                <p>Required to run Java applications (but not develop them):</p>
+                <ul>
+                    <li>Java class libraries</li>
+                    <li>Runtime components</li>
+                    <li>The JVM</li>
+                </ul>
+            </article>
+
+            <article class="java-concept">
+                <h4>JVM (Java Virtual Machine)</h4>
+                <p>The heart of Java's "Write Once, Run Anywhere" capability:</p>
+                <ul>
+                    <li>Executes Java bytecode</li>
+                    <li>Provides platform independence</li>
+                    <li>Manages memory (garbage collection)</li>
+                    <li>Each operating system has its own JVM implementation</li>
+                </ul>
+            </article>
+
+            <div class="tip-box">
+                <h4>Key Insight</h4>
+                <p><strong>JRE = JVM + Library Classes</strong><br>
+                <strong>JDK = JRE + Developer Tools</strong></p>
+            </div>
+        </section>
+
+        <!-- Section 3: How Java Programs Execute -->
+        <section id="compilation" class="content-section">
+            <h2>3. How Java Programs Execute</h2>
+
+            <p>Java uses a two-step compilation process that enables platform independence:</p>
+
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">Java Compilation and Execution Flow</h3>
+                </div>
+                <div class="compilation-flow">
+                    <div class="flow-step" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+                        📝 Source Code<br><small>(.java)</small>
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #f89820, #b07219); color: white;">
+                        ⚙️ javac Compiler
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #5382a1, #2c5aa0); color: white;">
+                        📦 Bytecode<br><small>(.class)</small>
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #e74c3c, #c0392b); color: white;">
+                        🖥️ JVM
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-step" style="background: linear-gradient(135deg, #2c3e50, #1a252f); color: white;">
+                        ⚡ Machine Code
+                    </div>
+                </div>
+            </div>
+
+            <h3>Step-by-Step Process</h3>
+            <ol>
+                <li><strong>Write:</strong> Create source code in a <code class="code-inline">.java</code> file</li>
+                <li><strong>Compile:</strong> The <code class="code-inline">javac</code> compiler converts source code to bytecode (<code class="code-inline">.class</code> file)</li>
+                <li><strong>Load:</strong> The class loader brings bytecode into JVM memory</li>
+                <li><strong>Verify:</strong> Bytecode verifier checks for security violations</li>
+                <li><strong>Execute:</strong> JVM interprets bytecode or uses JIT (Just-In-Time) compilation</li>
+            </ol>
+
+            <div class="key-message">
+                <p><strong>Platform Independence:</strong> The bytecode is the same on all platforms. Only the JVM differs per operating system, translating bytecode to native machine code.</p>
+            </div>
+
+            <a href="../demos/jvm_compilation_demo.html" class="demo-link">Launch Java Compilation Interactive Demo</a>
+        </section>
+
+        <!-- Section 4: Your First Java Program -->
+        <section id="first-program" class="content-section">
+            <h2>4. Your First Java Program</h2>
+
+            <p>Let's write the classic "Hello World" program in Java:</p>
+
+            <div class="code-block">
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="class-name">Welcome1</span> {
+    <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">void</span> <span class="method">main</span>(<span class="class-name">String</span>[] args) {
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Welcome to Java Programming!"</span>);
+    }
+}
+            </div>
+
+            <h3>How to Compile and Run</h3>
+            <div class="code-block">
+<span class="comment">// Step 1: Save the code as Welcome1.java</span>
+
+<span class="comment">// Step 2: Compile the program</span>
+$ javac Welcome1.java
+
+<span class="comment">// Step 3: Run the program</span>
+$ java Welcome1
+
+<span class="comment">// Output:</span>
+Welcome to Java Programming!
+            </div>
+
+            <div class="warning-box">
+                <h4>Important Rules</h4>
+                <ul>
+                    <li>The filename <strong>must match</strong> the public class name exactly</li>
+                    <li>Java is <strong>case-sensitive</strong>: <code class="code-inline">Welcome1</code> and <code class="code-inline">welcome1</code> are different</li>
+                    <li>Every statement ends with a <strong>semicolon</strong> (;)</li>
+                </ul>
+            </div>
+
+            <a href="../demos/hello_world_demo.html" class="demo-link">Launch Hello World Explorer Demo</a>
+        </section>
+
+        <!-- Section 5: Program Structure Details -->
+        <section id="structure" class="content-section">
+            <h2>5. Program Structure Details</h2>
+
+            <p>Every Java program has a specific structure. Let's break it down:</p>
+
+            <div class="diagram-container">
+                <div class="diagram-title-section">
+                    <h3 class="diagram-title">Anatomy of a Java Program</h3>
+                </div>
+                <div class="program-structure">
+                    <div class="structure-line">
+                        <span class="keyword">public</span> <span class="keyword">class</span> <span class="class-name">Welcome1</span> {
+                        <span class="structure-annotation">← Class declaration</span>
+                    </div>
+                    <div class="structure-line indent-1">
+                        <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">void</span> <span class="method">main</span>(<span class="class-name">String</span>[] args) {
+                        <span class="structure-annotation">← Main method (entry point)</span>
+                    </div>
+                    <div class="structure-line indent-2">
+                        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Hello!"</span>);
+                        <span class="structure-annotation">← Statement</span>
+                    </div>
+                    <div class="structure-line indent-1">}</div>
+                    <div class="structure-line">}</div>
+                </div>
+            </div>
+
+            <article class="java-concept">
+                <h4>Class Declaration</h4>
+                <p><code class="code-inline">public class Welcome1</code></p>
+                <ul>
+                    <li><code class="code-inline">public</code> - Access modifier (visible to all)</li>
+                    <li><code class="code-inline">class</code> - Keyword to define a class</li>
+                    <li><code class="code-inline">Welcome1</code> - Class name (must match filename)</li>
+                </ul>
+            </article>
+
+            <article class="java-concept">
+                <h4>The main() Method</h4>
+                <p><code class="code-inline">public static void main(String[] args)</code></p>
+                <ul>
+                    <li><code class="code-inline">public</code> - Accessible from anywhere</li>
+                    <li><code class="code-inline">static</code> - Can be called without creating an object</li>
+                    <li><code class="code-inline">void</code> - Returns nothing</li>
+                    <li><code class="code-inline">main</code> - The entry point of the program</li>
+                    <li><code class="code-inline">String[] args</code> - Command-line arguments</li>
+                </ul>
+            </article>
+
+            <article class="java-concept">
+                <h4>Output Statement</h4>
+                <p><code class="code-inline">System.out.println("text")</code></p>
+                <ul>
+                    <li><code class="code-inline">System</code> - Built-in class</li>
+                    <li><code class="code-inline">out</code> - Output stream</li>
+                    <li><code class="code-inline">println</code> - Method to print with newline</li>
+                    <li><code class="code-inline">print</code> - Method to print without newline</li>
+                    <li><code class="code-inline">printf</code> - Formatted output</li>
+                </ul>
+            </article>
+        </section>
+
+        <!-- Section 6: Variables and Data Types -->
+        <section id="data-types" class="content-section">
+            <h2>6. Variables and Data Types</h2>
+
+            <div class="definition">
+                <h3>What is a Variable?</h3>
+                <p>A <strong>variable</strong> is a named memory location that holds a data value of a particular data type. The type determines the size and operations allowed.</p>
+            </div>
+
+            <h3>Java Primitive Data Types</h3>
+
+            <div class="data-types-grid">
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔢</div>
+                    <h4>byte</h4>
+                    <p>8-bit integer</p>
+                    <span class="data-type-size">-128 to 127</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔢</div>
+                    <h4>short</h4>
+                    <p>16-bit integer</p>
+                    <span class="data-type-size">-32,768 to 32,767</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔢</div>
+                    <h4>int</h4>
+                    <p>32-bit integer</p>
+                    <span class="data-type-size">±2.1 billion</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔢</div>
+                    <h4>long</h4>
+                    <p>64-bit integer</p>
+                    <span class="data-type-size">Very large numbers</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔟</div>
+                    <h4>float</h4>
+                    <p>32-bit decimal</p>
+                    <span class="data-type-size">~7 decimal digits</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔟</div>
+                    <h4>double</h4>
+                    <p>64-bit decimal</p>
+                    <span class="data-type-size">~15 decimal digits</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🔤</div>
+                    <h4>char</h4>
+                    <p>16-bit Unicode</p>
+                    <span class="data-type-size">Single character</span>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">✓✗</div>
+                    <h4>boolean</h4>
+                    <p>true/false</p>
+                    <span class="data-type-size">1 bit (logical)</span>
+                </div>
+            </div>
+
+            <h3>Variable Declaration Examples</h3>
+            <div class="code-block">
+<span class="comment">// Integer types</span>
+<span class="type">int</span> age = <span class="number">25</span>;
+<span class="type">long</span> population = <span class="number">7800000000L</span>;
+
+<span class="comment">// Decimal types</span>
+<span class="type">double</span> price = <span class="number">19.99</span>;
+<span class="type">float</span> temperature = <span class="number">36.6f</span>;
+
+<span class="comment">// Character and boolean</span>
+<span class="type">char</span> grade = <span class="string">'A'</span>;
+<span class="type">boolean</span> isStudent = <span class="keyword">true</span>;
+            </div>
+
+            <a href="../demos/data_types_demo.html" class="demo-link">Launch Data Types Interactive Demo</a>
+        </section>
+
+        <!-- Section 7: Operators Overview -->
+        <section id="operators" class="content-section">
+            <h2>7. Operators Overview</h2>
+
+            <p>Java provides various operators for performing operations on data:</p>
+
+            <div class="operator-categories">
+                <div class="operator-card">
+                    <h4>Arithmetic Operators</h4>
+                    <p>Perform mathematical calculations</p>
+                    <div class="operator-list">
+                        <span class="operator-item">+</span>
+                        <span class="operator-item">-</span>
+                        <span class="operator-item">*</span>
+                        <span class="operator-item">/</span>
+                        <span class="operator-item">%</span>
+                    </div>
+                </div>
+
+                <div class="operator-card">
+                    <h4>Relational Operators</h4>
+                    <p>Compare values</p>
+                    <div class="operator-list">
+                        <span class="operator-item">></span>
+                        <span class="operator-item"><</span>
+                        <span class="operator-item">>=</span>
+                        <span class="operator-item"><=</span>
+                        <span class="operator-item">==</span>
+                        <span class="operator-item">!=</span>
+                    </div>
+                </div>
+
+                <div class="operator-card">
+                    <h4>Logical Operators</h4>
+                    <p>Combine boolean expressions</p>
+                    <div class="operator-list">
+                        <span class="operator-item">&&</span>
+                        <span class="operator-item">||</span>
+                        <span class="operator-item">!</span>
+                    </div>
+                </div>
+
+                <div class="operator-card">
+                    <h4>Assignment Operators</h4>
+                    <p>Assign values to variables</p>
+                    <div class="operator-list">
+                        <span class="operator-item">=</span>
+                        <span class="operator-item">+=</span>
+                        <span class="operator-item">-=</span>
+                        <span class="operator-item">*=</span>
+                        <span class="operator-item">/=</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="example">
+                <h4>Operator Examples</h4>
+                <div class="code-block">
+<span class="type">int</span> a = <span class="number">10</span>, b = <span class="number">3</span>;
+
+<span class="comment">// Arithmetic</span>
+<span class="type">int</span> sum = a + b;      <span class="comment">// 13</span>
+<span class="type">int</span> remainder = a % b; <span class="comment">// 1</span>
+
+<span class="comment">// Relational</span>
+<span class="type">boolean</span> isGreater = a > b;  <span class="comment">// true</span>
+
+<span class="comment">// Logical</span>
+<span class="type">boolean</span> result = (a > <span class="number">5</span>) && (b < <span class="number">5</span>);  <span class="comment">// true</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Object-Oriented Nature of Java -->
+        <section id="oop-intro" class="content-section">
+            <h2>8. Object-Oriented Nature of Java</h2>
+
+            <div class="definition">
+                <h3>What is OOP?</h3>
+                <p><strong>Object-Oriented Programming (OOP)</strong> is a programming paradigm based on the concept of "objects" which contain data (attributes) and code (methods).</p>
+            </div>
+
+            <h3>Four Pillars of OOP</h3>
+
+            <div class="data-types-grid">
+                <div class="data-type-card">
+                    <div class="data-type-icon">📦</div>
+                    <h4>Encapsulation</h4>
+                    <p>Bundling data and methods, hiding internal details</p>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">👨‍👩‍👧</div>
+                    <h4>Inheritance</h4>
+                    <p>Creating new classes from existing ones</p>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🎭</div>
+                    <h4>Polymorphism</h4>
+                    <p>Same interface, different implementations</p>
+                </div>
+                <div class="data-type-card">
+                    <div class="data-type-icon">🎨</div>
+                    <h4>Abstraction</h4>
+                    <p>Showing essential features, hiding complexity</p>
+                </div>
+            </div>
+
+            <div class="key-message">
+                <p><strong>Coming Up:</strong> We'll explore each of these concepts in depth in future lectures. For now, understand that Java is fundamentally designed around objects and classes.</p>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section id="summary" class="content-section summary">
+            <h2>Summary and Key Takeaways</h2>
+
+            <h3>What We've Learned</h3>
+            <ol>
+                <li><strong>Java is powerful and versatile</strong> - Platform independent, object-oriented, and widely used in enterprise applications.</li>
+
+                <li><strong>Java Platform has three layers</strong> - JDK (development), JRE (runtime), and JVM (execution).</li>
+
+                <li><strong>Two-step compilation</strong> - Source code → Bytecode → Machine code enables "Write Once, Run Anywhere".</li>
+
+                <li><strong>Program structure is strict</strong> - Every program needs a class, and execution starts from <code class="code-inline">main()</code>.</li>
+
+                <li><strong>Eight primitive types</strong> - int, double, float, byte, short, long, char, and boolean cover all basic data needs.</li>
+
+                <li><strong>Operators enable calculations</strong> - Arithmetic, relational, logical, and assignment operators manipulate data.</li>
+
+                <li><strong>Java is fully object-oriented</strong> - Built around the concepts of encapsulation, inheritance, polymorphism, and abstraction.</li>
+            </ol>
+
+            <div class="key-message">
+                <p><strong>Looking Ahead:</strong> In Lecture 2, we'll dive deeper into variables, data types, and learn about type conversion and constants.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <section id="credits">
+            <h2>Credits</h2>
+            <p>Content derived from "Java How to Program, 9th Edition"</p>
+        </section>
+
+        <p style="text-align: center; margin-top: 2rem;">
+            <a href="../index.html">&larr; Back to Course Home</a>
+        </p>
+    </footer>
+</body>
+</html>

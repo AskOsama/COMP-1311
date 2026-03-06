@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Compilation Process Demo | Computer Programming 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #b07219;
+            --secondary-color: #f89820;
+            --accent-color: #5382a1;
+            --success-color: #28a745;
+            --light-gray: #f8f9fa;
+            --code-bg: #282c34;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #b07219 0%, #f89820 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        h1 {
+            font-size: 2em;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Compilation Pipeline */
+        .pipeline {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 2rem;
+            background: var(--light-gray);
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stage {
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 140px;
+            color: white;
+            font-weight: 600;
+            transition: all 0.5s ease;
+            opacity: 0.4;
+            transform: scale(0.9);
+        }
+
+        .stage.active {
+            opacity: 1;
+            transform: scale(1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .stage.completed {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .stage-icon {
+            font-size: 2em;
+            margin-bottom: 0.5rem;
+        }
+
+        .stage-source { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .stage-compiler { background: linear-gradient(135deg, #f89820, #b07219); }
+        .stage-bytecode { background: linear-gradient(135deg, #5382a1, #2c5aa0); }
+        .stage-jvm { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .stage-output { background: linear-gradient(135deg, #28a745, #1e7e34); }
+
+        .arrow {
+            font-size: 2em;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+            opacity: 0.3;
+        }
+
+        .arrow.active {
+            opacity: 1;
+            animation: pulse 1s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
+        }
+
+        /* Code Display */
+        .code-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .code-panel {
+            background: var(--code-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            min-height: 200px;
+        }
+
+        .code-panel h3 {
+            color: #fff;
+            font-size: 1em;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #444;
+        }
+
+        .code-content {
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 0.9em;
+            color: #abb2bf;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .code-content .keyword { color: #c678dd; }
+        .code-content .string { color: #98c379; }
+        .code-content .class-name { color: #e5c07b; }
+        .code-content .method { color: #61afef; }
+        .code-content .comment { color: #5c6370; }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--light-gray);
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Info Panel */
+        .info-panel {
+            background: #fff8e1;
+            border: 2px solid var(--secondary-color);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-panel h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-panel p {
+            line-height: 1.6;
+        }
+
+        /* Platform Independence */
+        .platform-demo {
+            background: var(--light-gray);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .platform-demo h3 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .platforms {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .platform {
+            text-align: center;
+            padding: 1rem;
+            background: white;
+            border-radius: 10px;
+            min-width: 120px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .platform.active {
+            border-color: var(--success-color);
+            background: #d4edda;
+        }
+
+        .platform-icon {
+            font-size: 2.5em;
+            margin-bottom: 0.5rem;
+        }
+
+        .platform-status {
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        .platform.active .platform-status {
+            color: var(--success-color);
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .pipeline {
+                flex-direction: column;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+            }
+
+            .code-section {
+                grid-template-columns: 1fr;
+            }
+
+            .stage {
+                min-width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../lectures/lecture1.html#compilation" class="back-link">&larr; Back to Lecture 1</a>
+
+        <header>
+            <h1>Java Compilation Process</h1>
+            <p class="subtitle">Watch how Java achieves "Write Once, Run Anywhere"</p>
+        </header>
+
+        <!-- Compilation Pipeline -->
+        <div class="pipeline">
+            <div class="stage stage-source" id="stage-source">
+                <div class="stage-icon">📝</div>
+                <div>Source Code</div>
+                <small>.java</small>
+            </div>
+            <span class="arrow" id="arrow-1">→</span>
+            <div class="stage stage-compiler" id="stage-compiler">
+                <div class="stage-icon">⚙️</div>
+                <div>javac</div>
+                <small>Compiler</small>
+            </div>
+            <span class="arrow" id="arrow-2">→</span>
+            <div class="stage stage-bytecode" id="stage-bytecode">
+                <div class="stage-icon">📦</div>
+                <div>Bytecode</div>
+                <small>.class</small>
+            </div>
+            <span class="arrow" id="arrow-3">→</span>
+            <div class="stage stage-jvm" id="stage-jvm">
+                <div class="stage-icon">🖥️</div>
+                <div>JVM</div>
+                <small>Interpreter</small>
+            </div>
+            <span class="arrow" id="arrow-4">→</span>
+            <div class="stage stage-output" id="stage-output">
+                <div class="stage-icon">⚡</div>
+                <div>Output</div>
+                <small>Execution</small>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="btn btn-primary" id="startBtn" onclick="startCompilation()">
+                Start Compilation Process
+            </button>
+            <button class="btn btn-secondary" id="resetBtn" onclick="resetDemo()">
+                Reset
+            </button>
+        </div>
+
+        <!-- Code Display -->
+        <div class="code-section">
+            <div class="code-panel">
+                <h3>📝 Source Code (Welcome.java)</h3>
+                <div class="code-content" id="source-code">
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="class-name">Welcome</span> {
+    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="method">main</span>(<span class="class-name">String</span>[] args) {
+        <span class="class-name">System</span>.out.<span class="method">println</span>(<span class="string">"Hello, World!"</span>);
+    }
+}
+                </div>
+            </div>
+            <div class="code-panel">
+                <h3 id="output-title">📦 Output</h3>
+                <div class="code-content" id="output-code">
+<span class="comment">// Click "Start Compilation Process" to see the output</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Panel -->
+        <div class="info-panel" id="info-panel">
+            <h3>How It Works</h3>
+            <p>Java's compilation process involves converting human-readable source code into platform-independent bytecode, which is then executed by the Java Virtual Machine (JVM).</p>
+            <p>Click the button above to see each step of the process!</p>
+        </div>
+
+        <!-- Platform Independence Demo -->
+        <div class="platform-demo">
+            <h3>Platform Independence: Same Bytecode, Any OS</h3>
+            <div class="platforms">
+                <div class="platform" id="platform-windows">
+                    <div class="platform-icon">🪟</div>
+                    <div>Windows</div>
+                    <div class="platform-status">JVM for Windows</div>
+                </div>
+                <div class="platform" id="platform-mac">
+                    <div class="platform-icon">🍎</div>
+                    <div>macOS</div>
+                    <div class="platform-status">JVM for Mac</div>
+                </div>
+                <div class="platform" id="platform-linux">
+                    <div class="platform-icon">🐧</div>
+                    <div>Linux</div>
+                    <div class="platform-status">JVM for Linux</div>
+                </div>
+                <div class="platform" id="platform-android">
+                    <div class="platform-icon">🤖</div>
+                    <div>Android</div>
+                    <div class="platform-status">Dalvik/ART</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 0;
+        let isRunning = false;
+
+        const steps = [
+            {
+                stage: 'source',
+                info: '<h3>Step 1: Source Code</h3><p>You write Java code in a <strong>.java</strong> file using any text editor or IDE. This is human-readable code that follows Java syntax rules.</p>',
+                output: '<span class="comment">// Source code ready for compilation</span>\n\nWelcome.java created',
+                outputTitle: '📝 File Created'
+            },
+            {
+                stage: 'compiler',
+                info: '<h3>Step 2: Compilation (javac)</h3><p>The <strong>javac</strong> compiler reads your .java file and converts it into <strong>bytecode</strong>. It checks for syntax errors and type mismatches.</p><p><code>$ javac Welcome.java</code></p>',
+                output: '<span class="comment">// Compiling...</span>\n\n$ javac Welcome.java\n\n<span class="comment">// Compilation successful!</span>',
+                outputTitle: '⚙️ Compiling'
+            },
+            {
+                stage: 'bytecode',
+                info: '<h3>Step 3: Bytecode Generated</h3><p>The compiler produces a <strong>.class</strong> file containing bytecode - a platform-independent intermediate representation that the JVM can understand.</p><p>This bytecode is the <em>same</em> on all platforms!</p>',
+                output: '<span class="comment">// Bytecode (simplified view)</span>\n\nCA FE BA BE  <span class="comment">// Magic number</span>\n00 00 00 34  <span class="comment">// Version</span>\n00 1D        <span class="comment">// Constant pool</span>\n...\n\nWelcome.class created',
+                outputTitle: '📦 Bytecode'
+            },
+            {
+                stage: 'jvm',
+                info: '<h3>Step 4: JVM Execution</h3><p>The <strong>Java Virtual Machine (JVM)</strong> loads the bytecode and executes it. The JVM translates bytecode to machine code specific to your operating system.</p><p><code>$ java Welcome</code></p>',
+                output: '<span class="comment">// Loading bytecode into JVM...</span>\n\n$ java Welcome\n\n<span class="comment">// JVM interpreting bytecode...</span>',
+                outputTitle: '🖥️ JVM Running'
+            },
+            {
+                stage: 'output',
+                info: '<h3>Step 5: Program Output</h3><p>The program executes and produces output! The JVM has translated the bytecode into your system\'s native machine code and executed it.</p><p><strong>This same .class file would produce the same output on Windows, Mac, or Linux!</strong></p>',
+                output: '<span class="comment">// Program executed successfully!</span>\n\n$ java Welcome\n<span class="string">Hello, World!</span>\n\n<span class="comment">// Exit code: 0</span>',
+                outputTitle: '⚡ Output'
+            }
+        ];
+
+        function startCompilation() {
+            if (isRunning) return;
+            isRunning = true;
+            document.getElementById('startBtn').disabled = true;
+            currentStep = 0;
+            runStep();
+        }
+
+        function runStep() {
+            if (currentStep >= steps.length) {
+                // All done - show platform independence
+                setTimeout(showPlatformIndependence, 500);
+                return;
+            }
+
+            const step = steps[currentStep];
+
+            // Update stage highlighting
+            document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.arrow').forEach(a => a.classList.remove('active'));
+
+            const stageEl = document.getElementById('stage-' + step.stage);
+            stageEl.classList.add('active');
+            stageEl.classList.add('completed');
+
+            // Activate previous arrows
+            for (let i = 1; i <= currentStep + 1; i++) {
+                const arrow = document.getElementById('arrow-' + i);
+                if (arrow) arrow.classList.add('active');
+            }
+
+            // Update info panel
+            document.getElementById('info-panel').innerHTML = step.info;
+
+            // Update output
+            document.getElementById('output-title').textContent = step.outputTitle;
+            document.getElementById('output-code').innerHTML = step.output;
+
+            currentStep++;
+
+            // Continue to next step
+            setTimeout(runStep, 2000);
+        }
+
+        function showPlatformIndependence() {
+            document.querySelectorAll('.platform').forEach((p, i) => {
+                setTimeout(() => {
+                    p.classList.add('active');
+                    p.querySelector('.platform-status').textContent = '✅ Running!';
+                }, i * 300);
+            });
+
+            document.getElementById('info-panel').innerHTML = `
+                <h3>🌍 Platform Independence Achieved!</h3>
+                <p>The same <strong>Welcome.class</strong> bytecode file runs on ANY platform that has a JVM!</p>
+                <p>This is the power of <strong>"Write Once, Run Anywhere"</strong> - you compile once, and the bytecode works everywhere.</p>
+                <p>Each operating system has its own JVM implementation that translates the bytecode to native machine code.</p>
+            `;
+
+            isRunning = false;
+            document.getElementById('startBtn').disabled = false;
+            document.getElementById('startBtn').textContent = 'Run Again';
+        }
+
+        function resetDemo() {
+            isRunning = false;
+            currentStep = 0;
+
+            document.getElementById('startBtn').disabled = false;
+            document.getElementById('startBtn').textContent = 'Start Compilation Process';
+
+            document.querySelectorAll('.stage').forEach(s => {
+                s.classList.remove('active', 'completed');
+            });
+
+            document.querySelectorAll('.arrow').forEach(a => {
+                a.classList.remove('active');
+            });
+
+            document.querySelectorAll('.platform').forEach(p => {
+                p.classList.remove('active');
+                const status = p.querySelector('.platform-status');
+                if (p.id === 'platform-android') {
+                    status.textContent = 'Dalvik/ART';
+                } else {
+                    status.textContent = 'JVM for ' + p.querySelector('div:nth-child(2)').textContent;
+                }
+            });
+
+            document.getElementById('info-panel').innerHTML = `
+                <h3>How It Works</h3>
+                <p>Java's compilation process involves converting human-readable source code into platform-independent bytecode, which is then executed by the Java Virtual Machine (JVM).</p>
+                <p>Click the button above to see each step of the process!</p>
+            `;
+
+            document.getElementById('output-title').textContent = '📦 Output';
+            document.getElementById('output-code').innerHTML = '<span class="comment">// Click "Start Compilation Process" to see the output</span>';
+        }
+    </script>
+</body>
+</html>

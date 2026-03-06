@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Scanner Input Simulator | Interactive Demo</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #b07219;
+            --secondary-color: #f89820;
+            --accent-color: #5382a1;
+            --bg-dark: #1a1a2e;
+            --bg-light: #16213e;
+            --text-light: #e8e8e8;
+            --text-muted: #a0a0a0;
+            --success-color: #4ade80;
+            --warning-color: #fbbf24;
+            --error-color: #f87171;
+            --console-bg: #0d1117;
+            --console-text: #c9d1d9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-light) 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .demo-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .demo-header h1 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .demo-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Main Layout */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Code Panel */
+        .code-panel {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .panel-header h2 {
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .code-area {
+            padding: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .code-line {
+            display: flex;
+            padding: 2px 0;
+        }
+
+        .line-number {
+            width: 30px;
+            color: var(--text-muted);
+            text-align: right;
+            padding-right: 1rem;
+            user-select: none;
+        }
+
+        .code-content {
+            flex: 1;
+        }
+
+        .code-line.highlight {
+            background: rgba(248, 152, 32, 0.2);
+            margin: 0 -1.5rem;
+            padding: 2px 1.5rem;
+        }
+
+        .code-line.executed {
+            background: rgba(74, 222, 128, 0.1);
+            margin: 0 -1.5rem;
+            padding: 2px 1.5rem;
+        }
+
+        .keyword { color: #c792ea; }
+        .type-kw { color: #82aaff; }
+        .string { color: #c3e88d; }
+        .number { color: #f78c6c; }
+        .comment { color: #676e95; }
+        .class-name { color: #ffcb6b; }
+        .method { color: #82aaff; }
+
+        /* Console Panel */
+        .console-panel {
+            background: var(--console-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .console-area {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--console-text);
+            min-height: 300px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .console-line {
+            margin-bottom: 0.25rem;
+        }
+
+        .console-line.output {
+            color: var(--console-text);
+        }
+
+        .console-line.input {
+            color: var(--success-color);
+        }
+
+        .console-line.error {
+            color: var(--error-color);
+        }
+
+        .console-line.prompt {
+            color: var(--warning-color);
+        }
+
+        .input-area {
+            display: flex;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .console-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: var(--success-color);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+        }
+
+        .console-input:focus {
+            outline: none;
+        }
+
+        .console-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .console-input:disabled {
+            color: var(--text-muted);
+        }
+
+        .submit-btn {
+            padding: 1rem 1.5rem;
+            background: var(--secondary-color);
+            border: none;
+            color: var(--bg-dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .submit-btn:disabled {
+            background: var(--text-muted);
+            cursor: not-allowed;
+        }
+
+        /* Controls */
+        .controls-section {
+            margin-top: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .controls-section h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--accent-color);
+            background: transparent;
+            color: var(--text-light);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .control-btn:hover {
+            background: var(--accent-color);
+        }
+
+        .control-btn.primary {
+            background: var(--secondary-color);
+            border-color: var(--secondary-color);
+            color: var(--bg-dark);
+        }
+
+        .control-btn.primary:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Program Selector */
+        .program-selector {
+            margin-bottom: 1rem;
+        }
+
+        .program-selector label {
+            display: block;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .program-select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--accent-color);
+            background: var(--bg-dark);
+            color: var(--text-light);
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .program-select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+
+        /* Methods Reference */
+        .methods-section {
+            margin-top: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .methods-section h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .methods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .method-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .method-name {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .method-desc {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Flow Diagram */
+        .flow-section {
+            margin-top: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .flow-section h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .flow-diagram {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .flow-box {
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .flow-keyboard {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .flow-scanner {
+            background: linear-gradient(135deg, #f89820, #b07219);
+        }
+
+        .flow-variable {
+            background: linear-gradient(135deg, #4ade80, #16a34a);
+        }
+
+        .flow-arrow {
+            font-size: 2rem;
+            color: var(--secondary-color);
+        }
+
+        /* Variable Display */
+        .variables-display {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+        }
+
+        .variables-display h4 {
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .var-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.25rem 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        .var-name {
+            color: var(--text-muted);
+        }
+
+        .var-value {
+            color: var(--secondary-color);
+        }
+
+        .var-value.undefined {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .demo-container {
+                padding: 1rem;
+            }
+
+            .demo-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .flow-diagram {
+                flex-direction: column;
+            }
+
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <a href="../lectures/lecture2.html" class="back-link">
+            <span>&larr;</span> Back to Lecture 2
+        </a>
+
+        <header class="demo-header">
+            <h1>Java Scanner Input Simulator</h1>
+            <p>Experience how Scanner reads user input in a simulated console</p>
+        </header>
+
+        <!-- Flow Diagram -->
+        <section class="flow-section">
+            <h3>Scanner Input Flow</h3>
+            <div class="flow-diagram">
+                <div class="flow-box flow-keyboard">
+                    Keyboard Input
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-box flow-scanner">
+                    Scanner Object
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-box flow-variable">
+                    Variable
+                </div>
+            </div>
+        </section>
+
+        <!-- Program Selector -->
+        <section class="controls-section">
+            <div class="program-selector">
+                <label>Select a Program:</label>
+                <select class="program-select" id="programSelect">
+                    <option value="basic">Basic Input (name and age)</option>
+                    <option value="calculator">Simple Calculator</option>
+                    <option value="temperature">Temperature Converter</option>
+                    <option value="area">Rectangle Area Calculator</option>
+                </select>
+            </div>
+
+            <div class="control-buttons">
+                <button class="control-btn primary" id="runBtn">Run Program</button>
+                <button class="control-btn" id="resetBtn">Reset</button>
+                <button class="control-btn" id="stepBtn">Step Through</button>
+            </div>
+        </section>
+
+        <!-- Main Panels -->
+        <div class="main-content">
+            <!-- Code Panel -->
+            <div class="code-panel">
+                <div class="panel-header">
+                    <h2>Java Code</h2>
+                </div>
+                <div class="code-area" id="codeArea">
+                    <!-- Code will be inserted here -->
+                </div>
+                <div class="variables-display">
+                    <h4>Variables:</h4>
+                    <div id="variablesArea">
+                        <!-- Variables will be shown here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Console Panel -->
+            <div class="console-panel">
+                <div class="panel-header">
+                    <h2>Console Output</h2>
+                </div>
+                <div class="console-area" id="consoleArea">
+                    <div class="console-line output">// Program output will appear here</div>
+                </div>
+                <div class="input-area">
+                    <input type="text" class="console-input" id="consoleInput" placeholder="Enter input here..." disabled>
+                    <button class="submit-btn" id="submitBtn" disabled>Enter</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scanner Methods Reference -->
+        <section class="methods-section">
+            <h3>Scanner Methods Reference</h3>
+            <div class="methods-grid">
+                <div class="method-card">
+                    <div class="method-name">nextInt()</div>
+                    <div class="method-desc">Reads an integer value</div>
+                </div>
+                <div class="method-card">
+                    <div class="method-name">nextDouble()</div>
+                    <div class="method-desc">Reads a double value</div>
+                </div>
+                <div class="method-card">
+                    <div class="method-name">nextFloat()</div>
+                    <div class="method-desc">Reads a float value</div>
+                </div>
+                <div class="method-card">
+                    <div class="method-name">next()</div>
+                    <div class="method-desc">Reads a single word (no spaces)</div>
+                </div>
+                <div class="method-card">
+                    <div class="method-name">nextLine()</div>
+                    <div class="method-desc">Reads entire line including spaces</div>
+                </div>
+                <div class="method-card">
+                    <div class="method-name">nextBoolean()</div>
+                    <div class="method-desc">Reads true or false</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Program definitions
+        const programs = {
+            basic: {
+                name: 'Basic Input',
+                code: [
+                    { text: 'import java.util.Scanner;', type: 'import' },
+                    { text: '', type: 'blank' },
+                    { text: 'public class BasicInput {', type: 'class' },
+                    { text: '    public static void main(String[] args) {', type: 'main' },
+                    { text: '        Scanner input = new Scanner(System.in);', type: 'scanner', action: 'create_scanner' },
+                    { text: '', type: 'blank' },
+                    { text: '        System.out.print("Enter your name: ");', type: 'print', action: 'print', message: 'Enter your name: ' },
+                    { text: '        String name = input.nextLine();', type: 'input', action: 'input', varName: 'name', varType: 'String', method: 'nextLine' },
+                    { text: '', type: 'blank' },
+                    { text: '        System.out.print("Enter your age: ");', type: 'print', action: 'print', message: 'Enter your age: ' },
+                    { text: '        int age = input.nextInt();', type: 'input', action: 'input', varName: 'age', varType: 'int', method: 'nextInt' },
+                    { text: '', type: 'blank' },
+                    { text: '        System.out.println("Hello, " + name + "!");', type: 'println', action: 'println', template: 'Hello, {name}!' },
+                    { text: '        System.out.println("You are " + age + " years old.");', type: 'println', action: 'println', template: 'You are {age} years old.' },
+                    { text: '    }', type: 'end' },
+                    { text: '}', type: 'end' }
+                ],
+                variables: { name: undefined, age: undefined }
+            },
+            calculator: {
+                name: 'Simple Calculator',
+                code: [
+                    { text: 'import java.util.Scanner;', type: 'import' },
+                    { text: '', type: 'blank' },
+                    { text: 'public class Calculator {', type: 'class' },
+                    { text: '    public static void main(String[] args) {', type: 'main' },
+                    { text: '        Scanner input = new Scanner(System.in);', type: 'scanner', action: 'create_scanner' },
+                    { text: '', type: 'blank' },
+                    { text: '        System.out.print("Enter first number: ");', type: 'print', action: 'print', message: 'Enter first number: ' },
+                    { text: '        double num1 = input.nextDouble();', type: 'input', action: 'input', varName: 'num1', varType: 'double', method: 'nextDouble' },
+                    { text: '', type: 'blank' },
+                    { text: '        System.out.print("Enter second number: ");', type: 'print', action: 'print', message: 'Enter second number: ' },
+                    { text: '        double num2 = input.nextDouble();', type: 'input', action: 'input', varName: 'num2', varType: 'double', method: 'nextDouble' },
+                    { text: '', type: 'blank' },
+                    { text: '        double sum = num1 + num2;', type: 'calc', action: 'calculate', varName: 'sum', expression: 'num1 + num2' },
+                    { text: '        double product = num1 * num2;', type: 'calc', action: 'calculate', varName: 'product', expression: 'num1 * num2' },
+                    { text: '', type: 'blank' },
+                    { text: '        System.out.println("Sum: " + sum);', type: 'println', action: 'println', template: 'Sum: {sum}' },
+                    { text: '        System.out.println("Product: " + product);', type: 'println', action: 'println', template: 'Product: {product}' },
+                    { text: '    }', type: 'end' },
+                    { text: '}', type: 'end' }
+                ],
+                variables: { num1: undefined, num2: undefined, sum: undefined, product: undefined }
+            },
+            temperature: {
+                name: 'Temperature Converter',
+                code: [
+                    { text: 'import java.util.Scanner;', type: 'import' },
+                    { text: '', type: 'blank' },
+                    { text: 'public class TempConverter {', type: 'class' },
+                    { text: '    public static void main(String[] args) {', type: 'main' },
+                    { text: '        Scanner input = new Scanner(System.in);', type: 'scanner', action: 'create_scanner' },
+                    { text: '', type: 'blank' },
+                    { text: '        System.out.print("Enter temperature in Celsius: ");', type: 'print', action: 'print', message: 'Enter temperature in Celsius: ' },
+                    { text: '        double celsius = input.nextDouble();', type: 'input', action: 'input', varName: 'celsius', varType: 'double', method: 'nextDouble' },
+                    { text: '', type: 'blank' },
+                    { text: '        double fahrenheit = (celsius * 9/5) + 32;', type: 'calc', action: 'calculate', varName: 'fahrenheit', expression: '(celsius * 9/5) + 32' },
+                    { text: '', type: 'blank' },
+                    { text: '        System.out.println(celsius + "°C = " + fahrenheit + "°F");', type: 'println', action: 'println', template: '{celsius}°C = {fahrenheit}°F' },
+                    { text: '    }', type: 'end' },
+                    { text: '}', type: 'end' }
+                ],
+                variables: { celsius: undefined, fahrenheit: undefined }
+            },
+            area: {
+                name: 'Rectangle Area',
+                code: [
+                    { text: 'import java.util.Scanner;', type: 'import' },
+                    { text: '', type: 'blank' },
+                    { text: 'public class RectangleArea {', type: 'class' },
+                    { text: '    public static void main(String[] args) {', type: 'main' },
+                    { text: '        Scanner input = new Scanner(System.in);', type: 'scanner', action: 'create_scanner' },
+                    { text: '', type: 'blank' },
+                    { text: '        System.out.print("Enter length: ");', type: 'print', action: 'print', message: 'Enter length: ' },
+                    { text: '        double length = input.nextDouble();', type: 'input', action: 'input', varName: 'length', varType: 'double', method: 'nextDouble' },
+                    { text: '', type: 'blank' },
+                    { text: '        System.out.print("Enter width: ");', type: 'print', action: 'print', message: 'Enter width: ' },
+                    { text: '        double width = input.nextDouble();', type: 'input', action: 'input', varName: 'width', varType: 'double', method: 'nextDouble' },
+                    { text: '', type: 'blank' },
+                    { text: '        double area = length * width;', type: 'calc', action: 'calculate', varName: 'area', expression: 'length * width' },
+                    { text: '        double perimeter = 2 * (length + width);', type: 'calc', action: 'calculate', varName: 'perimeter', expression: '2 * (length + width)' },
+                    { text: '', type: 'blank' },
+                    { text: '        System.out.println("Area: " + area);', type: 'println', action: 'println', template: 'Area: {area}' },
+                    { text: '        System.out.println("Perimeter: " + perimeter);', type: 'println', action: 'println', template: 'Perimeter: {perimeter}' },
+                    { text: '    }', type: 'end' },
+                    { text: '}', type: 'end' }
+                ],
+                variables: { length: undefined, width: undefined, area: undefined, perimeter: undefined }
+            }
+        };
+
+        // State
+        let currentProgram = 'basic';
+        let currentLine = 0;
+        let variables = {};
+        let isRunning = false;
+        let waitingForInput = false;
+        let currentInputLine = null;
+
+        // DOM Elements
+        const programSelect = document.getElementById('programSelect');
+        const runBtn = document.getElementById('runBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const stepBtn = document.getElementById('stepBtn');
+        const codeArea = document.getElementById('codeArea');
+        const consoleArea = document.getElementById('consoleArea');
+        const consoleInput = document.getElementById('consoleInput');
+        const submitBtn = document.getElementById('submitBtn');
+        const variablesArea = document.getElementById('variablesArea');
+
+        // Syntax highlighting
+        function highlightCode(text) {
+            return text
+                .replace(/\b(import|public|class|static|void|new)\b/g, '<span class="keyword">$1</span>')
+                .replace(/\b(int|double|float|String|boolean|long|short|byte|char)\b/g, '<span class="type-kw">$1</span>')
+                .replace(/\b(Scanner|System)\b/g, '<span class="class-name">$1</span>')
+                .replace(/\.(out|in|print|println|nextInt|nextDouble|nextLine|next|nextFloat|nextBoolean)\b/g, '.<span class="method">$1</span>')
+                .replace(/"([^"]*)"/g, '<span class="string">"$1"</span>')
+                .replace(/\b(\d+\.?\d*)\b/g, '<span class="number">$1</span>')
+                .replace(/(\/\/.*)$/g, '<span class="comment">$1</span>');
+        }
+
+        // Load program
+        function loadProgram(programId) {
+            const program = programs[programId];
+            variables = { ...program.variables };
+
+            let html = '';
+            program.code.forEach((line, index) => {
+                html += `<div class="code-line" data-line="${index}">`;
+                html += `<span class="line-number">${index + 1}</span>`;
+                html += `<span class="code-content">${highlightCode(line.text)}</span>`;
+                html += '</div>';
+            });
+
+            codeArea.innerHTML = html;
+            updateVariablesDisplay();
+            clearConsole();
+        }
+
+        // Update variables display
+        function updateVariablesDisplay() {
+            let html = '';
+            for (const [name, value] of Object.entries(variables)) {
+                html += `<div class="var-item">`;
+                html += `<span class="var-name">${name}:</span>`;
+                if (value === undefined) {
+                    html += `<span class="var-value undefined">not initialized</span>`;
+                } else {
+                    html += `<span class="var-value">${typeof value === 'string' ? `"${value}"` : value}</span>`;
+                }
+                html += '</div>';
+            }
+            variablesArea.innerHTML = html || '<div class="var-item"><span class="var-name">No variables yet</span></div>';
+        }
+
+        // Clear console
+        function clearConsole() {
+            consoleArea.innerHTML = '<div class="console-line output">// Ready to run</div>';
+        }
+
+        // Add console line
+        function addConsoleLine(text, type = 'output') {
+            const line = document.createElement('div');
+            line.className = `console-line ${type}`;
+            line.textContent = text;
+            consoleArea.appendChild(line);
+            consoleArea.scrollTop = consoleArea.scrollHeight;
+        }
+
+        // Highlight current line
+        function highlightLine(lineIndex) {
+            document.querySelectorAll('.code-line').forEach(el => {
+                el.classList.remove('highlight', 'executed');
+            });
+            if (lineIndex >= 0) {
+                const line = document.querySelector(`[data-line="${lineIndex}"]`);
+                if (line) {
+                    line.classList.add('highlight');
+                    line.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        }
+
+        // Mark line as executed
+        function markExecuted(lineIndex) {
+            const line = document.querySelector(`[data-line="${lineIndex}"]`);
+            if (line) {
+                line.classList.remove('highlight');
+                line.classList.add('executed');
+            }
+        }
+
+        // Execute line
+        function executeLine(lineIndex) {
+            const program = programs[currentProgram];
+            const line = program.code[lineIndex];
+
+            if (!line.action) {
+                return true; // Continue to next line
+            }
+
+            switch (line.action) {
+                case 'create_scanner':
+                    addConsoleLine('// Scanner created', 'output');
+                    return true;
+
+                case 'print':
+                    addConsoleLine(line.message, 'prompt');
+                    return true;
+
+                case 'input':
+                    waitingForInput = true;
+                    currentInputLine = line;
+                    consoleInput.disabled = false;
+                    submitBtn.disabled = false;
+                    consoleInput.focus();
+                    consoleInput.placeholder = `Enter ${line.varType} value...`;
+                    return false; // Wait for input
+
+                case 'calculate':
+                    const expr = line.expression;
+                    let result;
+                    try {
+                        // Simple expression evaluation
+                        const evalExpr = expr.replace(/([a-zA-Z_][a-zA-Z0-9_]*)/g, (match) => {
+                            return variables[match] !== undefined ? variables[match] : match;
+                        });
+                        result = eval(evalExpr);
+                        if (line.varType === 'int') {
+                            result = Math.floor(result);
+                        }
+                    } catch (e) {
+                        result = 0;
+                    }
+                    variables[line.varName] = result;
+                    updateVariablesDisplay();
+                    return true;
+
+                case 'println':
+                    let output = line.template;
+                    for (const [name, value] of Object.entries(variables)) {
+                        output = output.replace(`{${name}}`, value);
+                    }
+                    addConsoleLine(output, 'output');
+                    return true;
+
+                default:
+                    return true;
+            }
+        }
+
+        // Process input
+        function processInput(value) {
+            if (!waitingForInput || !currentInputLine) return;
+
+            const line = currentInputLine;
+            let parsedValue;
+
+            try {
+                switch (line.method) {
+                    case 'nextInt':
+                        parsedValue = parseInt(value);
+                        if (isNaN(parsedValue)) throw new Error('Invalid integer');
+                        break;
+                    case 'nextDouble':
+                    case 'nextFloat':
+                        parsedValue = parseFloat(value);
+                        if (isNaN(parsedValue)) throw new Error('Invalid number');
+                        break;
+                    case 'nextLine':
+                    case 'next':
+                        parsedValue = value;
+                        break;
+                    case 'nextBoolean':
+                        parsedValue = value.toLowerCase() === 'true';
+                        break;
+                    default:
+                        parsedValue = value;
+                }
+
+                addConsoleLine(value, 'input');
+                variables[line.varName] = parsedValue;
+                updateVariablesDisplay();
+
+                waitingForInput = false;
+                currentInputLine = null;
+                consoleInput.disabled = true;
+                submitBtn.disabled = true;
+                consoleInput.value = '';
+
+                // Continue execution
+                markExecuted(currentLine);
+                currentLine++;
+                continueExecution();
+
+            } catch (e) {
+                addConsoleLine(`Error: ${e.message}. Try again.`, 'error');
+                consoleInput.value = '';
+                consoleInput.focus();
+            }
+        }
+
+        // Continue execution
+        function continueExecution() {
+            const program = programs[currentProgram];
+
+            while (currentLine < program.code.length) {
+                highlightLine(currentLine);
+
+                if (!executeLine(currentLine)) {
+                    return; // Waiting for input
+                }
+
+                markExecuted(currentLine);
+                currentLine++;
+            }
+
+            // Program complete
+            isRunning = false;
+            addConsoleLine('\n// Program completed', 'output');
+            runBtn.textContent = 'Run Program';
+            runBtn.disabled = false;
+            stepBtn.disabled = false;
+        }
+
+        // Run program
+        function runProgram() {
+            reset();
+            isRunning = true;
+            runBtn.textContent = 'Running...';
+            runBtn.disabled = true;
+            stepBtn.disabled = true;
+
+            clearConsole();
+            addConsoleLine('// Running program...', 'output');
+            addConsoleLine('', 'output');
+
+            continueExecution();
+        }
+
+        // Step through
+        function stepThrough() {
+            if (!isRunning) {
+                reset();
+                isRunning = true;
+                clearConsole();
+                addConsoleLine('// Stepping through program...', 'output');
+                addConsoleLine('', 'output');
+            }
+
+            if (waitingForInput) {
+                addConsoleLine('// Waiting for input...', 'output');
+                return;
+            }
+
+            const program = programs[currentProgram];
+
+            if (currentLine < program.code.length) {
+                highlightLine(currentLine);
+
+                if (executeLine(currentLine)) {
+                    markExecuted(currentLine);
+                    currentLine++;
+
+                    if (currentLine >= program.code.length) {
+                        isRunning = false;
+                        addConsoleLine('\n// Program completed', 'output');
+                    }
+                }
+            }
+        }
+
+        // Reset
+        function reset() {
+            currentLine = 0;
+            isRunning = false;
+            waitingForInput = false;
+            currentInputLine = null;
+
+            loadProgram(currentProgram);
+
+            consoleInput.disabled = true;
+            submitBtn.disabled = true;
+            consoleInput.value = '';
+            runBtn.textContent = 'Run Program';
+            runBtn.disabled = false;
+            stepBtn.disabled = false;
+
+            document.querySelectorAll('.code-line').forEach(el => {
+                el.classList.remove('highlight', 'executed');
+            });
+        }
+
+        // Event Listeners
+        programSelect.addEventListener('change', (e) => {
+            currentProgram = e.target.value;
+            reset();
+        });
+
+        runBtn.addEventListener('click', runProgram);
+        resetBtn.addEventListener('click', reset);
+        stepBtn.addEventListener('click', stepThrough);
+
+        submitBtn.addEventListener('click', () => {
+            processInput(consoleInput.value);
+        });
+
+        consoleInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                processInput(consoleInput.value);
+            }
+        });
+
+        // Initialize
+        loadProgram(currentProgram);
+    </script>
+</body>
+</html>
