@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecture 5: Methods in Java</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <a href="lecture5_ar.html" class="lang-button" title="Switch to Arabic">العربية</a>
+    </div>
+
+    <header>
+        <h1>Methods in Java</h1>
+        <p class="subtitle">Lecture 5: Defining, Calling, and Overloading Methods</p>
+    </header>
+
+    <nav class="table-of-contents no-print">
+        <h2>Contents</h2>
+        <ul>
+            <li><a href="#objectives">Learning Objectives</a></li>
+            <li><a href="#what-is-method">1. What is a Method?</a></li>
+            <li><a href="#method-structure">2. General Form of a Method</a></li>
+            <li><a href="#method-elements">3. Method Elements</a></li>
+            <li><a href="#calling-methods">4. Calling a Method</a></li>
+            <li><a href="#static-vs-public">5. Static vs Public Methods</a></li>
+            <li><a href="#access-with-object">6. Access Methods With an Object</a></li>
+            <li><a href="#method-overloading">7. Method Overloading</a></li>
+            <li><a href="#overloading-example">8. Overloading Example</a></li>
+            <li><a href="#constructor-overloading">9. Constructor Overloading</a></li>
+            <li><a href="#why-overloading">10. Why Use Overloading?</a></li>
+            <li><a href="#summary">Summary</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Learning Objectives -->
+        <section id="objectives" class="learning-objectives">
+            <h2>Learning Objectives</h2>
+            <p>By the end of this lecture, you will be able to:</p>
+            <ul>
+                <li>Understand the concept of methods in Java</li>
+                <li>Explain the purpose and benefits of using methods</li>
+                <li>Define methods with parameters and return types</li>
+                <li>Call methods from the main method</li>
+                <li>Use method overloading in Java</li>
+            </ul>
+        </section>
+
+        <!-- Section 1: What is a Method? -->
+        <section id="what-is-method" class="content-section">
+            <h2>1. What is a Method?</h2>
+
+            <div class="definition">
+                <h3>Method Definition</h3>
+                <p>A <strong>method</strong> is a block of code that performs a specific task. In Java, a method must be defined before it is used anywhere in the program. Methods allow you to organize your code into reusable, logical units.</p>
+            </div>
+
+            <div class="key-message">
+                <p><strong>Why Use Methods?</strong> Methods help break down complex programs into smaller, manageable pieces. They promote code reuse, improve readability, and make programs easier to debug and maintain.</p>
+            </div>
+
+            <div class="example">
+                <h4>Simple Method Example</h4>
+                <p>Create a method named <code class="code-inline">myMethod()</code> in a class:</p>
+                <pre class="code-block"><code>public class Main {
+    static void myMethod() {
+        System.out.println("Hello World!");
+    }
+}</code></pre>
+                <p>This method, when called, will print "Hello World!" to the console.</p>
+            </div>
+        </section>
+
+        <!-- Section 2: General Form of a Method -->
+        <section id="method-structure" class="content-section">
+            <h2>2. General Form of a Method</h2>
+
+            <p>Every method in Java follows a specific structure with several components:</p>
+
+            <div class="example">
+                <h4>Method Structure</h4>
+                <pre class="code-block"><code>public static int max(int numA, int numB) {
+    int result;
+
+    if (numA > numB) {
+        result = numA;
+    }
+    else {
+        result = numB;
+    }
+
+    return result;
+}</code></pre>
+            </div>
+
+            <div class="concept-cards">
+                <div class="concept-card">
+                    <div class="concept-icon">🏷️</div>
+                    <h4>Modifier</h4>
+                    <p><code class="code-inline">public</code>, <code class="code-inline">static</code>, <code class="code-inline">private</code> - defines the access level of the method</p>
+                </div>
+                <div class="concept-card">
+                    <div class="concept-icon">↩️</div>
+                    <h4>Return Type</h4>
+                    <p>The data type of the value the method returns (e.g., <code class="code-inline">int</code>, <code class="code-inline">String</code>, <code class="code-inline">void</code>)</p>
+                </div>
+                <div class="concept-card">
+                    <div class="concept-icon">📛</div>
+                    <h4>Method Name</h4>
+                    <p>A meaningful name that identifies the method (e.g., <code class="code-inline">max</code>, <code class="code-inline">calculateSum</code>)</p>
+                </div>
+                <div class="concept-card">
+                    <div class="concept-icon">📥</div>
+                    <h4>Parameter List</h4>
+                    <p>Input values the method receives, enclosed in parentheses (e.g., <code class="code-inline">int numA, int numB</code>)</p>
+                </div>
+            </div>
+
+            <div class="properties-grid">
+                <div class="property-item">
+                    <h4>Method Header</h4>
+                    <p>The first line of the method that includes the modifier, return type, name, and parameters</p>
+                </div>
+                <div class="property-item">
+                    <h4>Method Signature</h4>
+                    <p>The method name combined with its parameter list (e.g., <code class="code-inline">max(int numA, int numB)</code>)</p>
+                </div>
+                <div class="property-item">
+                    <h4>Method Body</h4>
+                    <p>The code enclosed within curly braces <code class="code-inline">{}</code> that defines what the method does</p>
+                </div>
+                <div class="property-item">
+                    <h4>Return Value</h4>
+                    <p>The value sent back to the caller using the <code class="code-inline">return</code> statement</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Method Elements -->
+        <section id="method-elements" class="content-section">
+            <h2>3. Method Elements</h2>
+
+            <h3>Parameter List</h3>
+            <div class="definition">
+                <h3>Parameters</h3>
+                <p>The <strong>parameter list</strong> is a comma-separated list of variables that a method receives as input. These are also called <strong>arguments</strong> or <strong>parameters</strong>. A method may have no parameters at all.</p>
+            </div>
+
+            <h3>Return Type</h3>
+            <p>The return type specifies the type of value that the <code class="code-inline">return</code> statement of the method sends back. It can be any valid Java data type. If no value is returned, use <code class="code-inline">void</code> as the return type.</p>
+
+            <h3>Method Name (Function Name)</h3>
+            <p>The name of the method should be a valid Java identifier. Follow these naming conventions:</p>
+            <div class="properties-grid">
+                <div class="property-item">
+                    <h4>Be Meaningful</h4>
+                    <p>The name should clearly describe what the method does</p>
+                </div>
+                <div class="property-item">
+                    <h4>Use camelCase</h4>
+                    <p>Begin with a lowercase letter. For multi-word names, capitalize each subsequent word</p>
+                </div>
+            </div>
+
+            <div class="example">
+                <h4>Good Method Names</h4>
+                <ul>
+                    <li><code class="code-inline">printReportCard</code> - clearly describes printing a report card</li>
+                    <li><code class="code-inline">getMarks</code> - clearly describes retrieving marks</li>
+                    <li><code class="code-inline">calculateAverage</code> - clearly describes computing an average</li>
+                </ul>
+            </div>
+
+            <h3>Method Body</h3>
+            <p>The body of a Java method is enclosed within curly braces <code class="code-inline">{}</code>. All the code for a method is written in its body. All operations and tasks are performed inside the method body.</p>
+        </section>
+
+        <!-- Section 4: Calling a Method -->
+        <section id="calling-methods" class="content-section">
+            <h2>4. Calling a Method</h2>
+
+            <div class="definition">
+                <h3>How to Call a Method</h3>
+                <p>To access or use a method, you need to <strong>call</strong> it. A method is called (invoked or executed) by providing the method name, followed by the arguments enclosed within parentheses.</p>
+            </div>
+
+            <div class="example">
+                <h4>Calling a Static Method</h4>
+                <pre class="code-block"><code>public class Main {
+    static void myMethod() {
+        System.out.println("Hello World!");
+    }
+
+    public static void main(String[] args) {
+        myMethod();  // Call the method
+        myMethod();  // Call it again
+    }
+}</code></pre>
+                <div class="output-box">
+                    <strong>Output:</strong><br>
+                    Hello World!<br>
+                    Hello World!
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <h4>Tip</h4>
+                <p>A method can be called multiple times. Each call executes the code inside the method body. This is one of the key benefits of methods: <strong>code reuse</strong>.</p>
+            </div>
+        </section>
+
+        <!-- Section 5: Static vs Public -->
+        <section id="static-vs-public" class="content-section">
+            <h2>5. Static vs Public Methods</h2>
+
+            <p>You will often see Java programs that use either <code class="code-inline">static</code> or <code class="code-inline">public</code> attributes and methods. Understanding the difference is important:</p>
+
+            <div class="properties-grid">
+                <div class="property-item">
+                    <h4><code class="code-inline">static</code> Method</h4>
+                    <p>Can be accessed <strong>without creating an object</strong> of the class. Called directly by the method name.</p>
+                </div>
+                <div class="property-item">
+                    <h4><code class="code-inline">public</code> (Non-static) Method</h4>
+                    <p>Can only be accessed <strong>by creating an object</strong> of the class. Called using the object reference.</p>
+                </div>
+            </div>
+
+            <div class="example">
+                <h4>Static vs Public Example</h4>
+                <pre class="code-block"><code>public class Main {
+    // Static method
+    static void myStaticMethod() {
+        System.out.println("Static methods can be called without creating objects");
+    }
+
+    // Public method
+    public void myPublicMethod() {
+        System.out.println("Public methods must be called by creating objects");
+    }
+
+    // Main method
+    public static void main(String[] args) {
+        myStaticMethod(); // Call the static method
+
+        // myPublicMethod(); // This would compile an error
+
+        Main myObj = new Main(); // Create an object of Main
+        myObj.myPublicMethod(); // Call the public method on the object
+    }
+}</code></pre>
+                <div class="output-box">
+                    <strong>Output:</strong><br>
+                    Static methods can be called without creating objects<br>
+                    Public methods must be called by creating objects
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>Important</h4>
+                <p>A <code class="code-inline">static</code> method belongs to the class itself, while a non-static (instance) method belongs to an object of the class. You cannot call a non-static method from a static context without first creating an object.</p>
+            </div>
+        </section>
+
+        <!-- Section 6: Access Methods With an Object -->
+        <section id="access-with-object" class="content-section">
+            <h2>6. Access Methods With an Object</h2>
+
+            <p>When methods are defined as <code class="code-inline">public</code> (non-static), you must create an object of the class and use the dot operator to call them.</p>
+
+            <div class="example">
+                <h4>Example: Car Object with Methods</h4>
+                <pre class="code-block"><code>// Create a Main class
+public class Main {
+
+    // Create a fullThrottle() method
+    public void fullThrottle() {
+        System.out.println("The car is going as fast as it can!");
+    }
+
+    // Create a speed() method and add a parameter
+    public void speed(int maxSpeed) {
+        System.out.println("Max speed is: " + maxSpeed);
+    }
+
+    // Inside main, call the methods on the myCar object
+    public static void main(String[] args) {
+        Main myCar = new Main();    // Create a myCar object
+        myCar.fullThrottle();       // Call the fullThrottle() method
+        myCar.speed(200);           // Call the speed() method
+    }
+}</code></pre>
+                <div class="output-box">
+                    <strong>Output:</strong><br>
+                    The car is going as fast as it can!<br>
+                    Max speed is: 200
+                </div>
+            </div>
+
+            <div class="key-message">
+                <p><strong>Pattern:</strong> To call an instance method: (1) create an object with <code class="code-inline">new</code>, (2) use the dot operator to call the method on the object.</p>
+            </div>
+        </section>
+
+        <!-- Section 7: Method Overloading -->
+        <section id="method-overloading" class="content-section">
+            <h2>7. Method Overloading</h2>
+
+            <div class="definition">
+                <h3>What is Method Overloading?</h3>
+                <p><strong>Method overloading</strong> means having multiple methods with the <strong>same name</strong> but <strong>different parameters</strong> (different number, type, or order of parameters). Java determines which method to call based on the arguments passed.</p>
+            </div>
+
+            <div class="example">
+                <h4>Overloading with Different Parameter Types</h4>
+                <p>Three versions of a <code class="code-inline">divide</code> method with different parameter types:</p>
+                <pre class="code-block"><code>float divide(int a, int b) { ... }
+float divide(float x, float y) { ... }
+float divide(float a, int b) { ... }</code></pre>
+                <p>Java selects the correct method based on the types of arguments passed when calling <code class="code-inline">divide()</code>.</p>
+            </div>
+
+            <div class="tip-box">
+                <h4>Rules for Method Overloading</h4>
+                <ul>
+                    <li>Methods must have the <strong>same name</strong></li>
+                    <li>Methods must have <strong>different parameter lists</strong> (different types, number, or order)</li>
+                    <li>Return type alone is <strong>not enough</strong> to distinguish overloaded methods</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 8: Overloading Example -->
+        <section id="overloading-example" class="content-section">
+            <h2>8. Overloading Example</h2>
+
+            <div class="example">
+                <h4>Calculator with Overloaded add() Method</h4>
+                <pre class="code-block"><code>public class Calculator {
+    public int add(int a, int b) {
+        return a + b;
+    }
+
+    public double add(double x, double y) {
+        return x + y;
+    }
+}</code></pre>
+                <p>The <code class="code-inline">add()</code> method is overloaded:</p>
+                <ul>
+                    <li><code class="code-inline">add(3, 5)</code> calls the <code class="code-inline">int</code> version, returns <code class="code-inline">8</code></li>
+                    <li><code class="code-inline">add(2.5, 3.7)</code> calls the <code class="code-inline">double</code> version, returns <code class="code-inline">6.2</code></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 9: Constructor Overloading -->
+        <section id="constructor-overloading" class="content-section">
+            <h2>9. Constructor Overloading</h2>
+
+            <div class="definition">
+                <h3>What is a Constructor?</h3>
+                <p>A <strong>Constructor</strong> is a special member method that has the <strong>same name as its class</strong> and is used to <strong>initialize the object</strong> of that class type with a legal initial value. Constructors do not have a return type.</p>
+            </div>
+
+            <p>Just like regular methods, constructors can be overloaded. This allows creating objects with different sets of initial values.</p>
+
+            <div class="example">
+                <h4>Constructor Overloading Example: Time Class</h4>
+                <pre class="code-block"><code>public class Time {
+    int hour, minute, second;
+
+    // No-argument constructor
+    public Time() {}
+
+    // Constructor with one parameter
+    public Time(int h) {
+        hour = h;
+    }
+
+    // Constructor with three parameters
+    public Time(int h, int m, int s) {
+        hour = h;
+        minute = m;
+        second = s;
+    }
+}</code></pre>
+                <p>Now you can create <code class="code-inline">Time</code> objects in three different ways:</p>
+                <pre class="code-block"><code>Time t1 = new Time();          // Uses no-argument constructor
+Time t2 = new Time(10);       // Uses one-parameter constructor
+Time t3 = new Time(10, 30, 0); // Uses three-parameter constructor</code></pre>
+            </div>
+
+            <div class="example">
+                <h4>Parameterized Constructor Example</h4>
+                <pre class="code-block"><code>public class Main {
+    String name;
+    int id;
+
+    // Creating a parameterized constructor
+    Main(String name1, int id1) {
+        name = name1;
+        id = id1;
+    }
+
+    public static void main(String[] args) {
+        Main object = new Main("Raj", 16);
+        System.out.println("Name: " + object.name);
+        System.out.println("id: " + object.id);
+
+        Main object1 = new Main("Shivani", 24);
+        System.out.println("Name: " + object1.name);
+        System.out.println("id: " + object1.id);
+    }
+}</code></pre>
+                <div class="output-box">
+                    <strong>Output:</strong><br>
+                    Name: Raj<br>
+                    id: 16<br>
+                    Name: Shivani<br>
+                    id: 24
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 10: Why Use Overloading? -->
+        <section id="why-overloading" class="content-section">
+            <h2>10. Why Use Overloading?</h2>
+
+            <div class="properties-grid">
+                <div class="property-item">
+                    <h4>Flexibility</h4>
+                    <p>Overloading allows methods to handle different types and numbers of arguments, making your code more adaptable</p>
+                </div>
+                <div class="property-item">
+                    <h4>Cleaner APIs</h4>
+                    <p>Instead of creating methods with different names for similar tasks, overloading keeps the interface clean and intuitive</p>
+                </div>
+                <div class="property-item">
+                    <h4>Multiple Valid Call Patterns</h4>
+                    <p>Users of your class can call the same method name with different arguments depending on what data they have available</p>
+                </div>
+            </div>
+
+            <div class="example">
+                <h4>Real-World Analogy</h4>
+                <p>Think of the word "open" in everyday language:</p>
+                <ul>
+                    <li>"Open the door" - open with no tools (no parameters)</li>
+                    <li>"Open the can with a can opener" - open with a tool (one parameter)</li>
+                    <li>"Open the safe with a code and a key" - open with multiple inputs (two parameters)</li>
+                </ul>
+                <p>The action "open" is the same concept, but it works differently depending on the context. That's method overloading!</p>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section id="summary" class="content-section summary">
+            <h2>Summary and Key Takeaways</h2>
+
+            <h3>What We've Learned</h3>
+            <ol>
+                <li><strong>Methods:</strong> Blocks of code that perform specific tasks. They must be defined before use and are called by name.</li>
+
+                <li><strong>Method Structure:</strong> Every method has a modifier, return type, name, parameter list, and body.</li>
+
+                <li><strong>Method Elements:</strong> Parameters receive input, return type defines output, the name identifies the method, and the body contains the logic.</li>
+
+                <li><strong>Calling Methods:</strong> Methods are called by providing the name followed by arguments in parentheses.</li>
+
+                <li><strong>Static vs Public:</strong> Static methods can be called without objects; public (non-static) methods require object creation.</li>
+
+                <li><strong>Accessing with Objects:</strong> Use the <code class="code-inline">new</code> keyword to create objects, then the dot operator to call instance methods.</li>
+
+                <li><strong>Method Overloading:</strong> Multiple methods with the same name but different parameters. Java selects the right version based on arguments.</li>
+
+                <li><strong>Constructor Overloading:</strong> Multiple constructors with different parameter lists allow creating objects with different initial values.</li>
+
+                <li><strong>Benefits of Overloading:</strong> Provides flexibility, cleaner APIs, and supports multiple valid call patterns.</li>
+
+                <li><strong>Naming Conventions:</strong> Method names should be meaningful, use camelCase, and start with a lowercase letter.</li>
+            </ol>
+
+            <div class="key-message">
+                <p><strong>Looking Ahead:</strong> In the next lecture, we'll explore Inheritance in Java and learn how classes can extend other classes to reuse and specialize behavior.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <section id="credits">
+            <h2>Credits</h2>
+            <p>Computer Programming 2 (Java) Course Material</p>
+        </section>
+
+        <p style="text-align: center; margin-top: 2rem;">
+            <a href="../index.html">&larr; Back to Course Home</a>
+        </p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحاضرة الخامسة: الدوال في جافا</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <a href="lecture5.html" class="lang-button" title="Switch to English">English</a>
+    </div>
+
+    <header>
+        <h1>الدوال في جافا (Methods)</h1>
+        <p class="subtitle">المحاضرة الخامسة: تعريف واستدعاء وتحميل الدوال الزائد</p>
+    </header>
+
+    <nav class="table-of-contents no-print">
+        <h2>المحتويات</h2>
+        <ul>
+            <li><a href="#objectives">أهداف التعلم</a></li>
+            <li><a href="#what-is-method">1. ما هي الدالة؟</a></li>
+            <li><a href="#method-structure">2. الشكل العام للدالة</a></li>
+            <li><a href="#method-elements">3. عناصر الدالة</a></li>
+            <li><a href="#calling-methods">4. استدعاء الدالة</a></li>
+            <li><a href="#static-vs-public">5. الدوال الثابتة مقابل العامة</a></li>
+            <li><a href="#access-with-object">6. الوصول للدوال عبر الكائنات</a></li>
+            <li><a href="#method-overloading">7. تحميل الدوال الزائد</a></li>
+            <li><a href="#overloading-example">8. مثال على التحميل الزائد</a></li>
+            <li><a href="#constructor-overloading">9. تحميل المُنشئات الزائد</a></li>
+            <li><a href="#why-overloading">10. لماذا نستخدم التحميل الزائد؟</a></li>
+            <li><a href="#summary">الملخص</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Learning Objectives -->
+        <section id="objectives" class="learning-objectives">
+            <h2>أهداف التعلم</h2>
+            <p>بنهاية هذه المحاضرة، ستكون قادراً على:</p>
+            <ul>
+                <li>فهم مفهوم الدوال في جافا</li>
+                <li>شرح الغرض والفوائد من استخدام الدوال</li>
+                <li>تعريف الدوال مع المعاملات وأنواع الإرجاع</li>
+                <li>استدعاء الدوال من الدالة الرئيسية</li>
+                <li>استخدام التحميل الزائد للدوال في جافا</li>
+            </ul>
+        </section>
+
+        <!-- Section 1: What is a Method? -->
+        <section id="what-is-method" class="content-section">
+            <h2>1. ما هي الدالة؟</h2>
+
+            <div class="definition">
+                <h3>تعريف الدالة</h3>
+                <p><strong>الدالة (Method)</strong> هي كتلة من الكود تؤدي مهمة محددة. في جافا، يجب تعريف الدالة قبل استخدامها في أي مكان في البرنامج. تسمح لك الدوال بتنظيم الكود في وحدات منطقية قابلة لإعادة الاستخدام.</p>
+            </div>
+
+            <div class="key-message">
+                <p><strong>لماذا نستخدم الدوال؟</strong> تساعد الدوال في تقسيم البرامج المعقدة إلى أجزاء أصغر وأسهل إدارة. تعزز إعادة استخدام الكود، وتحسن قابلية القراءة، وتجعل البرامج أسهل في تصحيح الأخطاء والصيانة.</p>
+            </div>
+
+            <div class="example">
+                <h4>مثال بسيط على دالة</h4>
+                <p>إنشاء دالة باسم <code class="code-inline">myMethod()</code> في فئة:</p>
+                <pre class="code-block"><code>public class Main {
+    static void myMethod() {
+        System.out.println("Hello World!");
+    }
+}</code></pre>
+                <p>عند استدعاء هذه الدالة، ستطبع "!Hello World" في وحدة التحكم.</p>
+            </div>
+        </section>
+
+        <!-- Section 2: General Form of a Method -->
+        <section id="method-structure" class="content-section">
+            <h2>2. الشكل العام للدالة</h2>
+
+            <p>كل دالة في جافا تتبع بنية محددة تحتوي على عدة مكونات:</p>
+
+            <div class="example">
+                <h4>بنية الدالة</h4>
+                <pre class="code-block"><code>public static int max(int numA, int numB) {
+    int result;
+
+    if (numA > numB) {
+        result = numA;
+    }
+    else {
+        result = numB;
+    }
+
+    return result;
+}</code></pre>
+            </div>
+
+            <div class="concept-cards">
+                <div class="concept-card">
+                    <div class="concept-icon">🏷️</div>
+                    <h4>المُعدّل (Modifier)</h4>
+                    <p><code class="code-inline">public</code>، <code class="code-inline">static</code>، <code class="code-inline">private</code> - يحدد مستوى الوصول للدالة</p>
+                </div>
+                <div class="concept-card">
+                    <div class="concept-icon">↩️</div>
+                    <h4>نوع الإرجاع (Return Type)</h4>
+                    <p>نوع البيانات للقيمة التي تُرجعها الدالة (مثل: <code class="code-inline">int</code>، <code class="code-inline">String</code>، <code class="code-inline">void</code>)</p>
+                </div>
+                <div class="concept-card">
+                    <div class="concept-icon">📛</div>
+                    <h4>اسم الدالة (Method Name)</h4>
+                    <p>اسم ذو معنى يعرّف الدالة (مثل: <code class="code-inline">max</code>، <code class="code-inline">calculateSum</code>)</p>
+                </div>
+                <div class="concept-card">
+                    <div class="concept-icon">📥</div>
+                    <h4>قائمة المعاملات (Parameter List)</h4>
+                    <p>القيم المدخلة التي تستقبلها الدالة، محاطة بأقواس (مثل: <code class="code-inline">int numA, int numB</code>)</p>
+                </div>
+            </div>
+
+            <div class="properties-grid">
+                <div class="property-item">
+                    <h4>رأس الدالة (Method Header)</h4>
+                    <p>السطر الأول من الدالة الذي يتضمن المُعدّل ونوع الإرجاع والاسم والمعاملات</p>
+                </div>
+                <div class="property-item">
+                    <h4>توقيع الدالة (Method Signature)</h4>
+                    <p>اسم الدالة مع قائمة معاملاتها (مثل: <code class="code-inline">max(int numA, int numB)</code>)</p>
+                </div>
+                <div class="property-item">
+                    <h4>جسم الدالة (Method Body)</h4>
+                    <p>الكود المحاط بأقواس معقوصة <code class="code-inline">{}</code> الذي يحدد ما تفعله الدالة</p>
+                </div>
+                <div class="property-item">
+                    <h4>القيمة المُرجعة (Return Value)</h4>
+                    <p>القيمة المُرسلة إلى المُستدعي باستخدام جملة <code class="code-inline">return</code></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Method Elements -->
+        <section id="method-elements" class="content-section">
+            <h2>3. عناصر الدالة</h2>
+
+            <h3>قائمة المعاملات</h3>
+            <div class="definition">
+                <h3>المعاملات</h3>
+                <p><strong>قائمة المعاملات</strong> هي قائمة مفصولة بفواصل من المتغيرات التي تستقبلها الدالة كمدخلات. تُسمى أيضاً <strong>الوسائط (arguments)</strong> أو <strong>المعاملات (parameters)</strong>. قد لا تحتوي الدالة على أي معاملات.</p>
+            </div>
+
+            <h3>نوع الإرجاع</h3>
+            <p>يحدد نوع الإرجاع نوع القيمة التي تُرسلها جملة <code class="code-inline">return</code>. يمكن أن يكون أي نوع بيانات صالح في جافا. إذا لم تُرجع الدالة قيمة، نستخدم <code class="code-inline">void</code> كنوع إرجاع.</p>
+
+            <h3>اسم الدالة</h3>
+            <p>يجب أن يكون اسم الدالة معرّفاً صالحاً في جافا. اتبع هذه الاتفاقيات:</p>
+            <div class="properties-grid">
+                <div class="property-item">
+                    <h4>اسم ذو معنى</h4>
+                    <p>يجب أن يصف الاسم بوضوح ما تفعله الدالة</p>
+                </div>
+                <div class="property-item">
+                    <h4>استخدم camelCase</h4>
+                    <p>ابدأ بحرف صغير. للأسماء متعددة الكلمات، كبّر أول حرف من كل كلمة لاحقة</p>
+                </div>
+            </div>
+
+            <div class="example">
+                <h4>أسماء دوال جيدة</h4>
+                <ul>
+                    <li><code class="code-inline">printReportCard</code> - تصف بوضوح طباعة بطاقة تقرير</li>
+                    <li><code class="code-inline">getMarks</code> - تصف بوضوح استرجاع الدرجات</li>
+                    <li><code class="code-inline">calculateAverage</code> - تصف بوضوح حساب المتوسط</li>
+                </ul>
+            </div>
+
+            <h3>جسم الدالة</h3>
+            <p>يُحاط جسم دالة جافا بأقواس معقوصة <code class="code-inline">{}</code>. يُكتب كل كود الدالة في جسمها. تُنفذ جميع العمليات والمهام داخل جسم الدالة.</p>
+        </section>
+
+        <!-- Section 4: Calling a Method -->
+        <section id="calling-methods" class="content-section">
+            <h2>4. استدعاء الدالة</h2>
+
+            <div class="definition">
+                <h3>كيفية استدعاء دالة</h3>
+                <p>للوصول إلى دالة أو استخدامها، تحتاج إلى <strong>استدعائها</strong>. تُستدعى الدالة بتوفير اسمها، متبوعاً بالوسائط المحاطة بأقواس.</p>
+            </div>
+
+            <div class="example">
+                <h4>استدعاء دالة ثابتة</h4>
+                <pre class="code-block"><code>public class Main {
+    static void myMethod() {
+        System.out.println("Hello World!");
+    }
+
+    public static void main(String[] args) {
+        myMethod();  // استدعاء الدالة
+        myMethod();  // استدعاءها مرة أخرى
+    }
+}</code></pre>
+                <div class="output-box">
+                    <strong>المخرجات:</strong><br>
+                    Hello World!<br>
+                    Hello World!
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <h4>نصيحة</h4>
+                <p>يمكن استدعاء الدالة عدة مرات. كل استدعاء يُنفذ الكود داخل جسم الدالة. هذه إحدى الفوائد الرئيسية للدوال: <strong>إعادة استخدام الكود</strong>.</p>
+            </div>
+        </section>
+
+        <!-- Section 5: Static vs Public -->
+        <section id="static-vs-public" class="content-section">
+            <h2>5. الدوال الثابتة مقابل العامة</h2>
+
+            <p>ستلاحظ كثيراً في برامج جافا استخدام <code class="code-inline">static</code> أو <code class="code-inline">public</code>. فهم الفرق بينهما مهم:</p>
+
+            <div class="properties-grid">
+                <div class="property-item">
+                    <h4>الدالة الثابتة <code class="code-inline">static</code></h4>
+                    <p>يمكن الوصول إليها <strong>بدون إنشاء كائن</strong> من الفئة. تُستدعى مباشرة باسم الدالة.</p>
+                </div>
+                <div class="property-item">
+                    <h4>الدالة العامة <code class="code-inline">public</code> (غير ثابتة)</h4>
+                    <p>يمكن الوصول إليها فقط <strong>بإنشاء كائن</strong> من الفئة. تُستدعى عبر مرجع الكائن.</p>
+                </div>
+            </div>
+
+            <div class="example">
+                <h4>مثال: الفرق بين Static و Public</h4>
+                <pre class="code-block"><code>public class Main {
+    // دالة ثابتة
+    static void myStaticMethod() {
+        System.out.println("Static methods can be called without creating objects");
+    }
+
+    // دالة عامة
+    public void myPublicMethod() {
+        System.out.println("Public methods must be called by creating objects");
+    }
+
+    // الدالة الرئيسية
+    public static void main(String[] args) {
+        myStaticMethod(); // استدعاء الدالة الثابتة
+
+        // myPublicMethod(); // هذا سيسبب خطأ ترجمة
+
+        Main myObj = new Main(); // إنشاء كائن من Main
+        myObj.myPublicMethod(); // استدعاء الدالة العامة على الكائن
+    }
+}</code></pre>
+                <div class="output-box">
+                    <strong>المخرجات:</strong><br>
+                    Static methods can be called without creating objects<br>
+                    Public methods must be called by creating objects
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>هام</h4>
+                <p>الدالة الثابتة <code class="code-inline">static</code> تنتمي للفئة نفسها، بينما الدالة غير الثابتة (دالة النسخة) تنتمي لكائن من الفئة. لا يمكنك استدعاء دالة غير ثابتة من سياق ثابت دون إنشاء كائن أولاً.</p>
+            </div>
+        </section>
+
+        <!-- Section 6: Access Methods With an Object -->
+        <section id="access-with-object" class="content-section">
+            <h2>6. الوصول للدوال عبر الكائنات</h2>
+
+            <p>عندما تُعرّف الدوال كـ <code class="code-inline">public</code> (غير ثابتة)، يجب إنشاء كائن من الفئة واستخدام عامل النقطة لاستدعائها.</p>
+
+            <div class="example">
+                <h4>مثال: كائن سيارة مع دوال</h4>
+                <pre class="code-block"><code>// إنشاء فئة Main
+public class Main {
+
+    // إنشاء دالة fullThrottle()
+    public void fullThrottle() {
+        System.out.println("The car is going as fast as it can!");
+    }
+
+    // إنشاء دالة speed() مع معامل
+    public void speed(int maxSpeed) {
+        System.out.println("Max speed is: " + maxSpeed);
+    }
+
+    // داخل main، استدعاء الدوال على كائن myCar
+    public static void main(String[] args) {
+        Main myCar = new Main();    // إنشاء كائن myCar
+        myCar.fullThrottle();       // استدعاء دالة fullThrottle()
+        myCar.speed(200);           // استدعاء دالة speed()
+    }
+}</code></pre>
+                <div class="output-box">
+                    <strong>المخرجات:</strong><br>
+                    The car is going as fast as it can!<br>
+                    Max speed is: 200
+                </div>
+            </div>
+
+            <div class="key-message">
+                <p><strong>النمط:</strong> لاستدعاء دالة نسخة: (1) أنشئ كائناً بـ <code class="code-inline">new</code>، (2) استخدم عامل النقطة لاستدعاء الدالة على الكائن.</p>
+            </div>
+        </section>
+
+        <!-- Section 7: Method Overloading -->
+        <section id="method-overloading" class="content-section">
+            <h2>7. تحميل الدوال الزائد (Method Overloading)</h2>
+
+            <div class="definition">
+                <h3>ما هو تحميل الدوال الزائد؟</h3>
+                <p><strong>تحميل الدوال الزائد</strong> يعني وجود عدة دوال بـ<strong>نفس الاسم</strong> لكن <strong>بمعاملات مختلفة</strong> (عدد أو نوع أو ترتيب مختلف للمعاملات). جافا تحدد أي دالة تستدعي بناءً على الوسائط المُمررة.</p>
+            </div>
+
+            <div class="example">
+                <h4>التحميل الزائد بأنواع معاملات مختلفة</h4>
+                <p>ثلاث نسخ من دالة <code class="code-inline">divide</code> بأنواع معاملات مختلفة:</p>
+                <pre class="code-block"><code>float divide(int a, int b) { ... }
+float divide(float x, float y) { ... }
+float divide(float a, int b) { ... }</code></pre>
+                <p>جافا تختار الدالة الصحيحة بناءً على أنواع الوسائط المُمررة عند استدعاء <code class="code-inline">divide()</code>.</p>
+            </div>
+
+            <div class="tip-box">
+                <h4>قواعد تحميل الدوال الزائد</h4>
+                <ul>
+                    <li>يجب أن تحمل الدوال <strong>نفس الاسم</strong></li>
+                    <li>يجب أن تختلف في <strong>قوائم المعاملات</strong> (أنواع أو أعداد أو ترتيب مختلف)</li>
+                    <li>نوع الإرجاع وحده <strong>لا يكفي</strong> للتمييز بين الدوال المحملة</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 8: Overloading Example -->
+        <section id="overloading-example" class="content-section">
+            <h2>8. مثال على التحميل الزائد</h2>
+
+            <div class="example">
+                <h4>آلة حاسبة مع دالة add() محملة</h4>
+                <pre class="code-block"><code>public class Calculator {
+    public int add(int a, int b) {
+        return a + b;
+    }
+
+    public double add(double x, double y) {
+        return x + y;
+    }
+}</code></pre>
+                <p>دالة <code class="code-inline">add()</code> محملة:</p>
+                <ul>
+                    <li><code class="code-inline">add(3, 5)</code> تستدعي نسخة <code class="code-inline">int</code>، تُرجع <code class="code-inline">8</code></li>
+                    <li><code class="code-inline">add(2.5, 3.7)</code> تستدعي نسخة <code class="code-inline">double</code>، تُرجع <code class="code-inline">6.2</code></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 9: Constructor Overloading -->
+        <section id="constructor-overloading" class="content-section">
+            <h2>9. تحميل المُنشئات الزائد (Constructor Overloading)</h2>
+
+            <div class="definition">
+                <h3>ما هو المُنشئ؟</h3>
+                <p><strong>المُنشئ (Constructor)</strong> هو دالة عضو خاصة تحمل <strong>نفس اسم فئتها</strong> وتُستخدم <strong>لتهيئة الكائن</strong> من ذلك النوع بقيمة أولية صالحة. المُنشئات ليس لها نوع إرجاع.</p>
+            </div>
+
+            <p>مثل الدوال العادية، يمكن تحميل المُنشئات. هذا يسمح بإنشاء كائنات بمجموعات مختلفة من القيم الأولية.</p>
+
+            <div class="example">
+                <h4>مثال تحميل مُنشئ: فئة Time</h4>
+                <pre class="code-block"><code>public class Time {
+    int hour, minute, second;
+
+    // مُنشئ بدون معاملات
+    public Time() {}
+
+    // مُنشئ بمعامل واحد
+    public Time(int h) {
+        hour = h;
+    }
+
+    // مُنشئ بثلاث معاملات
+    public Time(int h, int m, int s) {
+        hour = h;
+        minute = m;
+        second = s;
+    }
+}</code></pre>
+                <p>الآن يمكنك إنشاء كائنات <code class="code-inline">Time</code> بثلاث طرق مختلفة:</p>
+                <pre class="code-block"><code>Time t1 = new Time();          // يستخدم المُنشئ بدون معاملات
+Time t2 = new Time(10);       // يستخدم المُنشئ بمعامل واحد
+Time t3 = new Time(10, 30, 0); // يستخدم المُنشئ بثلاث معاملات</code></pre>
+            </div>
+
+            <div class="example">
+                <h4>مثال مُنشئ مُعامَل</h4>
+                <pre class="code-block"><code>public class Main {
+    String name;
+    int id;
+
+    // إنشاء مُنشئ مُعامَل
+    Main(String name1, int id1) {
+        name = name1;
+        id = id1;
+    }
+
+    public static void main(String[] args) {
+        Main object = new Main("Raj", 16);
+        System.out.println("Name: " + object.name);
+        System.out.println("id: " + object.id);
+
+        Main object1 = new Main("Shivani", 24);
+        System.out.println("Name: " + object1.name);
+        System.out.println("id: " + object1.id);
+    }
+}</code></pre>
+                <div class="output-box">
+                    <strong>المخرجات:</strong><br>
+                    Name: Raj<br>
+                    id: 16<br>
+                    Name: Shivani<br>
+                    id: 24
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 10: Why Use Overloading? -->
+        <section id="why-overloading" class="content-section">
+            <h2>10. لماذا نستخدم التحميل الزائد؟</h2>
+
+            <div class="properties-grid">
+                <div class="property-item">
+                    <h4>المرونة</h4>
+                    <p>يسمح التحميل الزائد للدوال بمعالجة أنواع وأعداد مختلفة من الوسائط، مما يجعل الكود أكثر تكيفاً</p>
+                </div>
+                <div class="property-item">
+                    <h4>واجهات أنظف</h4>
+                    <p>بدلاً من إنشاء دوال بأسماء مختلفة لمهام متشابهة، يحافظ التحميل الزائد على واجهة نظيفة وبديهية</p>
+                </div>
+                <div class="property-item">
+                    <h4>أنماط استدعاء متعددة صالحة</h4>
+                    <p>يمكن لمستخدمي فئتك استدعاء نفس اسم الدالة بوسائط مختلفة حسب البيانات المتاحة لديهم</p>
+                </div>
+            </div>
+
+            <div class="example">
+                <h4>تشبيه من العالم الحقيقي</h4>
+                <p>فكر في كلمة "افتح" في اللغة اليومية:</p>
+                <ul>
+                    <li>"افتح الباب" - فتح بدون أدوات (بدون معاملات)</li>
+                    <li>"افتح العلبة بفتّاحة" - فتح بأداة (معامل واحد)</li>
+                    <li>"افتح الخزنة بالرمز والمفتاح" - فتح بمدخلات متعددة (معاملان)</li>
+                </ul>
+                <p>الفعل "افتح" هو نفس المفهوم، لكنه يعمل بشكل مختلف حسب السياق. هذا هو التحميل الزائد!</p>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section id="summary" class="content-section summary">
+            <h2>الملخص والنقاط الرئيسية</h2>
+
+            <h3>ما تعلمناه</h3>
+            <ol>
+                <li><strong>الدوال:</strong> كتل من الكود تؤدي مهاماً محددة. يجب تعريفها قبل الاستخدام وتُستدعى بالاسم.</li>
+
+                <li><strong>بنية الدالة:</strong> كل دالة تحتوي على مُعدّل ونوع إرجاع واسم وقائمة معاملات وجسم.</li>
+
+                <li><strong>عناصر الدالة:</strong> المعاملات تستقبل المدخلات، نوع الإرجاع يحدد المخرجات، الاسم يعرّف الدالة، والجسم يحتوي المنطق.</li>
+
+                <li><strong>استدعاء الدوال:</strong> تُستدعى الدوال بتوفير الاسم متبوعاً بالوسائط في أقواس.</li>
+
+                <li><strong>الثابتة مقابل العامة:</strong> الدوال الثابتة يمكن استدعاؤها بدون كائنات؛ الدوال العامة (غير الثابتة) تتطلب إنشاء كائن.</li>
+
+                <li><strong>الوصول عبر الكائنات:</strong> استخدم الكلمة المفتاحية <code class="code-inline">new</code> لإنشاء كائنات، ثم عامل النقطة لاستدعاء دوال النسخة.</li>
+
+                <li><strong>تحميل الدوال الزائد:</strong> عدة دوال بنفس الاسم لكن بمعاملات مختلفة. جافا تختار النسخة الصحيحة بناءً على الوسائط.</li>
+
+                <li><strong>تحميل المُنشئات الزائد:</strong> عدة مُنشئات بقوائم معاملات مختلفة تسمح بإنشاء كائنات بقيم أولية مختلفة.</li>
+
+                <li><strong>فوائد التحميل الزائد:</strong> يوفر المرونة وواجهات أنظف ويدعم أنماط استدعاء متعددة صالحة.</li>
+
+                <li><strong>اتفاقيات التسمية:</strong> يجب أن تكون أسماء الدوال ذات معنى، وتستخدم camelCase، وتبدأ بحرف صغير.</li>
+            </ol>
+
+            <div class="key-message">
+                <p><strong>نظرة مستقبلية:</strong> في المحاضرة القادمة، سنستكشف الوراثة في جافا ونتعلم كيف يمكن للفئات أن تمتد فئات أخرى لإعادة الاستخدام وتخصيص السلوك.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <section id="credits">
+            <h2>المراجع</h2>
+            <p>مواد مقرر برمجة الحاسب 2 (جافا)</p>
+        </section>
+
+        <p style="text-align: center; margin-top: 2rem;">
+            <a href="../index.html">&rarr; العودة إلى الصفحة الرئيسية للمقرر</a>
+        </p>
+    </footer>
+</body>
+</html>
